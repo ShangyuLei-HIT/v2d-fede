@@ -96,7 +96,7 @@ video_to_data/reconstruction/data/outputs/
 
 ## 7. 官方基线对照（26 秒飞机任务）
 
-演示页第 04 节与 README「官方基线 vs 我们的改进」中的对照组数字来自官方流程审计：
+演示页「飞机任务双路对照」与 README 中的对照组数字来自官方流程审计。
 
 | 声明 | 数值 | 记录位置 |
 |---|---|---|
@@ -115,21 +115,28 @@ video_to_data/reconstruction/data/outputs/
 
 ## 8. 展示素材与来源
 
-演示页 `docs/index.html` 的视频均为真实运行输出的直接导出或无损转码，未做内容修改：
+演示页视频来自实际运行记录。公开版本采用 H.264 转码，注明了对照裁切和速览选段。
 
 | 演示素材 | 来源 | 说明 |
 |---|---|---|
-| `compare_whole_robot_26s.mp4` 等 26 s 对照 | `airplane_whole_robot_26s` 渲染产物 | 原片 / Sharpa / 整机 / 重建对照 |
+| `airplane_optimized_{whole,upper}.mp4` | `index2.html` 中飞机 `current_render/three_methods.mp4` 的内嵌 WebM | 第三列「Whole-sequence IK + forearm」。两文件各保留 26 秒、780 帧。首屏使用上半身视角。 |
+| `airplane_baseline_{whole,upper}.mp4` | 同一飞机三方法对照 | 第一列「Original official IK」。与改进版使用相同行和时轴。 |
+| `compare_whole_robot_26s.mp4` | `airplane_whole_robot_26s` 渲染产物 | 历史目录中的原片与整机回放合成片。 |
 | `ik_compare_airplane_26s.mp4` | `airplane_whole_robot_26s` 的 `current_render/three_methods` | 官方初版 / 整段 IK / 整段 IK+小臂；原始 1440×800 素材在私有工作区，公开版为 960×534 转码 |
 | `official_vega_26s.mp4` | `airplane_official_physical_26s` 审计包 | 官方固定躯干逐帧 IK 基线单路回放（sha256 `216ee985…`） |
-| `ik_compare_tissue_13s.mp4`、`tissue_*.mp4` | 纸盒（纸巾盒）任务运行与 held-out 复跑 | 四段均为 13 s 完整原速；重定向为无物理运动学回放 |
+| `tissue_optimized_13s.mp4` | `index2.html` 中纸盒 `heldout_verified_render/three_methods.mp4` 的内嵌 WebM | 第三列、整机视角，为整段 IK＋小臂约束的运动学回放。 |
+| `ik_compare_tissue_13s.mp4`、其余 `tissue_*.mp4` | 纸盒任务运行与 held-out 复跑 | 原片、重建、三方法对照及无辅助物理执行。 |
 | `rl_tissue_*.mp4`、`rl_airplane_*.mp4` | RL 最终评估回放 | 第一 / 第三人称；飞机片段止于 24.4 s |
 | `ego3_*.mp4`、`robot3_*.mp4` | `three_ego_tasks_20261109` | 三段公开 ego 视频与九条轨迹对应的回放 |
 | `cap_g1_20s.mp4`、`cap_tiago_20s.mp4` | EAL / CaP 运行 | 原速关键片段拼接，各 20 s；对应单次任务验证 |
+| `fede/g1_*.mp4`、`fede/tiago_*.mp4` | `FEDE_logistics_showcase_v2.1.html` 中的完整执行录像 | 两任务各保留第一、第三人称。源文件 SHA-256 与参考页媒体索引一致，公开版保留完整时轴。 |
+| `fede/appendix_*.mp4` | 同一 FEDE 参考页中的 7 组历史记录 | Qwen、GLM 连续回合各完成 1/5。两组的双视角公开录像均为参考页保留的原始前 50 秒。 |
+| `fede/parcel-*.jpg`、`fede/tote-*.jpg` | 同一 FEDE 参考页的随机场景图 | 两任务、两机器人、两个种子。相同任务与种子共享场景采样。场景图为静态展示。 |
 | `heldout_mesh.mp4` | `v2d_default_v1` | 第二段 13 s 未参与调参视频的联合网格重建 |
 
-> 视频中的机器人动作是运动学回放或物理仿真，不是真机执行；机器人模型版权归各厂商所有，
-> 仅用于技术展示。
+飞机对照的内嵌源文件 SHA-256 为 `2d9e085afc08870c46a2f5051d5a3a7d6fc23ae3547377844e7f43f5e3dbd15f`。左右列分别切出对应机器人画面，保留源帧顺序与原速。
+
+> 机器人动作均来自运动学回放或物理仿真。机器人模型版权归各厂商所有。
 
 ## 关于"误差"的定义
 
