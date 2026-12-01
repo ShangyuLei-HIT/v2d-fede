@@ -91,31 +91,31 @@ Every number below comes from an independent audit artifact (JSON/CSV), not from
 ## The three-stage pipeline
 
 ```
- An egocentric video
+  An egocentric video
         │
         ▼
-┌─────────────────────────────────────────────────────────────┐
-│ ① Understanding & reconstruction                            │
-│   AnyCalib / GeoCalib intrinsics · DROID-SLAM camera path    │
-│   MoGe depth · GroundingDINO + SAM2 masks                    │
-│   FoundationPose 6-DoF · WiLoR / HaMeR hands                 │
-│   Object mesh registration and scale calibration             │
-└─────────────────────────────────────────────────────────────┘
-        │  result.npz: camera / object / both wrists, 780 frames
+┌──────────────────────────────────────────────────────────────┐
+│ ① Understanding & reconstruction                             │
+│ AnyCalib / GeoCalib intrinsics · DROID-SLAM camera path      │
+│ MoGe depth · GroundingDINO + SAM2 masks                      │
+│ FoundationPose 6-DoF · WiLoR / HaMeR hands                   │
+│ Object mesh registration and scale calibration               │
+└──────────────────────────────────────────────────────────────┘
+        │  result.npz: camera / object / both wrists in world, 780 frames
         ▼
-┌─────────────────────────────────────────────────────────────┐
-│ ② Robot retargeting                                         │
-│   MANO forward kinematics · constrained dual-hand IK         │
-│   Whole-sequence sparse IK + joint position/velocity limits  │
-│   Forearm-direction-conditioned tracking                     │
-└─────────────────────────────────────────────────────────────┘
-        │  robot_trajectory.npz: wrist SE(3) + 22 (or 61) joints
+┌──────────────────────────────────────────────────────────────┐
+│ ② Robot retargeting                                          │
+│ MANO forward kinematics · constrained dual-hand IK           │
+│ Whole-sequence sparse IK + joint position/velocity limits    │
+│ Forearm-direction-conditioned tracking                       │
+└──────────────────────────────────────────────────────────────┘
+        │  robot_trajectory.npz: wrist SE(3) + 22 joints/hand or 61 joints
         ▼
-┌─────────────────────────────────────────────────────────────┐
-│ ③ Physics simulation & policy                               │
-│   Isaac Lab 2.3 + RSL-RL PPO · 1024 parallel environments    │
-│   Unassisted evaluation: object assist force/torque disabled │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│ ③ Physics simulation & policy                                │
+│ Isaac Lab 2.3 + RSL-RL PPO · 1024 parallel envs              │
+│ Unassisted evaluation: object assist force/torque disabled   │
+└──────────────────────────────────────────────────────────────┘
         │
         ▼
    Deployable policy + trainable data assets
