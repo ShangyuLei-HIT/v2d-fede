@@ -51,7 +51,7 @@ h1 { margin: 13px 0 18px; font-size: clamp(2.65rem, 5.4vw, 4.75rem); }
 .button:hover, .switches button:hover { border-color: var(--accent); }
 .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .hero-figure { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
-.hero-figure video { aspect-ratio: 16/9; object-fit: contain; background: var(--replay); }
+.hero-figure video { aspect-ratio: 16/9; object-fit: contain; background: #232a29; }
 .hero-figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 15px; color: var(--muted); font-size: .875rem; }
 .hero-figure figcaption strong { color: var(--ink); }
 .hero-figure figcaption > span:last-child { white-space: nowrap; }
