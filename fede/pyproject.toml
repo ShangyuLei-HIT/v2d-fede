@@ -35,7 +35,6 @@ cap_runtime = ["schemas/*.json"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "src", "tools/fede"]
-cache_dir = "runs/test/pytest-cache"
 addopts = "--basetemp=runs/test/pytest"
 
 [tool.ruff]
