@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f7f2">
   <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-fede/media/poster_rl_airplane_third.jpg">
   <title>具身双源｜物流机器人动作数据</title>
-  <link rel="stylesheet" href="showcase.css?v=6">
+  <link rel="stylesheet" href="showcase.css?v=7">
   <script src="showcase.js?v=4" defer></script>
 </head>
 <body>
@@ -149,7 +149,7 @@
     <section class="subsection" id="retarget" aria-labelledby="retarget-title">
       <div class="subsection-head">
         <h3 id="retarget-title">动作重定向对照</h3>
-        <p>两段回放均基于案例一。左侧联合求解整段动作并约束小臂朝向，右侧使用官方逐帧方案。同步播放可比较两组动作的连续性。</p>
+        <p>两段回放使用案例一的同一段真人示范。右侧为 NVIDIA Video to Data（V2D）的固定躯干逐帧 IK 基线。左侧 Our Method 的手臂关节在相邻帧之间跳变更小，动作更连贯。</p>
       </div>
       <div class="panel compare" data-compare>
         <div class="panel-toolbar">
@@ -161,12 +161,12 @@
         </div>
         <div class="grid-two">
           <article class="compare-item">
-            <h4><span>改进版</span>连续 IK＋小臂方向约束</h4>
-            <video data-main data-method="连续 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="整段 IK＋小臂方向约束 · 上半身"></video>
+            <h4>Our Method <span>连续 IK＋小臂方向约束</span></h4>
+            <video data-main data-method="Our Method · 连续 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="Our Method · 连续 IK＋小臂方向约束 · 上半身"></video>
           </article>
           <article class="compare-item baseline">
-            <h4><span>对照组</span>官方固定躯干逐帧 IK</h4>
-            <video data-baseline data-method="官方固定躯干逐帧 IK" controls playsinline muted preload="none" src="media/airplane_baseline_upper.mp4" poster="media/airplane_baseline_upper.jpg" aria-label="官方固定躯干逐帧 IK · 上半身"></video>
+            <h4>NVIDIA V2D <span>固定躯干逐帧 IK 基线</span></h4>
+            <video data-baseline data-method="NVIDIA V2D · 固定躯干逐帧 IK 基线" controls playsinline muted preload="none" src="media/airplane_baseline_upper.mp4" poster="media/airplane_baseline_upper.jpg" aria-label="NVIDIA V2D · 固定躯干逐帧 IK 基线 · 上半身"></video>
           </article>
         </div>
         <div class="controls" role="group" aria-label="同步播放控制" hidden>
@@ -176,12 +176,12 @@
           <select aria-label="同步播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
         </div>
         <p class="error" data-error role="status" hidden>视频加载失败，可尝试重新播放或切换视角。</p>
-        <div class="compare-bottom" aria-label="相邻帧手臂关节最大跳变，左为改进版，右为基线">
+        <div class="compare-bottom" aria-label="相邻帧手臂关节最大跳变，左为 Our Method，右为 NVIDIA V2D">
           <div><strong>5.11°</strong><span>相邻帧手臂关节最大跳变</span></div>
           <div><strong>159.96°</strong><span>相邻帧手臂关节最大跳变</span></div>
         </div>
       </div>
-      <p class="note">数字表示相邻两帧之间手臂关节角度变化的最大值。改进版还校准了机器人胸前的操作范围。 <a href="https://github.com/ShangyuLei-HIT/v2d-fede/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
+      <p class="note">数字表示相邻两帧之间手臂关节角度变化的最大值。Our Method 还校准了机器人胸前的操作范围。 <a href="https://github.com/ShangyuLei-HIT/v2d-fede/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
     </section>
   </section>
 

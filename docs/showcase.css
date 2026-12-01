@@ -86,8 +86,8 @@ h4, h5 { font-size: 1rem; }
 .compare-item { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .compare-item h4 { display: flex; flex-wrap: wrap; column-gap: 12px; align-items: baseline; min-height: 3.25rem; padding: 12px 14px; background: var(--soft); font-size: .95rem; }
 .compare-item h4 span { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
-.compare-item.baseline h3 span { color: var(--muted); }
-.compare-item.baseline h3 { background: #f1f2ef; }
+.compare-item.baseline h4 span { color: var(--muted); }
+.compare-item.baseline h4 { background: #f1f2ef; }
 .compare-item video { aspect-ratio: 15/11; object-fit: contain; background: var(--replay); cursor: pointer; }
 .panel-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 16px; }
 .panel-toolbar { margin-bottom: 12px; }
@@ -151,7 +151,7 @@ td:nth-child(3) { min-width: 190px; }
   .routes > div { padding: 11px 14px; }
   .routes > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .section { padding-block: 28px 36px; }
-  .compare-item h4 { display: block; min-height: 4.25rem; padding: 8px; font-size: .875rem; }
+  .compare-item h4 { display: block; min-height: 4.75rem; padding: 8px; font-size: .875rem; }
   .compare-item h4 span { display: block; }
   .compare-bottom > div { padding-inline: 8px; }
   .controls { gap: 7px; }
