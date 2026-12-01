@@ -589,6 +589,7 @@ $ python -m v2d_ego export result.npz out.csv</div>
         <div class="task-main" data-player>
           <div class="view-tabs" role="tablist" aria-label="切换对照视频">
             <button role="tab" aria-selected="true" data-src="media/ik_compare_airplane_26s.mp4" data-poster="media/poster_ik_compare_airplane_26s.jpg" data-label="三方法对照">三方法对照 · 双视角</button>
+            <button role="tab" aria-selected="false" data-src="media/compare_whole_robot_26s.mp4" data-poster="media/poster_hero.jpg" data-label="整机回放">整机回放 · 原片 / 机器人</button>
             <button role="tab" aria-selected="false" data-src="media/official_vega_26s.mp4" data-poster="media/poster_official_vega_26s.jpg" data-label="官方基线">官方基线 · 单路回放</button>
             <button role="tab" aria-selected="false" data-src="media/ego_26s.mp4" data-poster="media/poster_ego_26s.jpg" data-label="原始视频">原片 · 人类双手</button>
           </div>
@@ -605,7 +606,7 @@ $ python -m v2d_ego export result.npz out.csv</div>
           <p class="player-status" role="status"></p>
           <p class="task-desc">
             对照视频上排为整机视角、下排为上半身视角；三列从左到右依次是<b>官方固定躯干逐帧 IK（基线）</b>、<b>整段稀疏 IK</b>、<b>整段稀疏 IK + 小臂方向条件</b>。
-            官方结果原样保留，用于说明改进幅度——不删、不补帧、不调低阈值。
+            官方结果原样保留，用于说明改进幅度——不删、不补帧、不调低阈值。另可切换到「整机回放」查看原片与改进后整机的并排结果，或单独回放官方基线。
           </p>
         </div>
         <aside class="task-aside">
