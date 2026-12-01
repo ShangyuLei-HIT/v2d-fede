@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>V2D-Ego · 从一段操作视频到整台机器人</title>
+<meta name="description" content="V2D-Ego：把第一人称操作视频自动转换成整台机器人的动作与可训练策略。单目视频 → 4D 重建 → 整机重定向 → 物理仿真 RL。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M9 20l7-9 7 9' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --panel-2:#fbfcfe; --ink:#0d1b2a; --muted:#5a6b80;
+    --line:#e3e9f2; --accent:#1f6feb; --accent-soft:#e8f0fe;
+    --ok-bg:#e7f6ec; --ok-ink:#12643a; --bad-bg:#fdeceb; --bad-ink:#a12921; --warn-bg:#fef4e6; --warn-ink:#8a5300;
+    --shadow:0 1px 2px rgba(13,27,42,.05), 0 8px 24px -12px rgba(13,27,42,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0e14; --panel:#111823; --panel-2:#0e141d; --ink:#e7eef8; --muted:#94a3b8;
+      --line:#1e2a3a; --accent:#5b9bff; --accent-soft:#132844;
+      --ok-bg:#0f2a1c; --ok-ink:#79d9a6; --bad-bg:#33161a; --bad-ink:#ff9b93; --warn-bg:#2e2211; --warn-ink:#ffca7a;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px -16px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 22px}
+
+  /* nav */
+  nav{
+    position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:22px; height:58px}
+  .brand{display:flex; align-items:center; gap:9px; font-weight:750; letter-spacing:-.02em; color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand svg{display:block}
+  .nav-links{display:flex; gap:18px; margin-left:auto; font-size:14.5px; color:var(--muted); overflow-x:auto; scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{color:var(--muted); white-space:nowrap}
+  .nav-links a:hover{color:var(--ink); text-decoration:none}
+  .nav-cta{
+    margin-left:6px; padding:6px 13px; border:1px solid var(--line); border-radius:999px;
+    font-size:14px; color:var(--ink); white-space:nowrap; background:var(--panel);
+  }
+  .nav-cta:hover{text-decoration:none; border-color:var(--accent); color:var(--accent)}
+
+  /* hero */
+  .hero{padding:56px 0 10px; background:
+    radial-gradient(900px 380px at 18% -8%, var(--accent-soft), transparent 70%);}
+  .eyebrow{font-size:13.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{font-size:clamp(30px, 4.6vw, 50px); line-height:1.14; letter-spacing:-.03em; margin:14px 0 16px; font-weight:800}
+  .lede{font-size:clamp(16px, 1.6vw, 18.5px); color:var(--muted); max-width:820px; margin:0 0 26px}
+  .lede b{color:var(--ink); font-weight:650}
+  .btns{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:38px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px;
+    font-weight:600; font-size:15px; border:1px solid var(--line); color:var(--ink); background:var(--panel);
+    box-shadow:var(--shadow); transition:transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-1px); border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{filter:brightness(1.06)}
+
+  .kpis{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:0 0 34px}
+  .kpi{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow)}
+  .kpi .num{font-size:clamp(22px,2.4vw,30px); font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .kpi .num small{font-size:.55em; font-weight:650; color:var(--muted); margin-left:3px}
+  .kpi .lab{font-size:13px; color:var(--muted); margin-top:3px}
+
+  /* generic */
+  h2{font-size:clamp(23px,2.7vw,32px); letter-spacing:-.02em; margin:0 0 10px; font-weight:780}
+  .sub{color:var(--muted); margin:0 0 26px; max-width:860px}
+  section{padding:64px 0; border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+
+  figure{margin:0}
+  .shot{background:#0b0f16; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+  .shot video{display:block; width:100%; height:auto; background:#0b0f16}
+  figcaption{font-size:14px; color:var(--muted); margin-top:10px}
+  figcaption b{color:var(--ink); font-weight:650}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px; font-size:17px; letter-spacing:-.01em}
+  .card .meta{font-size:13.5px; color:var(--muted); margin:0 0 12px}
+  .foot{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:13.5px; color:var(--muted)}
+  .foot label{display:inline-flex; align-items:center; gap:7px; cursor:pointer; user-select:none}
+  .foot input{width:16px; height:16px; accent-color:var(--accent)}
+
+  .tabs{display:inline-flex; gap:4px; margin-left:auto; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:3px}
+  .tabs button{
+    font:inherit; font-size:13px; padding:4px 12px; border-radius:999px; border:0; background:transparent;
+    color:var(--muted); cursor:pointer;
+  }
+  .tabs button.on{background:var(--accent); color:#fff; font-weight:600}
+  .fig-head{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); margin-bottom:10px}
+  .fig-head b{color:var(--ink); font-weight:650}
+
+  /* pipeline steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:0 0 30px}
+  .step{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow)}
+  .step .n{
+    width:32px; height:32px; border-radius:9px; background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; font-weight:800; font-size:15px; margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px; font-size:17px}
+  .step p{margin:0; font-size:14px; color:var(--muted)}
+  .step code{font-size:12.5px; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+  .io{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-top:14px; flex-wrap:wrap}
+  .io span{padding:2px 8px; border-radius:6px; background:var(--bg); border:1px solid var(--line); font-family:ui-monospace, SFMono-Regular, Menlo, monospace}
+  pre.code{
+    margin:0; padding:14px 16px; border-radius:10px; background:var(--bg); border:1px solid var(--line);
+    font:12.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--muted);
+    overflow-x:auto; white-space:pre;
+  }
+
+  /* tables */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:720px}
+  th,td{padding:12px 16px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; background:var(--panel-2)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600; white-space:nowrap}
+  .chip{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12.5px; font-weight:700; white-space:nowrap}
+  .chip.ok{background:var(--ok-bg); color:var(--ok-ink)}
+  .chip.bad{background:var(--bad-bg); color:var(--bad-ink)}
+  .chip.warn{background:var(--warn-bg); color:var(--warn-ink)}
+
+  /* notice */
+  .notice{
+    display:flex; gap:14px; padding:18px 20px; border-radius:14px; border:1px solid var(--line);
+    background:var(--panel); box-shadow:var(--shadow); margin-top:22px; font-size:14.5px; color:var(--muted);
+  }
+  .notice b{color:var(--ink)}
+  .notice .ic{font-size:20px; line-height:1.2}
+
+  footer{padding:46px 0 60px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+  footer .row{display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:10px}
+  footer b{color:var(--ink)}
+
+  @media (max-width: 900px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .grid-2, .steps{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .nav-links{display:none}
+    section{padding:46px 0}
+    .hero{padding-top:38px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6feb"/><path d="M9 20l7-9 7 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      V2D-Ego
+    </a>
+    <div class="nav-links">
+      <a href="#pipeline">全链路</a>
+      <a href="#recon">4D 重建</a>
+      <a href="#retarget">机器人重定向</a>
+      <a href="#rl">RL 策略</a>
+      <a href="#generalize">跨视频泛化</a>
+      <a href="#metrics">验证指标</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/ShangyuLei-HIT/v2d-ego" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">物流机器人团队 · 具身智能数据管线</div>
+    <h1>一段视频，<br>一台会干活的机器人</h1>
+    <p class="lede">
+      把手机拍的第一人称操作视频，自动转换成<b>整台机器人的动作</b>与<b>可训练策略</b>。
+      单目视频输入 → 4D 场景重建 → 整机重定向 → 物理仿真强化学习，每一步都有独立审计与质量闸门。
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="#pipeline">看效果 ↓</a>
+      <a class="btn" href="https://github.com/ShangyuLei-HIT/v2d-ego" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      <a class="btn" href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/README.en.md" target="_blank" rel="noopener">English ↗</a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num">780<small>帧</small></div><div class="lab">26 秒视频逐帧全链路</div></div>
+      <div class="kpi"><div class="num">61<small>关节</small></div><div class="lab">整机重定向（含手指）</div></div>
+      <div class="kpi"><div class="num">20 000<small>次</small></div><div class="lab">每任务 PPO 更新</div></div>
+      <div class="kpi"><div class="num">5.55<small>mm</small></div><div class="lab">整机手腕跟踪误差</div></div>
+    </div>
+
+    <figure>
+      <div class="shot">
+        <video src="media/compare_whole_robot_26s.mp4" poster="media/poster_hero.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <figcaption><b>左：iPhone 第一人称原片（26 秒）</b>　右：重建轨迹驱动下的 Vega + Sharpa 整机机器人回放（780 帧、61 个活动关节、同时间轴）</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section id="pipeline">
+  <div class="wrap">
+    <h2>全链路：视频进，关节出</h2>
+    <p class="sub">三个阶段各自独立、各自留痕。任何一阶段不达标都会被拒绝接受，而不是调低阈值放行。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>理解与重建</h3>
+        <p>内参与相机轨迹、稠密深度、物体掩码与 6-DoF 位姿、双手 MANO 参数、物体网格配准与尺度标定。</p>
+        <div class="io">输出 <span>result.npz</span><span>trajectories_world.csv</span></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>机器人重定向</h3>
+        <p>MANO 正运动学 → 约束 IK；整段稀疏优化并保留原始关节角/角速度约束、碰撞球与小臂方向条件。</p>
+        <div class="io">输出 <span>robot_trajectory.npz</span><span>*_joint_trajectory.csv</span></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>仿真与策略</h3>
+        <p>Isaac Lab 环境 + RSL-RL PPO，1024 环境并行；评估时关闭物体辅助力/力矩，只靠策略自己完成。</p>
+        <div class="io">输出 <span>policy.pt</span><span>physical_replay_acceptance.json</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" data-pair>
+      <figure>
+        <div class="fig-head"><b>输入</b> · 第一人称原片</div>
+        <div class="shot"><video src="media/ego_26s.mp4" poster="media/poster_ego_26s.jpg" controls playsinline preload="metadata"></video></div>
+      </figure>
+      <figure>
+        <div class="fig-head"><b>输出</b> · 整机机器人回放</div>
+        <div class="shot"><video src="media/compare_whole_robot_26s.mp4" poster="media/poster_compare_whole_robot_26s.jpg" controls playsinline preload="none"></video></div>
+      </figure>
+      <div class="foot" style="grid-column:1/-1">
+        <label><input type="checkbox" class="sync" checked> 同步播放</label>
+        <span>高亮区域为机器人侧；两侧使用同一条重建时间轴。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recon">
+  <div class="wrap">
+    <h2>4D 重建：相机、物体、双手</h2>
+    <p class="sub">单目视频解出相机会聚与位姿、物体 6-DoF 与纹理网格、左右手 MANO 十五关节轴角，以及稠密深度与掩码。四视角查看器可以在真实相机坐标系下检查手与物体的对齐。</p>
+
+    <figure>
+      <div class="shot"><video src="media/compare_recon_26s.mp4" poster="media/poster_compare_recon_26s.jpg" controls playsinline preload="none"></video></div>
+      <figcaption><b>原片 / 相机视角 / 世界俯视 / 世界侧视 / 世界前视</b>　物体重投影掩码 IoU 均值 0.703（最低 0.433）</figcaption>
+    </figure>
+
+    <div class="grid-3" style="margin-top:20px">
+      <figure class="card">
+        <h3>双手 MANO 重建</h3>
+        <p class="meta">15 关节轴角 · 形状与尺度</p>
+        <div class="shot"><video src="media/hands3d_26s.mp4" poster="media/poster_hands3d_26s.jpg" controls playsinline preload="none"></video></div>
+      </figure>
+      <figure class="card">
+        <h3>手 + 小臂可视表面</h3>
+        <p class="meta">按观测方向补全前臂几何</p>
+        <div class="shot"><video src="media/mesh_26s.mp4" poster="media/poster_mesh_26s.jpg" controls playsinline preload="none"></video></div>
+      </figure>
+      <div class="card">
+        <h3>逐帧世界坐标数据</h3>
+        <p class="meta">780 帧 × 4 实体，wxyz 四元数</p>
+        <pre class="code">result.npz
+  camera_world        780 × 4×4
+  object_world        780 × 4×4
+  left_wrist_world    780 × 4×4
+  right_wrist_world   780 × 4×4
+  left_hand_pose      780 × 15×3   # 轴角
+  mano_shape / scale / valid_mask
+
+trajectories_world.csv
+  3120 行 = 4 实体 × 780 帧</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="retarget">
+  <div class="wrap">
+    <h2>重定向：从人手到整机机器人</h2>
+    <p class="sub">先解双手灵巧手，再把整条动作放进整机工作空间：腰部、双臂、手指与移动底座一起求解，原始躯干姿态与碰撞约束保持不变。</p>
+
+    <div class="grid-2" data-pair>
+      <div class="card">
+        <h3>Sharpa Wave 双灵巧手</h3>
+        <p class="meta">22 关节 / 手 · 780 帧全有效 · 限位误差 5.5e-08 rad</p>
+        <div class="shot"><video src="media/compare_hands_26s.mp4" poster="media/poster_compare_hands_26s.jpg" controls playsinline preload="metadata"></video></div>
+      </div>
+      <div class="card">
+        <h3>Vega + Dexmate 整机</h3>
+        <p class="meta">95 个可视部件 · 61 个活动关节 · 手腕误差 5.55 mm</p>
+        <div class="shot"><video src="media/compare_whole_robot_26s.mp4" poster="media/poster_compare_whole_robot_26s.jpg" controls playsinline preload="none"></video></div>
+      </div>
+      <div class="foot" style="grid-column:1/-1">
+        <label><input type="checkbox" class="sync" checked> 同步播放</label>
+        <span>左：双手重定向　右：整机重定向　均与原片同时间轴</span>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:16px">注：整段稀疏 IK 的误差针对<b>重建出来的目标</b>，不是对真实世界的绝对精度。</p>
+  </div>
+</section>
+
+<section id="rl">
+  <div class="wrap">
+    <h2>RL 策略：跑得通才算数据</h2>
+    <p class="sub">重定向动作驱动 Isaac Lab 环境训练策略。评估时关闭物体辅助力与力矩，不允许重置、不允许外部干预——跑不过就是跑不过。</p>
+
+    <div class="grid-2">
+      <div class="card" data-pair>
+        <h3>纸盒 · 13 秒 <span class="chip ok">通过</span></h3>
+        <p class="meta">20000 次 PPO 更新 · 无辅助首回合 260 步全部完成 · 物体位置误差均值 3.95 cm</p>
+        <div class="grid-2" style="gap:12px">
+          <figure>
+            <div class="fig-head"><b>原片</b></div>
+            <div class="shot"><video src="media/ego_13s.mp4" poster="media/poster_ego_13s.jpg" controls playsinline preload="metadata"></video></div>
+          </figure>
+          <figure>
+            <div class="fig-head"><b>最终策略</b>
+              <span class="tabs" data-view-target="#rl-tissue">
+                <button class="on" data-src="media/rl_tissue_third.mp4" data-poster="media/poster_rl_tissue_third.jpg">第三人称</button>
+                <button data-src="media/rl_tissue_first.mp4" data-poster="media/poster_rl_tissue_first.jpg">第一人称</button>
+              </span>
+            </div>
+            <div class="shot"><video id="rl-tissue" src="media/rl_tissue_third.mp4" poster="media/poster_rl_tissue_third.jpg" controls playsinline preload="none"></video></div>
+          </figure>
+        </div>
+        <div class="foot"><label><input type="checkbox" class="sync" checked> 同步播放</label><span>两侧同速、同时间轴</span></div>
+      </div>
+
+      <div class="card" data-pair>
+        <h3>飞机 · 26 秒 <span class="chip bad">未通过</span></h3>
+        <p class="meta">20000 次 PPO 更新 · 24.4 / 26 秒因物体位置误差超限终止 · 失败原样保留</p>
+        <div class="grid-2" style="gap:12px">
+          <figure>
+            <div class="fig-head"><b>原片</b></div>
+            <div class="shot"><video src="media/ego_26s.mp4" poster="media/poster_ego_26s.jpg" controls playsinline preload="none"></video></div>
+          </figure>
+          <figure>
+            <div class="fig-head"><b>最终策略</b>
+              <span class="tabs" data-view-target="#rl-airplane">
+                <button class="on" data-src="media/rl_airplane_third.mp4" data-poster="media/poster_rl_airplane_third.jpg">第三人称</button>
+                <button data-src="media/rl_airplane_first.mp4" data-poster="media/poster_rl_airplane_first.jpg">第一人称</button>
+              </span>
+            </div>
+            <div class="shot"><video id="rl-airplane" src="media/rl_airplane_third.mp4" poster="media/poster_rl_airplane_third.jpg" controls playsinline preload="none"></video></div>
+          </figure>
+        </div>
+        <div class="foot"><label><input type="checkbox" class="sync" checked> 同步播放</label><span>RL 片段在失败点 24.4 秒结束，原片仍可单独看完 26 秒</span></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <div class="ic">⚠️</div>
+      <div><b>我们刻意保留失败。</b>飞机任务的策略在 24.4 秒终止，页面里没有把它补帧、加速或拼接成"26 秒通过"。整段训练含失败与续训的并行去重时间：飞机约 70 小时 06 分，纸盒约 68 小时 59 分。这些是运动学回放 + 物理仿真结果，尚未上真机。</div>
+    </div>
+  </div>
+</section>
+
+<section id="generalize">
+  <div class="wrap">
+    <h2>跨视频泛化：三段公开视频，九条轨迹</h2>
+    <p class="sub">换成没有参与调参的三段公开发布视频（杯堆叠、簸箕双手、锅具），同一套默认参数直接跑通。结果如实标注：精度闸门未全部通过，其中簸箕案例保留为诊断分支。</p>
+
+    <figure style="margin-bottom:22px">
+      <div class="shot"><video src="media/heldout_mesh.mp4" poster="media/poster_heldout_mesh.jpg" controls playsinline preload="none"></video></div>
+      <figcaption><b>第二段视频（13 秒，未参与调参）的联合网格重建</b>　手、物体与可见小臂在同一坐标系下重建，未替换为手工几何</figcaption>
+    </figure>
+
+    <div class="grid-3">
+      <div class="card" data-pair>
+        <h3>杯堆叠</h3>
+        <p class="meta">137 帧 · 6.85 秒 · 腕部误差 29.4 → 15.9 mm</p>
+        <div class="fig-head"><b>原片</b></div>
+        <div class="shot"><video src="media/ego3_cup.mp4" poster="media/poster_ego3_cup.jpg" controls playsinline preload="none"></video></div>
+        <div class="fig-head" style="margin-top:12px"><b>机器人回放</b></div>
+        <div class="shot"><video src="media/robot3_cup.mp4" poster="media/poster_robot3_cup.jpg" controls playsinline preload="none"></video></div>
+        <div class="foot"><label><input type="checkbox" class="sync" checked> 同步播放</label></div>
+      </div>
+      <div class="card" data-pair>
+        <h3>簸箕 · 双手</h3>
+        <p class="meta">260 帧 · 13.00 秒 · 腕部误差 51.7 → 4.3 mm · 物体工作空间不可行，仅作诊断</p>
+        <div class="fig-head"><b>原片</b></div>
+        <div class="shot"><video src="media/ego3_dustpan.mp4" poster="media/poster_ego3_dustpan.jpg" controls playsinline preload="none"></video></div>
+        <div class="fig-head" style="margin-top:12px"><b>机器人回放</b></div>
+        <div class="shot"><video src="media/robot3_dustpan.mp4" poster="media/poster_robot3_dustpan.jpg" controls playsinline preload="none"></video></div>
+        <div class="foot"><label><input type="checkbox" class="sync" checked> 同步播放</label></div>
+      </div>
+      <div class="card" data-pair>
+        <h3>锅具</h3>
+        <p class="meta">299 帧 · 14.95 秒 · 腕部误差 26.3 → 2.5 mm · 锅柄方向由轮廓拟合修正</p>
+        <div class="fig-head"><b>原片</b></div>
+        <div class="shot"><video src="media/ego3_pan.mp4" poster="media/poster_ego3_pan.jpg" controls playsinline preload="none"></video></div>
+        <div class="fig-head" style="margin-top:12px"><b>机器人回放</b></div>
+        <div class="shot"><video src="media/robot3_pan.mp4" poster="media/poster_robot3_pan.jpg" controls playsinline preload="none"></video></div>
+        <div class="foot"><label><input type="checkbox" class="sync" checked> 同步播放</label></div>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:14px">三段视频共 696 帧、34.80 秒原速，产出九条 58 自由度轨迹，未裁切、未变速。</p>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="wrap">
+    <h2>验证指标</h2>
+    <p class="sub">所有数字来自独立审计产物（JSON / CSV），不是目测。通过、未通过、进行中分开标注。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>环节</th><th>已验证结果</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>输入视频</td><td>1280×800 第一人称，26.000 秒 / 780 帧 / 30 fps，完整解码通过</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>4D 重建</td><td>相机、物体、左右腕各 780 帧全有效；双手深度对齐 780/780；物体重投影 IoU 均值 0.703</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>双手重定向</td><td>Sharpa，每手 22 关节 × 780 帧；限位误差 5.5e-08 rad；指关节速度 ≤ 6 rad/s</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>整机重定向</td><td>Vega+Dexmate，61 个活动关节 × 780 帧；手腕误差 5.55 mm / P95 22.8 mm</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>RL · 纸盒</td><td>20000 次 PPO 更新；无辅助首回合 13/13 秒完整通过</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>RL · 飞机</td><td>20000 次 PPO 更新；24.4/26 秒失败，如实保留</td><td><span class="chip bad">未通过</span></td></tr>
+          <tr><td>跨视频泛化</td><td>换一段未参与调参的 13 秒视频，同一套默认参数直接跑通</td><td><span class="chip ok">通过</span></td></tr>
+          <tr><td>三个公开 ego 任务</td><td>696 帧 / 9 条 58-DOF 轨迹；腕部误差官方 IK 29.4/51.7/26.3 mm → 优化 15.9/4.3/2.5 mm；精度闸门未全通过</td><td><span class="chip warn">未全通过</span></td></tr>
+          <tr><td>CaP / RL 预算对照</td><td>6 组 × 3 小时固定预算；0/6 通过完整无辅助物理回放</td><td><span class="chip warn">进行中</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot" style="margin-top:16px">单目深度没有独立测量验证，绝对尺度仍为估计值；以上毫米级误差均为<b>对重建目标的跟踪误差</b>，不等于相对真实世界的三维精度。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span><b>V2D-Ego</b> · 物流机器人团队</span>
+      <a href="https://github.com/ShangyuLei-HIT/v2d-ego" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/README.md" target="_blank" rel="noopener">中文 README</a>
+      <a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/README.en.md" target="_blank" rel="noopener">English README</a>
+      <a href="https://github.com/nvidia-isaac/video_to_data" target="_blank" rel="noopener">上游 NVIDIA Video-to-Data</a>
+    </div>
+    <p style="margin:0; max-width:900px">
+      本项目基于 NVIDIA 开源的 Video-to-Data（Apache-2.0）二次开发，<b>不是 NVIDIA 官方项目</b>，也不代表 NVIDIA 立场。
+      页面内视频均为真实运行输出，失败结果如实保留；机器人模型版权归各厂商所有，仅用于技术展示。内容采用 CC-BY-4.0。
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- 原片 / 结果 同步播放 ---- */
+  document.querySelectorAll("[data-pair]").forEach(function (card) {
+    var vids = card.querySelectorAll("video");
+    if (vids.length < 2) return;
+    var a = vids[0], b = vids[1];
+    var box = card.querySelector("input.sync");
+    if (!box) return;
+
+    function limit() {
+      var da = a.duration, db = b.duration;
+      if (!isFinite(da)) return db;
+      if (!isFinite(db)) return da;
+      return Math.min(da, db);
+    }
+    function seekTo(video, t) {
+      if (!video.readyState) return;
+      var lim = limit();
+      var target = isFinite(lim) ? Math.min(t, lim) : t;
+      if (target >= 0 && Math.abs(video.currentTime - target) > 0.04) {
+        video.currentTime = target;
+      }
+    }
+    function peer(v) { return v === a ? b : a; }
+
+    [a, b].forEach(function (v) {
+      v.addEventListener("play", function () {
+        if (!box.checked) return;
+        var other = peer(v);
+        var lim = limit();
+        if (isFinite(lim) && v.currentTime >= lim - 0.08) {
+          seekTo(v, 0); seekTo(other, 0);
+        }
+        seekTo(other, v.currentTime);
+        if (other.paused) other.play().catch(function () {});
+      });
+      v.addEventListener("pause", function () {
+        if (!box.checked) return;
+        var other = peer(v);
+        if (!other.paused) other.pause();
+      });
+      v.addEventListener("seeking", function () {
+        if (!box.checked) return;
+        seekTo(peer(v), v.currentTime);
+      });
+      v.addEventListener("timeupdate", function () {
+        if (!box.checked || v.paused) return;
+        var lim = limit();
+        if (isFinite(lim) && v.currentTime >= lim - 0.06) {
+          a.pause(); b.pause();
+        }
+      });
+    });
+  });
+
+  /* ---- 第一/第三人称切换（保留播放位置） ---- */
+  document.querySelectorAll("[data-view-target]").forEach(function (tabs) {
+    var target = tabs.getAttribute("data-view-target");
+    var video = document.querySelector(target);
+    if (!video) return;
+    tabs.querySelectorAll("button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.classList.contains("on")) return;
+        var time = video.currentTime;
+        var wasPlaying = !video.paused;
+        video.src = btn.getAttribute("data-src");
+        video.poster = btn.getAttribute("data-poster");
+        video.load();
+        video.addEventListener("loadedmetadata", function once() {
+          video.removeEventListener("loadedmetadata", once);
+          try { video.currentTime = Math.min(time, video.duration || time); } catch (e) {}
+          if (wasPlaying) video.play().catch(function () {});
+        });
+        tabs.querySelectorAll("button").forEach(function (x) {
+          x.classList.toggle("on", x === btn);
+        });
+      });
+    });
+  });
+
+  /* ---- 内嵌播放时避免页面跟着滚动抖动 ---- */
+  document.querySelectorAll("video").forEach(function (v) {
+    v.addEventListener("play", function () {
+      document.querySelectorAll("video").forEach(function (o) {
+        if (o !== v && !o.paused && !o.closest("[data-pair]")) o.pause();
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
