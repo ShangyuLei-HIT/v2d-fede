@@ -2,7 +2,7 @@
 
 ## 本项目与上游的关系 / Relation to upstream
 
-V2D-Ego 是一个**基于 NVIDIA 开源的 Video-to-Data（V2D）** 进行二次开发的工程项目。
+具身双源项目的 V2D 路线基于 NVIDIA 开源的 Video to Data 进行二次开发。
 
 - 上游仓库：<https://github.com/nvidia-isaac/video_to_data>
 - 上游许可：源码 Apache-2.0；文档与技能文件 CC-BY-4.0（见上游仓库 `LICENSE`）
@@ -32,7 +32,7 @@ V2D-Ego 是一个**基于 NVIDIA 开源的 Video-to-Data（V2D）** 进行二次
 
 - 代码（`v2d_ego/`、`tests/`）：**Apache-2.0**。
 - 文档（`README.md`、`README.en.md`、`NOTICE.md`、`LICENSE.md`、`docs/` 下的文字内容）与演示媒体（`docs/media/` 下的视频与图片）：**CC-BY-4.0**。
-- 引用时请注明：`V2D-Ego, Logistics Robot Team (ShangyuLei-HIT), https://github.com/ShangyuLei-HIT/v2d-ego`。
+- 引用时请注明：`具身双源（V2D × FEDE）, Logistics Robot Team (ShangyuLei-HIT), https://github.com/ShangyuLei-HIT/v2d-fede`。
 
 ## 数据与隐私
 

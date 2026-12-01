@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="具身双源（V2D × FEDE）中期成果。第一人称视频重定向、CaP 物流仿真、机器人动作数据与验证。">
+  <meta name="description" content="具身双源项目中期成果。第一人称视频重定向、CaP 物流仿真、机器人动作数据与验证。">
   <meta name="theme-color" content="#f7f7f2">
-  <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-ego/media/airplane_optimized_upper.jpg">
-  <title>具身双源（V2D × FEDE）｜物流机器人动作数据</title>
-  <link rel="stylesheet" href="showcase.css?v=3">
+  <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-fede/media/airplane_optimized_upper.jpg">
+  <title>具身双源｜物流机器人动作数据</title>
+  <link rel="stylesheet" href="showcase.css?v=4">
   <script src="showcase.js?v=3" defer></script>
 </head>
 <body>
 <header class="topbar">
   <nav class="shell nav" aria-label="主导航">
-    <a class="brand" href="#top">具身双源 <span>V2D × FEDE</span></a>
+    <a class="brand" href="#top">具身双源</a>
     <div class="nav-links">
-      <a href="#v2d">V2D · 视频到动作</a>
-      <a href="#fede">FEDE · 物流仿真</a>
-      <a class="repo-link" href="https://github.com/ShangyuLei-HIT/v2d-ego">GitHub</a>
+      <a href="#v2d">视频到动作</a>
+      <a href="#fede">物流仿真</a>
+      <a class="repo-link" href="https://github.com/ShangyuLei-HIT/v2d-fede">GitHub</a>
     </div>
   </nav>
 </header>
@@ -25,30 +25,30 @@
   <div class="hero">
     <div class="hero-copy">
       <p class="kicker">物流机器人 · 中期展示</p>
-      <h1>具身双源 <span>V2D × FEDE</span></h1>
-      <p class="hero-lead">给物流机器人做训练数据</p>
-      <p>机器人学抓取、扫码和换箱，需要知道每一步怎么动。我们把真人示范转成机器人动作，也在虚拟工位里让机器人执行任务，记录可用于训练和评估的轨迹。</p>
+      <h1>具身双源</h1>
+      <p class="hero-lead">面向物流机器人的双源动作数据引擎</p>
+      <p>项目从真人操作视频和物流仿真中获取动作轨迹，用于抓取、扫码和周转箱更换等作业的训练与评估。</p>
       <div class="hero-actions">
-        <a class="button primary" href="#v2d">看视频如何变成动作</a>
-        <a class="button" href="#fede">看仿真里的物流任务</a>
+        <a class="button primary" href="#v2d">视频如何变成动作</a>
+        <a class="button" href="#fede">仿真中的物流场景</a>
       </div>
     </div>
     <figure class="hero-figure">
       <div class="media-frame"><video controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="飞机任务，整段 IK 与小臂方向约束，上半身视角"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-      <figcaption><span><strong>真人动作转成机器人动作</strong><br>机器人根据视频重建的轨迹复现双手操作。</span><span>26 秒 · 运动学回放</span></figcaption>
+      <figcaption><span><strong>从真人示范到机器人动作</strong><br>机器人根据视频重建的轨迹复现双手操作。</span><span>26 秒 · 运动学回放</span></figcaption>
     </figure>
   </div>
 
   <dl class="routes" id="routes">
-    <div><dt>V2D · 视频采集</dt><dd>从真人示范恢复手和物体的运动，再转成机器人关节轨迹。</dd></div>
-    <div><dt>FEDE · 仿真生成</dt><dd>在不同虚拟工位执行任务，记录机器人每一步怎么动。</dd></div>
-    <div><dt>两路数据的结合</dt><dd>已用视频轨迹为仿真程序生成候选动作，并在仿真中评估。</dd></div>
+    <div><dt>V2D（Video to Data）</dt><dd>视频转数据。从真人示范重建手与物体的运动，并转换为机器人关节轨迹。</dd></div>
+    <div><dt>FEDE（Failure-aware Embodied Data Engine）</dt><dd>具备失败感知能力的具身数据引擎。在物流仿真中生成任务，并记录动作轨迹及成功、失败等执行结果。</dd></div>
+    <div><dt>双源数据协同</dt><dd>以视频重建轨迹为参考生成候选动作，并在物理仿真中评估。</dd></div>
   </dl>
 
   <section class="section" id="v2d" aria-labelledby="v2d-title">
     <div class="section-head">
       <h2 id="v2d-title">V2D · 视频到动作</h2>
-      <p>从一段真人操作视频里提取手和物体的运动，再算出机器人各个关节该怎么动。输出的轨迹可直接回放，也能作为仿真训练的参考。</p>
+      <p>从第一人称操作视频重建手与物体的运动，并求解机器人关节轨迹。输出可用于动作回放和仿真训练。</p>
     </div>
     <section class="subsection" id="pipeline" aria-labelledby="pipeline-title">
       <div class="subsection-head">
@@ -64,7 +64,7 @@
               <video controls playsinline preload="none" src="media/ego_26s.mp4" poster="media/poster_ego_26s.jpg" aria-label="案例一 · 真人操作示范"></video>
               <button class="play-media" type="button" aria-label="播放案例一 · 真人操作示范" hidden></button>
             </div>
-            <p class="panel-foot">这是系统的输入。第一人称镜头展示操作者如何抓持并翻转物体。</p>
+            <p class="panel-foot">第一人称镜头记录双手抓持与翻转物体的过程，为动作重建提供输入。</p>
           </article>
           <article class="panel clip-card" id="recon">
             <h5 class="panel-head">位姿重建</h5>
@@ -72,7 +72,7 @@
               <video controls playsinline preload="none" src="media/airplane_pose_26s.mp4" poster="media/airplane_pose_26s.jpg" aria-label="案例一 · 位姿重建"></video>
               <button class="play-media" type="button" aria-label="播放案例一 · 位姿重建" hidden></button>
             </div>
-            <p class="panel-foot">从视频估计双手和物体每一帧的位置与朝向，并补出画面中可见的小臂。</p>
+            <p class="panel-foot">逐帧估计双手与物体的位置和朝向，并重建画面中可见的小臂。</p>
           </article>
           <article class="panel clip-card">
             <h5 class="panel-head">动作重定向</h5>
@@ -80,7 +80,7 @@
               <video controls playsinline preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="案例一 · 动作重定向"></video>
               <button class="play-media" type="button" aria-label="播放案例一 · 动作重定向" hidden></button>
             </div>
-            <p class="panel-foot">把人的动作换算成机器人关节轨迹。画面展示整段轨迹同时求解，并约束小臂朝向，得到这段更连贯的机器人动作。</p>
+            <p class="panel-foot">将真人动作转换为机器人关节轨迹。方法对整段动作进行联合求解并约束小臂朝向，以减小关节角度跳变。</p>
           </article>
           <article class="panel clip-card" id="rl">
             <h5 class="panel-head">物理仿真验证</h5>
@@ -88,7 +88,7 @@
               <video controls playsinline preload="none" src="media/rl_airplane_third.mp4" poster="media/poster_rl_airplane_third.jpg" aria-label="案例一 · 物理仿真验证"></video>
               <button class="play-media" type="button" aria-label="播放案例一 · 物理仿真验证" hidden></button>
             </div>
-            <p class="panel-foot">用这条轨迹指导强化学习，在有接触和摩擦的仿真里执行。物体位置偏差超限，运行在 24.4/26 秒终止。</p>
+            <p class="panel-foot">以关节轨迹指导强化学习，并在模拟接触与摩擦的环境中执行。物体位置偏差超限，运行于第 24.4 秒终止，目标时长为 26 秒。</p>
           </article>
         </div>
       </section>
@@ -109,7 +109,7 @@
               <video controls playsinline preload="none" src="media/tissue_pose_13s.mp4" poster="media/tissue_pose_13s.jpg" aria-label="案例二 · 位姿重建"></video>
               <button class="play-media" type="button" aria-label="播放案例二 · 位姿重建" hidden></button>
             </div>
-            <p class="panel-foot">把双手、物体和可见小臂放进同一个三维场景，得到随时间变化的位置与朝向。</p>
+            <p class="panel-foot">在统一的三维坐标系中重建双手、物体和可见小臂，获得其位置与朝向随时间的变化。</p>
           </article>
           <article class="panel clip-card">
             <h5 class="panel-head">动作重定向</h5>
@@ -117,7 +117,7 @@
               <video controls playsinline preload="none" src="media/tissue_optimized_13s.mp4" poster="media/tissue_optimized_13s.jpg" aria-label="案例二 · 动作重定向"></video>
               <button class="play-media" type="button" aria-label="播放案例二 · 动作重定向" hidden></button>
             </div>
-            <p class="panel-foot">把重建结果映射到机器人双臂和手指，回放机器人应做的动作。</p>
+            <p class="panel-foot">将重建的动作映射到机器人双臂和手指，并回放生成的关节轨迹。</p>
           </article>
           <article class="panel clip-card" id="validation">
             <h5 class="panel-head">物理仿真验证</h5>
@@ -125,7 +125,7 @@
               <video controls playsinline preload="none" src="media/tissue_rl_13s.mp4" poster="media/poster_tissue_rl_13s.jpg" aria-label="案例二 · 物理仿真验证"></video>
               <button class="play-media" type="button" aria-label="播放案例二 · 物理仿真验证" hidden></button>
             </div>
-            <p class="panel-foot">仿真中的策略靠机器人自身动作控制物体。关闭辅助力和力矩后，首回合完成 13/13 秒。</p>
+            <p class="panel-foot">在关闭物体辅助力与力矩的条件下，机器人首回合完成全部 13 秒动作。</p>
           </article>
         </div>
       </section>
@@ -134,7 +134,7 @@
     <section class="subsection" id="retarget" aria-labelledby="retarget-title">
       <div class="subsection-head">
         <h3 id="retarget-title">动作重定向对照</h3>
-        <p>两段都来自案例一。同步播放可看到，左侧整段计算机器人如何跟随小臂方向，动作更连贯，右侧采用官方流程逐帧计算，部分关节会突然转动。</p>
+        <p>两段回放均基于案例一。左侧联合求解整段动作并约束小臂朝向，右侧使用官方逐帧方案。同步播放可比较两组动作的连续性。</p>
       </div>
       <div class="panel compare" data-compare>
         <div class="panel-toolbar">
@@ -166,14 +166,14 @@
           <div><strong>159.96°</strong><span>相邻帧手臂关节最大跳变</span></div>
         </div>
       </div>
-      <p class="note">数字表示相邻两帧之间手臂关节角度变化的最大值。改进版还校准了机器人胸前的操作范围。 <a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
+      <p class="note">数字表示相邻两帧之间手臂关节角度变化的最大值。改进版还校准了机器人胸前的操作范围。 <a href="https://github.com/ShangyuLei-HIT/v2d-fede/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
     </section>
   </section>
 
   <section class="section" id="fede" aria-labelledby="fede-title">
     <div class="section-head">
       <h2 id="fede-title">FEDE · 物流仿真与动作生成</h2>
-      <p>我们在仿真中搭建不同的物流工位（EAL），再由模型把任务写成可执行程序（CaP）。机器人在仿真里执行程序，每一步的动作和任务结果都会被记录下来。</p>
+      <p>EAL 生成物流仿真工位，模型通过 CaP 生成任务程序。机器人在物理仿真中执行程序，系统记录动作轨迹和任务结果。</p>
     </div>
     <section class="subsection" id="actions" aria-labelledby="actions-title">
       <div class="subsection-head">
@@ -189,7 +189,7 @@
               <video controls playsinline preload="none" src="media/cap_g1_20s.mp4" poster="media/poster_cap_g1_20s.jpg" aria-label="包裹供包 · Unitree G1 · 20 秒速览"></video>
               <button class="play-media" type="button" aria-label="播放包裹供包 · Unitree G1 · 20 秒速览" hidden></button>
             </div>
-            <p class="panel-foot">快速看完抓取、扫码和送上输送带三个关键动作。</p>
+            <p class="panel-foot">展示抓取、扫码和送上输送带三个关键动作。</p>
           </article>
           <article class="panel clip-card">
             <h5 class="panel-head">第三人称全程 · 1:23</h5>
@@ -219,7 +219,7 @@
               <video controls playsinline preload="none" src="media/cap_tiago_20s.mp4" poster="media/poster_cap_tiago_20s.jpg" aria-label="周转箱更换 · PAL TIAGo++ · 20 秒速览"></video>
               <button class="play-media" type="button" aria-label="播放周转箱更换 · PAL TIAGo++ · 20 秒速览" hidden></button>
             </div>
-            <p class="panel-foot">快速看完取走载货箱、交付和空箱补位。</p>
+            <p class="panel-foot">展示载货箱取出、交付及空箱补位。</p>
           </article>
           <article class="panel clip-card">
             <h5 class="panel-head">第三人称全程 · 11:05</h5>
@@ -427,7 +427,7 @@
   </section>
   <footer class="footer">
     <p>具身双源 · 物流机器人团队</p>
-    <div><a href="https://github.com/ShangyuLei-HIT/v2d-ego/tree/main/fede">FEDE 源码</a><a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md">证据索引</a><a href="https://github.com/ShangyuLei-HIT/v2d-ego">README</a></div>
+    <div><a href="https://github.com/ShangyuLei-HIT/v2d-fede/tree/main/fede">FEDE 源码</a><a href="https://github.com/ShangyuLei-HIT/v2d-fede/blob/main/docs/evidence.md">证据索引</a><a href="https://github.com/ShangyuLei-HIT/v2d-fede">README</a></div>
   </footer>
 </main>
 </body>

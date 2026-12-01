@@ -36,7 +36,6 @@ button { cursor: pointer; }
 .topbar { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); background: rgba(247, 247, 242, .96); }
 .nav { min-height: 67px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); font-size: 1.13rem; font-weight: 750; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
-.brand span { font-size: .875rem; font-weight: 550; letter-spacing: .04em; color: var(--muted); }
 .nav-links { display: flex; flex-wrap: wrap; gap: clamp(12px, 2.1vw, 30px); align-items: center; }
 .nav-links a { color: var(--muted); text-decoration: none; white-space: nowrap; font-size: .875rem; }
 .nav-links a:hover { color: var(--accent); text-decoration: underline; }
@@ -45,7 +44,6 @@ button { cursor: pointer; }
 .kicker, .label { margin: 0; color: var(--accent); font-weight: 650; letter-spacing: .08em; font-size: .875rem; }
 h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.18; letter-spacing: -.025em; }
 h1 { margin: 13px 0 18px; font-size: clamp(2.65rem, 5.4vw, 4.75rem); }
-.hero h1 span { display: block; margin-top: 9px; font: 650 clamp(1.18rem, 2.3vw, 1.85rem)/1.3 var(--sans); letter-spacing: .045em; color: var(--accent); }
 .hero-copy > p:not(.kicker) { color: var(--muted); max-width: 34em; margin: 0; }
 .hero-copy > p.hero-lead { margin-bottom: 8px; color: var(--ink); font-size: clamp(1.15rem, 2.1vw, 1.6rem); font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }

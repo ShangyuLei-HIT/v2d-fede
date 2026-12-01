@@ -15,8 +15,8 @@ dependencies = ["numpy>=1.23"]
 test = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://github.com/ShangyuLei-HIT/v2d-ego"
-Demo = "https://shangyulei-hit.github.io/v2d-ego/"
+Homepage = "https://github.com/ShangyuLei-HIT/v2d-fede"
+Demo = "https://shangyulei-hit.github.io/v2d-fede/"
 
 [tool.setuptools]
 packages = ["v2d_ego"]

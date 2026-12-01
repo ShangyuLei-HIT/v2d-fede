@@ -13,8 +13,8 @@
 推荐署名格式：
 
 ```
-V2D-Ego — Logistics Robot Team (ShangyuLei-HIT)
-https://github.com/ShangyuLei-HIT/v2d-ego
+具身双源（V2D × FEDE） — Logistics Robot Team (ShangyuLei-HIT)
+https://github.com/ShangyuLei-HIT/v2d-fede
 Licensed under CC-BY-4.0
 ```
 
