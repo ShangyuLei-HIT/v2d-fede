@@ -19,7 +19,8 @@
 ```
 video_to_data/reconstruction/data/outputs/
 ├── airplane_official_26s_provided_mesh/   26 秒视频的重建结果
-├── airplane_robot_26s/                    Sharpа 双手重定向
+├── airplane_official_physical_26s/        官方基线（固定躯干逐帧 IK）审计与物理诊断
+├── airplane_robot_26s/                    Sharpa 双手重定向
 ├── airplane_whole_robot_26s/              Vega + Dexmate 整机重定向
 ├── v2d_default_v1/                        默认算法、质量闸门、第二段视频泛化
 ├── three_ego_tasks_20261109/              三段公开 ego 视频、九条轨迹
@@ -93,7 +94,42 @@ video_to_data/reconstruction/data/outputs/
 | 完整无辅助物理回放 | 0 / 6 通过 | `cap_rl_20261125/study/physical_replay_acceptance.json` |
 | 终点评分 | 各分支原生 reward，禁止事后挑选主路 | `cap_rl_20261125/study/final_report.md` |
 
----
+## 7. 官方基线对照（26 秒飞机任务）
+
+演示页第 04 节与 README「官方基线 vs 我们的改进」中的对照组数字来自官方流程审计：
+
+| 声明 | 数值 | 记录位置 |
+|---|---|---|
+| 官方固定躯干逐帧 IK · 手腕位置误差 | 均值 12.73 cm / P95 17.43 cm / 最大 27.47 cm | `airplane_official_physical_26s` 审计记录 |
+| 官方固定躯干逐帧 IK · 手腕朝向误差 | 均值 56.37° | 同上 |
+| 官方固定躯干逐帧 IK · 相邻帧手臂关节最大跳变 | 159.96° | 同上 |
+| 双手腕同时 < 4 cm 的帧 | 0 / 780 | 同上 |
+| 官方验收结论 | 不合格（未满足官方建议验收要求） | 同上 |
+| 上游 simple 2DGS 网格尺度导出偏差 | 相对 4.7367%，最大顶点偏差 7.56 mm | `mesh_scale_export_audit.json` |
+| 修正后重建与位姿一致性 | 780 帧位姿数组不变 | 同上 |
+
+> 官方基线审计页（`official_v2d_airplane_26s_media_package.html`，生成时间
+> 2026-10-28T04:19:06Z）同时说明了审计边界：该审计针对官方重建默认配置、支撑面推断
+> 与固定躯干逐帧 IK 路径，**不构成**对 V2D 完整 CHORD 算法本身的否定。
+> 两组误差都是对重建目标的跟踪误差；官方基线与改进版使用不同的基线配置。
+
+## 8. 展示素材与来源
+
+演示页 `docs/index.html` 的视频均为真实运行输出的直接导出或无损转码，未做内容修改：
+
+| 演示素材 | 来源 | 说明 |
+|---|---|---|
+| `compare_whole_robot_26s.mp4` 等 26 s 对照 | `airplane_whole_robot_26s` 渲染产物 | 原片 / Sharpa / 整机 / 重建对照 |
+| `ik_compare_airplane_26s.mp4` | `airplane_whole_robot_26s` 的 `current_render/three_methods` | 官方初版 / 整段 IK / 整段 IK+小臂；原始 1440×800 素材在私有工作区，公开版为 960×534 转码 |
+| `official_vega_26s.mp4` | `airplane_official_physical_26s` 审计包 | 官方固定躯干逐帧 IK 基线单路回放（sha256 `216ee985…`） |
+| `ik_compare_tissue_13s.mp4`、`tissue_*.mp4` | 纸盒（纸巾盒）任务运行与 held-out 复跑 | 四段均为 13 s 完整原速；重定向为无物理运动学回放 |
+| `rl_tissue_*.mp4`、`rl_airplane_*.mp4` | RL 最终评估回放 | 第一 / 第三人称；飞机片段止于 24.4 s |
+| `ego3_*.mp4`、`robot3_*.mp4` | `three_ego_tasks_20261109` | 三段公开 ego 视频与九条轨迹对应的回放 |
+| `cap_g1_20s.mp4`、`cap_tiago_20s.mp4` | EAL / CaP 运行 | 原速关键片段拼接，各 20 s；对应单次任务验证 |
+| `heldout_mesh.mp4` | `v2d_default_v1` | 第二段 13 s 未参与调参视频的联合网格重建 |
+
+> 视频中的机器人动作是运动学回放或物理仿真，不是真机执行；机器人模型版权归各厂商所有，
+> 仅用于技术展示。
 
 ## 关于"误差"的定义
 
