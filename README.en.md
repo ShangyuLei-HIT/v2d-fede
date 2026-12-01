@@ -141,7 +141,7 @@ bundle = ResultBundle.load("result.npz")
 report = validate(bundle)      # {"frames": 780, "rigid": {...}, "passed": True}
 ```
 
-This is the first gate of our quality pipeline: rotation block orthonormal, determinant 1, homogeneous bottom row `[0,0,0,1]`, consistent frame counts, and validity masks that are not empty. CI runs 18 tests on Python 3.9 / 3.11 / 3.12 (`python -m pytest`).
+This is the first gate of our quality pipeline: rotation block orthonormal, determinant 1, homogeneous bottom row `[0,0,0,1]`, consistent frame counts, and validity masks that are not empty. CI runs 18 tests on Python 3.10 / 3.12 / 3.13 (`python -m pytest`).
 
 ---
 

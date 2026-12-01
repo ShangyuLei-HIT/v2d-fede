@@ -139,7 +139,7 @@ bundle = ResultBundle.load("result.npz")
 report = validate(bundle)      # {"frames": 780, "rigid": {...}, "passed": True}
 ```
 
-它做的正是质量闸门的第一道检查：旋转块是否正交、行列式是否为 1、齐次末行是否为 `[0,0,0,1]`、各数组帧数是否一致、有效性掩码是否整段为零。CI 在 Python 3.9 / 3.11 / 3.12 上跑 18 个测试（`python -m pytest`）。
+它做的正是质量闸门的第一道检查：旋转块是否正交、行列式是否为 1、齐次末行是否为 `[0,0,0,1]`、各数组帧数是否一致、有效性掩码是否整段为零。CI 在 Python 3.10 / 3.12 / 3.13 上跑 18 个测试（`python -m pytest`）。
 
 ---
 
