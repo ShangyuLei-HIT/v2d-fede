@@ -30,6 +30,7 @@ V2D-Ego 是一个**基于 NVIDIA 开源的 Video-to-Data（V2D）** 进行二次
 
 ## 本仓库内容许可 / Licence of this repository
 
+- 代码（`v2d_ego/`、`tests/`）：**Apache-2.0**。
 - 文档（`README.md`、`README.en.md`、`NOTICE.md`、`LICENSE.md`、`docs/` 下的文字内容）与演示媒体（`docs/media/` 下的视频与图片）：**CC-BY-4.0**。
 - 引用时请注明：`V2D-Ego, Logistics Robot Team (ShangyuLei-HIT), https://github.com/ShangyuLei-HIT/v2d-ego`。
 

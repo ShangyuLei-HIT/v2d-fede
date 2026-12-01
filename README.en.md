@@ -6,7 +6,7 @@
 
 Monocular video · 4D reconstruction · Whole-robot retargeting · Physics-based RL · Auditable at every step
 
-[🌐 Live demo](https://shangyulei-hit.github.io/v2d-ego/) · [中文](README.md) · [Verified results](#how-far-does-it-actually-get) · [Relation to upstream](#relation-to-nvidia-video-to-data)
+[🌐 Live demo](https://shangyulei-hit.github.io/v2d-ego/) · [中文](README.md) · [Verified results](#how-far-does-it-actually-get) · [Relation to upstream](#relation-to-nvidia-video-to-data) · ![CI](https://github.com/ShangyuLei-HIT/v2d-ego/actions/workflows/ci.yml/badge.svg)
 
 [![V2D-Ego: iPhone egocentric footage on the left, retargeted Vega + Sharpa whole-robot replay on the right](docs/media/hero.gif)](https://shangyulei-hit.github.io/v2d-ego/)
 
@@ -122,6 +122,26 @@ Every number below comes from an independent audit artifact (JSON/CSV), not from
 ```
 
 **Quality gates are the design principle**: each stage writes an independent acceptance artifact (`retarget_validation.json`, `acceptance.json`, `physical_replay_acceptance.json`). If a gate fails, the result is **rejected**, never silently accepted by loosening a threshold. That is why the three public ego tasks are reported as diagnostics rather than wins.
+
+---
+
+## Trajectory format and validator
+
+Every transform in `result.npz` is a 4x4 homogeneous matrix: per-frame world poses for the camera, the object and both wrists, plus MANO parameters and a gravity-alignment transform. `v2d_ego` in this repository is a NumPy-only reader and validator, so anyone who receives a bundle can check it independently:
+
+```bash
+python -m v2d_ego validate result.npz        # frame consistency + rigid motion + validity masks
+python -m v2d_ego export result.npz out.csv  # long-format CSV, 4 entities x N frames
+```
+
+```python
+from v2d_ego import ResultBundle, validate
+
+bundle = ResultBundle.load("result.npz")
+report = validate(bundle)      # {"frames": 780, "rigid": {...}, "passed": True}
+```
+
+This is the first gate of our quality pipeline: rotation block orthonormal, determinant 1, homogeneous bottom row `[0,0,0,1]`, consistent frame counts, and validity masks that are not empty. CI runs 18 tests on Python 3.9 / 3.11 / 3.12 (`python -m pytest`).
 
 ---
 

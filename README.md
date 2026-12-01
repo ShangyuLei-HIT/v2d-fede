@@ -6,7 +6,7 @@
 
 单目视频 · 4D 场景重建 · 整机重定向 · 物理仿真 RL · 每一步可复核
 
-[🌐 在线演示](https://shangyulei-hit.github.io/v2d-ego/) · [English](README.en.md) · [已验证指标](#已验证到什么程度) · [与上游的关系](#与-nvidia-video-to-data-的关系)
+[🌐 在线演示](https://shangyulei-hit.github.io/v2d-ego/) · [English](README.en.md) · [已验证指标](#已验证到什么程度) · [与上游的关系](#与-nvidia-video-to-data-的关系) · ![CI](https://github.com/ShangyuLei-HIT/v2d-ego/actions/workflows/ci.yml/badge.svg)
 
 [![V2D-Ego：左侧为 iPhone 第一人称原片，右侧为重定向后的 Vega + Sharpa 整机机器人](docs/media/hero.gif)](https://shangyulei-hit.github.io/v2d-ego/)
 
@@ -120,6 +120,26 @@
 ```
 
 **质量闸门**是贯穿始终的设计原则：每一阶段都写独立的验收产物（`retarget_validation.json`、`acceptance.json`、`physical_replay_acceptance.json`），任何一项不达标就**拒绝接受**，而不是调低阈值。三条公开 ego 任务里，我们把未通过精度的结果保留为诊断分支，就是这条原则的证明。
+
+---
+
+## 轨迹数据与校验工具
+
+`result.npz` 里每个变换都是 4×4 齐次矩阵：相机、物体、左右腕的逐帧世界位姿，加上 MANO 参数与重力对齐变换。仓库里的 `v2d_ego` 是一个只依赖 NumPy 的读取与校验工具，拿到数据包就能独立验：
+
+```bash
+python -m v2d_ego validate result.npz        # 帧数一致性 + 刚体性 + 有效性掩码
+python -m v2d_ego export result.npz out.csv  # 导出 4 实体 × N 帧的长表 CSV
+```
+
+```python
+from v2d_ego import ResultBundle, validate
+
+bundle = ResultBundle.load("result.npz")
+report = validate(bundle)      # {"frames": 780, "rigid": {...}, "passed": True}
+```
+
+它做的正是质量闸门的第一道检查：旋转块是否正交、行列式是否为 1、齐次末行是否为 `[0,0,0,1]`、各数组帧数是否一致、有效性掩码是否整段为零。CI 在 Python 3.9 / 3.11 / 3.12 上跑 18 个测试（`python -m pytest`）。
 
 ---
 

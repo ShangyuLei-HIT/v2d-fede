@@ -20,9 +20,9 @@ Licensed under CC-BY-4.0
 
 ## 软件
 
-本仓库是演示仓库，**不包含上游软件源码**，因此不直接授予任何软件许可。
+本仓库中的 `v2d_ego/` Python 包（轨迹读取与校验工具）采用 **Apache-2.0** 许可，与上游保持一致，便于与 V2D 生态组合使用。
 
-它所展示的管线基于 NVIDIA [Video-to-Data](https://github.com/nvidia-isaac/video_to_data)，
+本仓库是演示仓库，**不包含上游软件源码**。它所展示的管线基于 NVIDIA [Video-to-Data](https://github.com/nvidia-isaac/video_to_data)，
 其源码遵循 **Apache-2.0**，文档与技能文件遵循 **CC-BY-4.0**。第三方模型、数据集与机器人资产
 （MANO、Isaac Sim / Isaac Lab、Sharpa Wave、Vega / Dexmate 等）遵循各自原始许可，
 详见 [NOTICE.md](NOTICE.md)。
