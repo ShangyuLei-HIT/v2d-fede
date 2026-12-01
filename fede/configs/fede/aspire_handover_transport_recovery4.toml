@@ -1,0 +1,118 @@
+# One more native repair round after the public qpos audit of recovery3.
+schema = "fede.aspire.single_task.v1"
+
+[pilot]
+task = "two_arm_handover"
+max_revisions = 53
+max_episodes = 450
+
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+
+[budget]
+max_llm_calls = 98
+max_input_tokens = 13600000
+max_output_tokens = 950000
+max_llm_usd = 0
+
+[execution]
+max_steps = 5000
+capture_videos = true
+
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_transport_recovery3_20261024"
+grasping_change_reason = "The previous native seed reached Arm0 transport but the generated CONTACT_MARGIN/GAP_MARGIN rejected a public qpos that passed the registered CONTACT_MIN/GAP_MIN, then recovery lost contact. Use the public recovery3 audit, remove those unsupported extra thresholds, preserve fresh registered contact checks, and only recover after actual contact_ok failure. Keep recovery bounded and inline or use documented public calls; never add an unregistered helper, continue stale motion, or claim receiver execution before verified retention."
+
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+
+[feedback]
+public_review_path = "/workspace/fede/runs/test/aspire_handover_transport_recovery4_preflight/static_review.json"
+public_review_sha256 = "sha256:12aa340c0df71dd1538b65d682807476e719d751974fef97d28d1f676ea6f35b"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 300000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+
+[method]
+name = "handover_registered_contact_without_false_margin_recovery"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "Use the registered CONTACT_MIN=0.006 and GAP_MIN=0.012 semantics. Remove unsupported CONTACT_MARGIN/GAP_MARGIN gates; a public qpos that passes contact_ok must not trigger recovery merely because an extra margin fails.",
+  "During transport refresh public observations and verify contact_ok and verify_held_hammer. Only after the registered contact check actually fails may a bounded recovery or retreat run; stop if it cannot reverify. Do not continue stale motion or claim receiver execution.",
+  "Do not define or call any helper outside the registered public program contract; keep recovery inline or use only documented public calls.",
+  "Maintain plan_grasp and point_prompt_molmo evidence for giver and receiver stages, preserve measured geometry/reference conventions, and verify fresh robot arrival and retention.",
+  "Use move_to_joints_both with explicit targets for both arms while Arm0 holds. A completed command or gripper gap alone is not success evidence.",
+  "Preserve the native task goal and do not invent offsets, clamps, table heights, hidden state, or success claims."
+]
+
+[repair_edits]
+enabled = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

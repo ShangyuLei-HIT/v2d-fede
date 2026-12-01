@@ -1,0 +1,118 @@
+# One train101 repair with explicit source-function change coverage and bounded visual-region identity.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 83
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 32768
+[budget]
+max_llm_calls = 165
+max_input_tokens = 18000000
+max_output_tokens = 1800000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_region_guard_recovery26_20261024"
+grasping_change_reason = "Recovery26 used one planner/actor pair but the generated source was rejected before physical execution because np.append is outside the allowed numeric capability set at line 653. Repair only this registered static failure using the exact R26 source and static error; keep the native environment, scoring, perception, pointing and grasping services unchanged. Preserve all prior costs and admit at most one new planner/actor pair on train101. The reversible projection-table codec remains representation-only and has already passed independent expansion checks. The cumulative caps are expanded only to 165 calls, 83 revisions, 18M input and 1.8M output tokens so this one follow-up remains explicitly budgeted; no selection, heldout or all-seed execution is allowed."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 16384
+[feedback]
+compact_projection_rows = true
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_region_guard_recovery27_preflight/public_review_static.json"
+public_review_sha256 = "sha256:d8d5dc5de074baaa4233ad6485e22f1e0eccafb1a162a131b370949076a23a2f"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_region_guard_recovery27_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:fca22709fc12beb84a488874510de1fc6c11e72e2a47fd16379b1e0b73b69611"
+max_source_chars = 75000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = true
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "bounded_visible_region_repair_with_source_change_coverage"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement", "giver_transport_retention"], move_to_joints_both = ["giver_precise_placement", "closed_retention_recovery"], point_prompt_molmo = ["giver_transport_retention"] }
+requirements = [
+  "Repair current r25r001 using its actually executed evidence. It passed8 pure-classifier examples but failed1036native steps. Rotation subdivision and pre_pos admission were implemented; retain them. The actual close reached2.056mm/0.0466degree. The new baseline-before-probe order ran, but a no-pixel text prior triggered the unchanged loc_query_near full-image fallback and admitted a1.41265m background OBB/2126points, yielding598 widespread patch projections. A feature pair passing geometric checks is not verified object identity. Postpoint returnedNone, so NCC, retention_evidence and classify_retention were never called. The later0.92269m recovery OBB was correctly rejected. Actual probe3.981625mm was slightly below4mm, but an earlier missing-localization branch terminated first. Do not misstate unexecuted classification or the broad mask as successful object tracking.",
+  "Repair best_mask and loc_query_near coherently. Undo the global preference for widest mask bounding boxes and the low-score fallback introduced inr25: restore mandatory confidence/shape/area eligibility and a sensible score-based acquisition choice, while keeping feature-quality checks specific to retention verification. An existing text prior without pixel still has a measured mask and geometry; derive a bounded search region from that trustworthy prior and the calibration instead of silently switching to unconstrained global loc_query. Every return path, including fallback candidates, must pass the same finite-depth, plausible object extent and local-region consistency checks. Preserve the existing0.45m maximum object extent rejection; do not raise it to admit the recorded background. Derive tighter association bounds from actual object extent, measured robot motion and observation uncertainty rather than a universal450mm allowed jump. Inspect a bounded number of actual current segmentation candidates; larger area, query text and a returned OBB alone never establish object identity. Missing trustworthy prior stays uncertain instead of resetting identity globally.",
+  "Use actual retained public RGB-D/templates from the trusted acquisition or validated baseline to associate a visible object part with the fresh postclose/current image. Carry the necessary old public observation/feature information through actual callers rather than assuming loc contains it. In patch_at enforce measured object-mask coverage, nontrivial baseline texture and local valid positive depth support/consistency; a center pixel and35percent coverage in an11x11 neighborhood can mostly describe background. Keep meaningful descriptor-footprint separation and the existing12mm baseline3D separation. In track_patch_feature_pair perform bounded numeric appearance comparisons first, enforce distinct spatial peaks and one-to-one correspondences, then project only actually selected pixels using their current depth/calibration. A missing new Molmo point should allow a bounded real image-match attempt inside a previously validated object region when sufficient actual evidence remains; it must not create a global fallback, copy an old mask as current truth, or synthesize gripper-following world points. If visibility/identity/texture/depth remain inadequate, return uncertain with an explicit reason. New small helpers are allowed only if the actual declared functions/callers use them.",
+  "In probe_retention preserve the baseline-before-motion ordering but require a genuinely supported visible-object pair with its actual observation, camera and robot pose before probing. Carry the exact validated feature identities into the next observation, rather than selecting unrelated features after motion or equating a new ID with identity. Emit concise region extent/area/selection reason, paired pixels/worldpoints, texture/depth support, match score/ambiguity and rejection stage so actual execution can be audited. Once a comparison is valid, check actual achieved motion against the unchanged4mm classifier minimum; a bounded additional closed measurement may establish adequate motion when supported by observed region/clearance, otherwise keep uncertain. Do not weaken classify_retention, relabel width as holding, or open/start a new physical grasp after uncertainty without independently verified support.",
+  "Fix the current select_grasp_from_mask limit-risk branch. It adds only about1.243mm penalty to the already selected candidate despite a slightly negative minimum joint margin, leaving that candidate the winner. Worse, its positive-margin and negative-margin branches are discontinuous: risk at margin0 is10.5mm, but a tiny negative margin approaches zero penalty. Use the already documented generic effective7joint limits consistently: reject solver outputs outside those effective bounds for this bounded candidate selection, then compare remaining candidates with a monotone margin risk. Do not hardcode recorded indices/poses, invent FK capabilities, or claim bounds prove reachability/collision clearance. Preserve the actual measured pre_pos and close gates and fixed-other-arm behavior. This is a candidate-admission hypothesis requiring real validation, not a certified IK correction.",
+  "The verified_edit_contract now lists required_changed_functions and preserved_functions, bound to the exact current source. Make genuine coherent changes to each required existing function; comments, docstrings, unused alternate helpers and renaming do not satisfy the intended repair. Preserve the named functions structurally and their callers' valid behavior; the gate only checks AST coverage, not semantics, dataflow, identity or physical success. Use at most12 exact edits, replaced fraction<=0.7 and source<=75000characters. Keep all8 classifier cases,10 declared tool stages, frame conversion, pure rotation subdivision, and closed-stop behavior. No symmetry/head-strategy or unexecuted receiver rewrite is required this round. Use only public capabilities/measurements and the public generic robot prior, without hidden state/task/oracle source, private reasoning, hand-authored imported controllers, seed coordinates, selection or heldout feedback. Only native full-task success supports success claims.",
+]
+
+[method.retention_contract]
+enabled = true
+
+[repair_edits]
+enabled = true
+required_changed_functions = ["best_mask", "loc_query_near", "patch_at", "track_patch_feature_pair", "probe_retention", "select_grasp_from_mask"]
+preserved_functions = ["classify_retention", "input_waypoints", "quat_angle", "observed_to_input", "plan_grasp_to_input", "main"]
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.7
+max_program_chars = 75000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

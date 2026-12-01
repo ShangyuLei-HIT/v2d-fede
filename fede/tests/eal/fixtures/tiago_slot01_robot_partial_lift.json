@@ -1,0 +1,224 @@
+{
+  "scope": "Immutable robot-only actor and public CAD full target; expected bounded command from executed native component. No cargo or private world facts.",
+  "actor": {
+    "sim_time": 180.16667606309056,
+    "odometry": {
+      "position_xyz": [
+        -2.6906485557556152,
+        1.5932729244232178,
+        -6.705522537231445e-07
+      ],
+      "quaternion_xyzw": [
+        -1.0045171450201451e-07,
+        1.9661000294490805e-07,
+        0.8290423154830933,
+        0.5591860413551331
+      ],
+      "linear_velocity": [
+        -0.0016408305382356048,
+        -0.0004564210248645395,
+        -7.499668572563678e-05
+      ],
+      "angular_velocity": [
+        -0.00016613901243545115,
+        0.0004982636892236769,
+        0.005216500256210566
+      ],
+      "sensor_model": "ideal_native_base_odometry",
+      "noise_enabled": false
+    },
+    "joint_names": [
+      "wheel_front_right_joint",
+      "wheel_front_left_joint",
+      "wheel_rear_right_joint",
+      "wheel_rear_left_joint",
+      "torso_lift_joint",
+      "head_1_joint",
+      "arm_left_1_joint",
+      "arm_right_1_joint",
+      "head_2_joint",
+      "arm_left_2_joint",
+      "arm_right_2_joint",
+      "arm_left_3_joint",
+      "arm_right_3_joint",
+      "arm_left_4_joint",
+      "arm_right_4_joint",
+      "arm_left_5_joint",
+      "arm_right_5_joint",
+      "arm_left_6_joint",
+      "arm_right_6_joint",
+      "arm_left_7_joint",
+      "arm_right_7_joint",
+      "gripper_left_right_finger_joint",
+      "gripper_left_left_finger_joint",
+      "gripper_right_right_finger_joint",
+      "gripper_right_left_finger_joint"
+    ],
+    "joint_positions": [
+      4.448637962341309,
+      -2.5256993770599365,
+      4.058862209320068,
+      -4.573960304260254,
+      0.3300827145576477,
+      0.0006807066383771598,
+      1.1052789688110352,
+      0.004108881577849388,
+      0.0020145883318036795,
+      0.06018703058362007,
+      -0.7177228331565857,
+      0.8229392766952515,
+      1.5391499996185303,
+      1.1454997062683105,
+      1.8266273736953735,
+      0.18625378608703613,
+      1.1826045513153076,
+      -0.7326672077178955,
+      0.16629192233085632,
+      1.0872306823730469,
+      1.100184440612793,
+      0.02384689263999462,
+      0.02196560986340046,
+      0.02111983485519886,
+      0.02457266114652157
+    ]
+  },
+  "public_full_phase": {
+    "op": "bimanual_ik",
+    "name": "slot01_remaining_lift_to_original_public140mm",
+    "targets": {
+      "left": {
+        "position": [
+          -3.05815,
+          2.2243,
+          1.307076477125287
+        ],
+        "rotation": [
+          [
+            0.8660254037844386,
+            0,
+            -0.5
+          ],
+          [
+            -0.5,
+            0,
+            -0.8660254037844386
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "right": {
+        "position": [
+          -2.44185,
+          2.2243,
+          1.307076477125287
+        ],
+        "rotation": [
+          [
+            0.8660254037844386,
+            0,
+            -0.5
+          ],
+          [
+            0.5,
+            0,
+            0.8660254037844386
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      }
+    },
+    "frame": "world",
+    "torso": 0.3465,
+    "duration_s": 8.0,
+    "timeout_s": 20.0,
+    "position_tolerance_m": 0.012,
+    "rotation_tolerance_rad": 0.05,
+    "integral_gain": 1.0,
+    "preserve_integral": false,
+    "resolve_every_steps": 2,
+    "cartesian_path": true,
+    "retain_ik_branch": true,
+    "preserve_relative_grasps": true,
+    "ik_joint_trust_region_rad": 0.12
+  },
+  "native_partial_phase": {
+    "op": "bimanual_ik",
+    "name": "slot01_bounded_first_45percent_lift_from_actor_fk",
+    "targets": {
+      "left": {
+        "position": [
+          -3.0551016997961393,
+          2.225214824064725,
+          1.2302928002362095
+        ],
+        "rotation": [
+          [
+            0.8648581802182905,
+            -0.0009575678444174989,
+            -0.5020153495395616
+          ],
+          [
+            -0.5020159401344436,
+            -0.0005158909817401517,
+            -0.8648582136439611
+          ],
+          [
+            0.0005691752238432471,
+            0.9999994084599833,
+            -0.0009268868573165067
+          ]
+        ]
+      },
+      "right": {
+        "position": [
+          -2.444930956789214,
+          2.224704774389508,
+          1.2312503325542226
+        ],
+        "rotation": [
+          [
+            0.8645735951883613,
+            -0.0020222769810414524,
+            -0.5025021481534996
+          ],
+          [
+            0.5025058552309353,
+            0.002278814640239391,
+            0.8645708024577626
+          ],
+          [
+            -0.0006032923803267117,
+            -0.999995358689052,
+            0.002986408990151659
+          ]
+        ]
+      }
+    },
+    "frame": "world",
+    "torso": 0.33747049300670623,
+    "duration_s": 6.0,
+    "timeout_s": 18.0,
+    "position_tolerance_m": 0.012,
+    "rotation_tolerance_rad": 0.05,
+    "integral_gain": 1.0,
+    "preserve_integral": false,
+    "resolve_every_steps": 2,
+    "cartesian_path": true,
+    "retain_ik_branch": true,
+    "preserve_relative_grasps": true,
+    "ik_joint_trust_region_rad": 0.12
+  },
+  "source_sha256": {
+    "runs/eal_completion_20261022/look_slot01_loaded_withdraw_component_sdk601_01/source/input/after_expanded_grasp_actor_only.json": "7c8e6c5bfbb8213f473ae0462adee6858dd0de17d40b0e92d4608bcf59b06794",
+    "runs/eal_completion_20261022/look_slot01_loaded_withdraw_component_sdk601_01/source/input/bounded_first_lift_command.json": "b86b3927d30bb80a34468995eec10443dc35157813eb8e644854d040b21804c5",
+    "runs/eal_completion_20261022/look_slot01_loaded_withdraw_component_sdk601_01/source/input/remaining_lift_to_public140mm_command.json": "72321506d7d1ea362449eeef3c96de9da3f6d595f694ea8cd05851a99c92600f"
+  }
+}

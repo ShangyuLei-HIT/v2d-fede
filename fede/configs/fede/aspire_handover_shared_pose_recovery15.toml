@@ -1,0 +1,114 @@
+# Ground the actual giver part, reject unachieved recovery poses, and change a stalled transfer posture.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 67
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 130
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_head_grasp_recovery14_20261024"
+grasping_change_reason = "Recovery14 selected the same initial FineGrasp candidate and only removed the 6mm advance, then accepted a low-lift regrasp with upward approach and a large arrival residual. Transport made little late progress and exhausted its forty segments while 0.183m from its goal. This campaign must test actual part-grounded grasp geometry and a physically reachable, measured transfer strategy. Native environment, scorer and runtime remain unchanged."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_shared_pose_recovery15_preflight/public_review.json"
+public_review_sha256 = "sha256:ff148ccf2d7d2c7b29bb0d043b8183bb0ed4cb5b61d3e3487f22558688bc42ce"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_shared_pose_recovery15_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:596477564519624ce04bc047c10abd2651d1e4b2d4f25d79249b37c7bd8642bb"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "part_grounded_giver_and_reachable_shared_pose"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "The prior code did not test its advertised head-grasp hypothesis: initial plan_grasp used a handle mask and chose the same candidate0 as Recovery13. Actually ground the metal head and/or a clearly identified head-adjacent part from fresh RGB-D and semantic pointing/segmentation, then pass that intended part mask to plan_grasp. Keep the free handle available to Arm1. Do not relabel a candidate from the same unmodified handle mask as a new head grasp merely through an OBB-axis score. If the intended part cannot be grounded, report that the intervention is untested, then test another grounded distinct candidate or stop with the unavailable evidence; do not silently reuse the old target.",
+  "Use consistent physical reference points. Candidate ranking against an object region must use the documented proposal-frame anchor in robot0-base (a model geometry proposal, not measured contact), not the converted IK-input reference minus an OBB center. A semantic surface point is neither an observed EEF link origin nor an IK-input point; never pass one to observed_to_input_pose as if measured robot state. Preserve both registered conversion functions and do not invent a shared coordinate offset. Avoid an arbitrary OBB-derived fallback grasp; prefer a fresh valid model proposal with explicit geometry and approach checks.",
+  "Apply the same part/approach/arrival policy to every giver placement including low-lift recovery. The previous low-lift regrasp selected a candidate with approach.z=+0.857, then had about0.111m position and38deg orientation error after placement. Reject or correct such an unachieved pose before closing/lifting; qpos plus nonempty localization cannot certify arrival. Choose a downward or otherwise explicitly justified collision-clear approach based on visible part geometry and preserve a feasible giver posture for subsequent transfer. Record the selected part, candidate index, approach direction, target and measured pose as program diagnostics, labelled computations rather than hidden truth.",
+  "Keep CONTACT_MIN=0.006, GAP_MIN=0.012 and the existing visual tolerance; do not weaken them to hide slip. Fully open fingers or opposite-sign wide qpos do not prove grasp by themselves. After close and short lift, use fresh robot state and a consistently grounded object feature in the gripper frame. In the prior final image the hammer remained near the giver hand/wrist, so the final failure is not established as a complete drop. Separate retention, arrival and reachability hypotheses.",
+  "If tabletop recovery is needed, establish supported-object evidence before releasing, open before approaching the fresh grasp, verify placement arrival, then close and verify retention. Do not release into the central gap or move a closed empty gripper through a new target. Use a bound across the whole recovery procedure rather than resetting the retry counter each motion iteration.",
+  "Actively establish a shared handover pose. The prior forty25mm segments ended about0.183m from the full target and the last requested segment was almost entirely unachieved. Detect stalled measured progress and change the feasible pose/path rather than repeating the same pose whose measured progress stalled; test orientation/path/reachability hypotheses. Decompose a bounded collision-clear giver rotation and translation as needed, preserving a measured object feature/retention. Use actual IK-input pose and angular arrival residuals, not blocking-call completion. Keep the handover near the initial measured gripper midpoint and achieve hammer height[0.15,0.20] by measured movement, not rejection-only guards.",
+  "Use plan_grasp for receiver selection from the free handle. Distance<=0.25m from the initial Arm1 pose is not reachability proof. Keep>=0.08m gripper clearance; verify receiver arrival/contact before giver release, and receiver retention afterward. Native success is the only complete-task success. Use allowed numeric Python and explicit state, no Global/Nonlocal.",
+  "Use the rolling measured experiment memory and the exact sourcebound audit. A modified predicate or branch that produces no changed physical command has not tested a physical repair. This revision must change the early grasp intervention and/or the physical stalled-transfer posture, not only add failure guards. Keep implementation consistent across recovery paths. All controller bytes must come from this real response via verified edits; scoring and partitions stay fixed.",
+]
+
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

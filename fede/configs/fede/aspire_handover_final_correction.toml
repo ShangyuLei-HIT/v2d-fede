@@ -1,0 +1,122 @@
+# One native ASPIRE task; explicit segmentation and pointing replacements.
+# One paper-native task with an explicitly declared public-checkpoint perception replacement.
+schema = "fede.aspire.single_task.v1"
+
+[pilot]
+task = "two_arm_handover"
+max_revisions = 43
+max_episodes = 450
+
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+
+[budget]
+max_llm_calls = 78
+max_input_tokens = 5600000
+max_output_tokens = 850000
+max_llm_usd = 0
+
+[execution]
+max_steps = 5000
+capture_videos = true
+
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_regrasp_validation_20261024"
+grasping_change_reason = "The current revision targets the measured final handover-height retention drift after the second giver plan_grasp. It must preserve the verified regrasp target through correction and keep the receiver stage available; thresholds, weights, coordinates and collision filtering remain unchanged."
+
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+
+[feedback]
+public_review_path = "/workspace/fede/runs/test/aspire_regrasp_validation_runtime_audit/regrasp_validation_evidence.json"
+public_review_sha256 = "sha256:14d44aabb4cfdcd232bd7b73665e84685c8245a0cc4b6b60cd906fee5faf2f36"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 240000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+
+[method]
+name = "handover_height_retention_with_receiver_stage_coverage"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "Current repair focus is the executed final handover-height correction after successful regrasp proposal and long transport. The previous revision executed giver plan_grasp twice and reached the height-correction loop, but fresh public gripper qpos drifted below the registered contact predicate during correction before receiver planning. Inspect the exact correction loop and keep the same active grasp pose, explicit both-arm targets, and fresh visual/proprioceptive retention checks coherent through that transition. Use a public measurement to decide whether the correction target is safe to continue; if retention is not verified, stop. Preserve the receiver plan_grasp implementation and its stage declaration for when the stage is reached. Do not lower contact thresholds, invent object pose, or use a fixed handover waypoint.",
+  "Maintain a selected plan_grasp proposal and its documented robot/tool reference through approach, refinement and contact. The current source has later raw surface-point and yaw fallbacks that can overwrite a proposal with another physical reference; inspect those actual branches. If a proposal is rejected or a different target is chosen, explicitly rederive and validate that target from fresh public geometry instead of silently replacing coordinates. Raw FineGrasp scores may be negative and are not probabilities; do not invent scores or discard every candidate using an unjustified positivity gate.",
+  "Preserve the physical meaning of a measured three-dimensional point through contact planning. A surface point minus a segmentation OBB center is not necessarily the handle longitudinal axis. Check any claimed axis against the numeric OBB matrix columns and semantic observations; do not silently flatten it or replace one coordinate from an unrelated point. Revalidate the final chosen target after all transformations or adjustments, using the documented reference conventions.",
+  "Use plan_grasp with fresh public metric depth, matching camera calibration and a semantically checked object-part mask to obtain grasp candidates before choosing pickup contact, and again before receiver contact if that stage is reached. Evaluate candidates in the documented robot0-base and tool-reference conventions, selecting and verifying controls yourself. A score or collision-proxy clearance is not a physical grasp, Panda clearance certificate or measured object pose. Do not substitute a mention or unreachable call for actual tool use.",
+  "For movements during which one arm must retain a held object while the other arm moves, use move_to_joints_both with explicitly chosen joint targets for both arms. The public contract distinguishes fixed targets from single-arm calls that refresh the other arm target at each step. Verify fresh measured poses and retention afterward; this does not establish collision freedom or perfect holding.",
+  "Use point_prompt_molmo on a fresh public RGB frame to semantically locate the relevant hammer part before the giver pickup and again before choosing the receiver contact target. Choose the queries and controls yourself; no fixed target pixels, seed-specific targets or hidden state. An old projected center alone does not satisfy this method.",
+  "Use the same observation's RGB, metric depth and calibration for grounding and geometry. A returned point is a fallible model estimate, not a grasp or object pose. Check which semantic part a mask or derived geometry represents; reject gripper/background candidates instead of accepting a size gate as semantic proof.",
+  "After approach/transfer movements and before subsequent contact or release actions, compare commanded targets with fresh measured robot poses using the documented observation-to-IK convention. Verify both the moving arm's arrival and the holding arm's state. An IK result or blocking movement completion alone does not prove arrival; if tracking fails, reobserve and revise or stop rather than continue the old approach.",
+  "Verify object transport and receiver retention with fresh public visual/depth observations and proprioception, including after the giver releases. A nonzero gripper gap alone is insufficient. If the episode stops before a stage, report that limitation; do not claim that stage was verified.",
+  "Preserve the original task goal and native evaluation criterion. A segmentation OBB, a robot reference point, and a prediction are different physical quantities even when all are expressed in robot0-base. Do not invent offsets, table heights, lower-coordinate clamps, or successful target measurements."
+]
+
+[repair_edits]
+enabled = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

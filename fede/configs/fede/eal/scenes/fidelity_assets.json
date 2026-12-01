@@ -1,0 +1,28 @@
+{
+  "assets_root": "/workspace/simready-assets",
+  "files": {
+    "Materials/Concrete/Concrete_Polished.usda": "sha256:dd6d1e90a2e9bd2daffca4ddb6ccbb5ea7645c8cbba498023cb2c6a3a05c1359",
+    "Materials/Concrete/textures/Concrete_Polished_diffuse.jpg": "sha256:b35bb3ce112cc3b9b892c30f66ac09a9f4575ba0cd26275fa5e2def4ea14d6ad",
+    "Materials/Concrete/textures/Concrete_Polished_glossy_roughness.jpg": "sha256:70dfd7d1c4373b0c0b6621ec6ae853fb4f8090a63e71604b2de57fdfca37d15b",
+    "Materials/Concrete/textures/Concrete_Polished_glossy_weight.jpg": "sha256:6c44a7e274da6135329fce485a67ff94ca27398da170eef55c32025765a5a6e8",
+    "Materials/Concrete/textures/Concrete_Polished_normal.jpg": "sha256:a115b21b8aa557fd33c2e821ed2d13f999cef95969c58540fa81ca714d580d28",
+    "Materials/Metal/Stainless_Steel_Matte.usda": "sha256:e6b6e8a9f5e3e7b4adc6b0954220dea13a49c36d9497b8c8463af5d569ef6f7e",
+    "Materials/Metal/textures/Stainless_Steel_Matte_normal.jpg": "sha256:d98b88d886cac024119076a053115d51c05633efbd8870bc40127e6aa19ffcad",
+    "Materials/Paint/Paint_Eggshell_White.usda": "sha256:aadb0534adccfe9769f448f9c1fd31fcb252ec76c94f9287a6d8a977fa461b72",
+    "Materials/Paint/textures/Paint_Eggshell_White_normal.jpg": "sha256:3dabac4c43da90e22866f01d1b9b3e165e87d715cec74c6bb63adf341a1148f5",
+    "open_pbr_uber_base_class.usda": "sha256:bb76ff9fa9cd74b86b6be4ed3c6ed79cdca15eff6d603ca571bdf9ce21e10c5f"
+  },
+  "material_package_root": "/workspace/simready-assets/PhysicalAI-SimReady-Materials-package",
+  "materials": {
+    "EngineeringConcrete": "Concrete/Concrete_Polished.usda",
+    "EngineeringSupportSteel": "Metal/Stainless_Steel_Matte.usda",
+    "EngineeringWallPaint": "Paint/Paint_Eggshell_White.usda"
+  },
+  "materials_release": "v0.2.0",
+  "schema": "fede.eal.fidelity_asset_catalog.v1",
+  "texture_scale_m_per_tile": {
+    "floor": 1.0,
+    "support": 0.25,
+    "wall": 1.0
+  }
+}

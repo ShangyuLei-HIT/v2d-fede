@@ -1,0 +1,139 @@
+{
+  "version": "eal_scene_profiles_v6_shin_to_shoulder_reach_margin",
+  "qualification_status": "candidate_ranges_not_native_certified",
+  "budgets": {
+    "static_candidates": 32,
+    "native_initializations": 8,
+    "native_witnesses": 3,
+    "request_wall_seconds": 7200
+  },
+  "profiles": {
+    "clean": {
+      "translation_m": 0.025,
+      "yaw_rad": 0.015,
+      "fixture_extent_delta_m": 0.0,
+      "support_height_delta_m": 0.008,
+      "inventory_fraction": [
+        0.75,
+        1.0
+      ],
+      "distractor_probability": 0.0,
+      "dispatch_table_families": [
+        "source",
+        "packing_c02"
+      ],
+      "sorting_working_surface_height_range_m": [
+        0.5,
+        1.05
+      ]
+    },
+    "randomized": {
+      "translation_m": 0.12,
+      "yaw_rad": 0.08,
+      "fixture_extent_delta_m": 0.0,
+      "support_height_delta_m": 0.04,
+      "inventory_fraction": [
+        0.5,
+        1.0
+      ],
+      "distractor_probability": 0.55,
+      "dispatch_table_families": [
+        "source",
+        "packing_c02"
+      ],
+      "sorting_working_surface_height_range_m": [
+        0.5,
+        1.05
+      ]
+    },
+    "stress": {
+      "translation_m": 0.2,
+      "yaw_rad": 0.14,
+      "fixture_extent_delta_m": 0.0,
+      "support_height_delta_m": 0.065,
+      "inventory_fraction": [
+        0.8,
+        1.0
+      ],
+      "distractor_probability": 0.9,
+      "dispatch_table_families": [
+        "source",
+        "packing_c02"
+      ],
+      "sorting_working_surface_height_range_m": [
+        0.5,
+        1.05
+      ]
+    },
+    "fixture_sku_cpu_dev": {
+      "translation_m": 0.12,
+      "yaw_rad": 0.08,
+      "fixture_extent_delta_m": 0.0,
+      "support_height_delta_m": 0.04,
+      "inventory_fraction": [
+        0.5,
+        1.0
+      ],
+      "distractor_probability": 0.55,
+      "dispatch_table_families": [
+        "source",
+        "packing_c01",
+        "packing_c02"
+      ],
+      "sorting_working_surface_height_range_m": [
+        0.5,
+        1.05
+      ]
+    }
+  },
+  "splits": {
+    "train": {
+      "layout_scale": 0.7,
+      "optional_asset_partition": {
+        "algorithm": "sha256(entity_id) prefix32 mod3",
+        "partition": 0
+      }
+    },
+    "dev": {
+      "layout_scale": 0.85,
+      "optional_asset_partition": {
+        "algorithm": "sha256(entity_id) prefix32 mod3",
+        "partition": 1
+      }
+    },
+    "test": {
+      "layout_scale": 1.0,
+      "optional_asset_partition": {
+        "algorithm": "sha256(entity_id) prefix32 mod3",
+        "partition": 2
+      }
+    }
+  },
+  "asset_split_note": "Core assets are shared intentionally; these splits do not claim unseen-core-asset generalization.",
+  "disabled_random_axes": [
+    "dynamics",
+    "sensor",
+    "fixture_width_depth_stretch",
+    "uncatalogued_asset_SKU_substitution"
+  ],
+  "geometry_scope": "Rigid imported assets and explicit physical construction. Sorting feed trough and belt independently span the measured shin-to-shoulder working-height band, with real grounded supports and horizontal extension modules. Tote candidate generation selects two natural DispatchTable families. Each exact instance requires complete native qualification; other core tote equipment families remain incomplete.",
+  "experimental_profiles": {
+    "fixture_sku_cpu_dev": {
+      "native_qualified": false,
+      "production_enabled": false,
+      "scope": "Explicit development profile; geometry and task CPU validation only"
+    }
+  },
+  "experimental_geometry_scope": "Only explicit fixture_sku_cpu_dev/dev adds natural-size DispatchTable source/C01/C02 choices. Other furniture width/depth families and all native qualification remain unverified.",
+  "sorting_height_policy": {
+    "devices": [
+      "feed_trough",
+      "belt_platform"
+    ],
+    "mode": "independent_per_station",
+    "range_basis": "measured_lower_leg_upper_surface_to_native_settled_shoulder",
+    "endpoint_policy": "explicit_lower_and_upper_endpoint_plus_continuous",
+    "native_qualification": "required_per_exact_scene; unreachable candidates remain recorded; no range narrowing",
+    "visibility": "actual ego RGB-D and evaluation-only semantic evidence required; height alone is insufficient"
+  }
+}

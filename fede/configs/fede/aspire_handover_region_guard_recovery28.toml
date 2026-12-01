@@ -1,0 +1,114 @@
+# One train101 repair with source-bound static failure feedback and safe edit application.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 83
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 32768
+[budget]
+max_llm_calls = 167
+max_input_tokens = 18400000
+max_output_tokens = 2000000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_region_guard_recovery27_20261024"
+grasping_change_reason = "Recovery27 consumed one planner/actor pair but produced no revision because edit 0 used a one-line old snippet with the wrong leading indentation and the editor only accepted multiline fallback. Recovery28 adds a bounded uniform-indent fallback for one complete physical line, binds ancestor static-target lookup to the R26 registered source/error through the closed zero-revision R27 parent, and asks a fresh model to regenerate the candidate. Preserve all R27 costs and native/runtime services, run at most one new planner/actor pair on train101, and stop before selection or heldout execution."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 16384
+[feedback]
+compact_projection_rows = true
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_region_guard_recovery27_preflight/public_review_static.json"
+public_review_sha256 = "sha256:d8d5dc5de074baaa4233ad6485e22f1e0eccafb1a162a131b370949076a23a2f"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_region_guard_recovery27_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:fca22709fc12beb84a488874510de1fc6c11e72e2a47fd16379b1e0b73b69611"
+max_source_chars = 75000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = true
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "bounded_visible_region_repair_with_safe_verified_edits"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement", "giver_transport_retention"], move_to_joints_both = ["giver_precise_placement", "closed_retention_recovery"], point_prompt_molmo = ["giver_transport_retention"] }
+requirements = [
+  "Use the exact R26 source-bound static feedback and the R27 editor failure as public diagnostics. Generate a fresh localized-edit proposal; do not import or replay the R27 proposal.",
+  "Every old/new edit must preserve exact source text and indentation when possible. If a complete physical single line uses a uniform ASCII-space indentation shift, keep old and new on one line with the same indentation baseline; multiline fallback requires a complete parseable block. Never submit partial physical lines, ambiguous spans, or a full program.",
+  "Keep the R26 repair goals: bounded visible-region identity, measured RGB-D feature evidence, actual achieved probe motion, monotone joint-margin admission, and unchanged native retention classifier/tool gates. The static review only explains the earlier validator failure; it does not certify semantics or native success.",
+  "The verified_edit_contract requires genuine changes to best_mask, loc_query_near, patch_at, track_patch_feature_pair, probe_retention, select_grasp_from_mask and structural preservation of classify_retention, input_waypoints, quat_angle, observed_to_input, plan_grasp_to_input, main. Use at most12 exact edits, replaced fraction<=0.7 and source<=75000 characters. Only public capabilities and measurements are allowed; no hidden state, oracle, selection or heldout feedback."
+]
+[method.retention_contract]
+enabled = true
+[repair_edits]
+enabled = true
+required_changed_functions = ["best_mask", "loc_query_near", "patch_at", "track_patch_feature_pair", "probe_retention", "select_grasp_from_mask"]
+preserved_functions = ["classify_retention", "input_waypoints", "quat_angle", "observed_to_input", "plan_grasp_to_input", "main"]
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.7
+max_program_chars = 75000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

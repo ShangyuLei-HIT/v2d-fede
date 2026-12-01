@@ -1,0 +1,105 @@
+# Change the physical handover strategy after public transport-contact degradation.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 55
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 102
+max_input_tokens = 15200000
+max_output_tokens = 1000000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_transport_recovery5_20261024"
+grasping_change_reason = "Recovery4 removed the false margin but public qpos still degraded during Arm0 lateral transport and recovery lost the hold before receiver selection. Change the physical strategy: after fresh verified pickup/lift, keep Arm0 at the measured hold pose and move Arm1 toward the current giver/hammer position with explicit both-arm targets, then reobserve and grasp the free handle. Use only registered public calls or inline code, preserve CONTACT_MIN/GAP_MIN, and never claim receiver execution without fresh retention. The receiver candidate selection must use the measured semantic center for z and must not gate transformed gripper z."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+public_review_path = "/workspace/fede/runs/test/aspire_handover_transport_recovery6_preflight/static_review.json"
+public_review_sha256 = "sha256:9156d7a7b543ad80b0997b321876244834e9b15901e476c91d36dfdb1219c89b"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 500000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "geometry_aware_receiver_candidate_selection"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "The previous stationary-giver attempt reached native transport but rejected every receiver candidate before any Arm1 motion. Keep Arm0 stationary at its freshly verified hold and move Arm1 toward the current held hammer only after a valid receiver target is selected.",
+  "Treat plan_grasp outputs as gripper poses in the documented camera frame. Transform every candidate with the registered camera pose and grasp_to_ik_input convention; do not reject candidates using the transformed gripper z as the hammer center/handle height, because gripper offset can differ from object height.",
+  "Use fresh public RGB-D, point_prompt_molmo, semantic masks and plan_grasp for the free handle. Select among returned candidates by finite pose, reachability, distance from the measured Arm0 hold, alignment with the measured free-handle direction and score; do not require proposal z to lie in the native hammer-height window.",
+  "Validate the native 0.15-0.20 height window using the fresh measured semantic hammer center/handle point, separately from the receiver gripper pose. If all proposals are geometrically invalid, report truthful failure; do not invent object pose or use hidden state.",
+  "Reobserve after every approach and verify Arm0 contact_ok/verify_held_hammer before Arm1 close, then verify Arm1 contact before release. Use only registered public tools and inline code; no callable helper outside the public contract.",
+  "Use registered CONTACT_MIN=0.006 and GAP_MIN=0.012 only; no unsupported margins, invented offsets, table clamps, stale targets, or claim of handover without fresh retention and native success."
+]
+[repair_edits]
+enabled = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

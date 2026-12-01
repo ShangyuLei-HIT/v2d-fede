@@ -1,0 +1,118 @@
+# Repair compact policy with executable retention evidence contracts before native trials.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 76
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 150
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_compact_policy_recovery19_20261024"
+grasping_change_reason = "Recovery19 produced a compact policy but its executed hedged branch accepted an almost-empty gripper without positive object following, then moved toward an unheld left-table object. Its selected candidate exactly repeated an earlier failed pose. Restore source-aware verified edits on this compact source, add opt-in executable synthetic retention-contract checks before native dispatch, and test genuinely distinct geometry-ranked candidates approached along their candidate axis. Preserve native physics/scoring/services and all prior costs; do not treat synthetic checks as contact truth or task success."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_retention_contract_recovery20_preflight/public_review.json"
+public_review_sha256 = "sha256:87287212acf044ecb4c0a8882da6d8222d6fdc0a7ce8d3ea854c3e7586dd4b66"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_retention_contract_recovery20_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:9568793fa40a982a1140575eef47cef147b97d6b3d678c1e1b067e4806cc15ed"
+max_source_chars = 75000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = true
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "contract_checked_retention_and_distinct_grasp_repair"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement", "giver_transport_retention"], move_to_joints_both = ["giver_precise_placement", "closed_retention_recovery"], point_prompt_molmo = ["giver_transport_retention"] }
+requirements = [
+  "Repair this actual compact executed source through verified edits. Remove all paths that treat hedged/ambiguous/empty grip as held. Implement the supplied self-contained classify_retention(evidence) pure-function contract and use its returned state to govern actual short-lift, recovery, carrying and receiver decisions. A helper that only passes synthetic fixtures but is unused, has ignored output or receives fabricated evidence flags is not an implementation. Derive flags/measurements from current public observations and a tracked same-object/part baseline; absent or inconsistent observations must remain uncertain. Native success alone is full-task success; the new preflight checks are declared operational evidence tests, not contact truth or a real perception guarantee.",
+  "Executed failure: after close37 the short-lift44 gap was1.943mm. The old held condition did not pass, yet roughly19.557mm gripper rise and width<12mm entered hedged, accepted as held by attempt_giver/main. The compared OBB centers also switched semantic scopes, so they were not a fixed material point. The gripper then moved to the shared region while the fresh object OBB remained on the left table. Do not simply reverse a width inequality or rename hedged. Require positive fresh same-object motion consistent with measured gripper motion before carrying; missing baseline/localization, scope changes, or an object remaining still while the hand moves cannot establish held. Keep0.006/0.012/0.035m historical values as disclosed evidence/warning values, not sole contact/loss labels.",
+  "Use a tentative baseline after close and bounded closed short verification above an observed support region. Measure actual gripper movement and object movement, and compare geometry in the actual gripper orientation before updating the reference. A2cm probe with a35mm error limit alone can wrongly accept a stationary object. Keep reference identity for the same grasp; invalidate/re-establish after open or regrasp. On uncertainty obtain fresh measurements or make a bounded closed retreat, then remeasure achieved pose and classification; never return success merely because rollback completed or a mask exists. Closed retreat does not require fresh grasp proposals. Recovery release onto a table needs observed support; normal handover release instead needs a verified receiver grasp. Keep closed if the relevant support evidence is absent.",
+  "Actually change the failed acquisition geometry. Public r19 selected G exactly matched a previously failed r18 pose. In the current public top5/9, the two fronts closest to the perceived head center were more inclined and excluded by the olddown>=0.7 rule; this is a geometry/feasibility tradeoff, not proof they grasp better. Rank fresh valid proposals using the documented front anchor F=G.p-0.0166*G.approach relative to current head/handle geometry, plus closing-axis alignment, achievable approach and retained free handle. Do not compare an IK input reference to an OBB center as though they were the same physical point. Treat downward inclination as a feasible bounded choice rather than automatically discarding every more inclined neck/head-adjacent candidate. Do not hardcode an index, seed coordinate or the old pose. Exclude genuinely repeated failed candidate geometry within bounded attempts; regenerate after physical interaction.",
+  "Approach a chosen proposal along its documented approach direction. Use a clear elevated staging pose, separately align orientation, move to a measured pregrasp opposite the approach vector, then advance along that vector with fresh arrival checks; a vertical descent with a strongly tilted gripper can be a different motion from the planned approach. This is a new testable physical strategy, not an established cause. Keep all pose transforms exactly as documented, and do not modify object points or insert arbitrary6cm/fixed depth fallback offsets. If reliable real proposals are unavailable, reacquire bounded evidence or stop; remove fallback_target_from_loc treating an OBB center+0.06 as an observed EEF pose.",
+  "Enforce fresh Cartesian position and orientation arrival before both initial and recovery closes and after the final receiver correction. Replace the old6cm/5cm one-correction-and-close paths with measured bounded correction/reapproach and explicit failure if arrival remains unacceptable. Record public target/actual residual and evidence state. Bound segment progress and stop/replan on measured stalls instead of spending the entire5000step budget repeating unreachable moves. Preserve achieved pose after recovery. Use move_to_joints_both to hold the other arm target and maintain>=0.08m gripper clearance.",
+  "Only after verified pickup transport toward a mutually reachable region near the measured initial gripper midpoint; remove fixed(.78,0,.17) observed-EEF targets as a substitute for measured object state. Observe retention after bounded motion segments and actually consume the result. Correct hammer height toward[0.15,0.20] from current same-object public measurements; correction tolerance must permit the motion and actual object height must be rechecked. Do not keep chasing an unheld table object with the receiving arm.",
+  "For Arm1 select a freshly grounded free HANDLE proposal, approach while keeping giver target, verify final arrival, close and obtain fresh independent receiver-retention evidence before giving release. Missing localization or a narrow receiver gap alone cannot certify transfer. Recheck after release. The latest receiver close was rejected only after the episode had terminated at5000steps; no receiver grip or giver release succeeded, so it does not prove receiver contact mechanics failed. Keep native success and all partition boundaries unchanged.",
+  "Integrate this as one compact coherent controller, preserving valid conversion/numeric helpers. The edit fraction cap is explicitly0.7 for coherent replacement of inconsistent control branches, with<=12edits and75000 complete-source chars; do not append another unused state machine. Allow a generated static failure to become the next fully verified repair source so failed contract cases can be repaired; preserve its costs and mark it nonphysical. Cover all10 declared method stages consistently; hypothetical/conditional recovery stages only apply when actually needed. No hidden simulator state, task/oracle source, private reasoning, seed-specific coordinates or heldout feedback.",
+]
+
+[method.retention_contract]
+enabled = true
+
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.7
+max_program_chars = 75000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

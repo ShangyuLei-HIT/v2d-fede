@@ -1,0 +1,199 @@
+{
+  "schema": "fede.eal.fixture_sku_catalog.v1",
+  "assets": {
+    "packing_c01": {
+      "asset_directory": "/workspace/simready-assets/PhysicalAI-SimReady-Warehouse-01/Props/general/SM_HeavyDutyPackingTable_C01_01",
+      "asset_name": "SM_HeavyDutyPackingTable_C01_01",
+      "root_usd": "SM_HeavyDutyPackingTable_C01_01_physics.usd",
+      "files": {
+        ".thumbs/256x256/SM_HeavyDutyPackingTable_C01_01.usd.png": "sha256:56fa315adcca61b246bd9a12a09d831755419877f1fda0d6b599d75361cef802",
+        ".thumbs/256x256/SM_HeavyDutyPackingTable_C01_01_physics.usd.png": "sha256:881c988416fa5fba0c08da0e99fdd8c8cee908d38e8c48449f60258ed2676b02",
+        "SM_HeavyDutyPackingTable_C01_01.usd": "sha256:d70bf0545157b0a7c4b6c6be358c90f903ad1807e6661bfe8ab86befab682215",
+        "SM_HeavyDutyPackingTable_C01_01_physics.usd": "sha256:52c35a1bfd6623c51a7977c72c7747b6e9344fabca6ee2a10f043ed7bfb6b30e",
+        "materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "materials/Wood_Laminate_Gray_A.mdl": "sha256:bb221ae2c9f46e60e1340d1fce36e08fd23d780bdb567d651eaa5f2e2f67b8ad",
+        "materials/Wood_Pressed_A.mdl": "sha256:40775359c16526a9bef766fbe5ae9841f17e9a5f60275093a4f80e7ba5ebdbb5",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:afe5f279ea75f5882dfc57b387ec5dc5f4a9d4511f8f572388f42306ccf76d72",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Albedo.png": "sha256:c0566c4fc38f4004c8db6d20009d3af675891bd30b574ec24ceb5325597bfbab",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Normal.png": "sha256:81ebfea8c17d8942fed2cebd5e13ade2f12729e99c9525320537fc447ca0c848",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_ORM.png": "sha256:915b2f6f4690dad4f6ea14d98751bbde91fd14329200a3d2528174b65ef5084b",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Albedo.png": "sha256:3065b2625f535a306422de5dbbdc6168fbd29922a3ded13c2f0cfb98c2af7fd6",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Normal.png": "sha256:4b900d0ea825d9158915ecb1a19fee41b7ed3c10f89251bbfbae2e7637e38b30",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_ORM.png": "sha256:060bc3de700178616538f325438bfda9164d6663eb4af3384fc52a8ff8d1765b"
+      },
+      "native_qualified": false,
+      "geometry": {
+        "sku_root": "/RootNode",
+        "meters_per_unit": 0.01,
+        "asset_sha256": "sha256:52c35a1bfd6623c51a7977c72c7747b6e9344fabca6ee2a10f043ed7bfb6b30e",
+        "bounds_m": [
+          [
+            -0.9329507446289063,
+            -0.6097406768798829,
+            -6.373163774497926e-11
+          ],
+          [
+            0.9329507446289063,
+            0.6097406005859375,
+            0.9940522766113281
+          ]
+        ],
+        "dimensions_m": [
+          1.8659014892578125,
+          1.2194812774658204,
+          0.9940522766750598
+        ],
+        "support_mesh": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_TableTop",
+        "support_top_m": 0.9940522766113281,
+        "support_polygon_m": [
+          [
+            -0.9130706787109375,
+            -0.5868830108642579,
+            0.9940521240234376
+          ],
+          [
+            -0.9130706787109375,
+            0.5868828964233399,
+            0.9940522766113281
+          ],
+          [
+            0.9130706787109375,
+            0.5868828964233399,
+            0.9940522766113281
+          ],
+          [
+            0.9130706787109375,
+            -0.5868830108642579,
+            0.9940521240234376
+          ]
+        ],
+        "collision_profiles": [
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_TableTopSide",
+            "approximation": "convexHull"
+          },
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_TableTop",
+            "approximation": "convexHull"
+          },
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_Bolts",
+            "approximation": "convexHull"
+          },
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_Body",
+            "approximation": "convexHull"
+          }
+        ]
+      }
+    },
+    "packing_c02": {
+      "asset_directory": "/workspace/simready-assets/PhysicalAI-SimReady-Warehouse-01/Props/general/SM_HeavyDutyPackingTable_C02_01",
+      "asset_name": "SM_HeavyDutyPackingTable_C02_01",
+      "root_usd": "SM_HeavyDutyPackingTable_C02_01_physics.usd",
+      "files": {
+        ".thumbs/256x256/SM_HeavyDutyPackingTable_C02_01.usd.png": "sha256:8205b1d46f0e4dfc56015949f23ffdbcf5b44f3362e51172b6d5b9adcfe0c253",
+        ".thumbs/256x256/SM_HeavyDutyPackingTable_C02_01_physics.usd.png": "sha256:b884ae3381ebf720ea5c4c251c38501ea341dda0cdc0190abf787d8f9516184b",
+        "SM_HeavyDutyPackingTable_C02_01.usd": "sha256:e9d4728ac4f97d0d69732589b80e429bd6690350eeaa6f79af11ec8dca24cd5c",
+        "SM_HeavyDutyPackingTable_C02_01_physics.usd": "sha256:7c7348b37d7be04eafabcaf20f1f5a05c7a9c0633bc1ba7048ff4fae2ba005c5",
+        "materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "materials/Metal_Glossy_A.mdl": "sha256:c3d04b3d341e3c1b8cfb6dce47305d49378f5060d8dd9325842d62ca5b705991",
+        "materials/Wood_Laminate_Gray_A.mdl": "sha256:bb221ae2c9f46e60e1340d1fce36e08fd23d780bdb567d651eaa5f2e2f67b8ad",
+        "materials/Wood_Pressed_A.mdl": "sha256:40775359c16526a9bef766fbe5ae9841f17e9a5f60275093a4f80e7ba5ebdbb5",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:c9651a8eb7a7db92d51dbf319e6a54096869bf7b57d541137272b4be73325f20",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:774d302d5deb1b7233bb01d9480d889bb41c3c75c6a8274da3db22c387c9a352",
+        "materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:fa86de21fe705fa4a826e4785d4001c6e90d5418bdefbfa24e7eaca14e5cc5bf",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo.png": "sha256:1f2c43526c30270e07b6e0ea5ccba7be5b588db5a19e70cc909ed69f17dabd4e",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal.png": "sha256:e3d8bdd35ff2bc77775b162b98d1723e0008b02cfbaf1a058d3160e90dc3fac6",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM.png": "sha256:a6474d52f77d44479366ad3da9d8b595bb3c90c2c1dd597226a477ccb1a3f4a6",
+        "materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Albedo.png": "sha256:c0566c4fc38f4004c8db6d20009d3af675891bd30b574ec24ceb5325597bfbab",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Normal.png": "sha256:81ebfea8c17d8942fed2cebd5e13ade2f12729e99c9525320537fc447ca0c848",
+        "materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_ORM.png": "sha256:915b2f6f4690dad4f6ea14d98751bbde91fd14329200a3d2528174b65ef5084b",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Albedo.png": "sha256:3065b2625f535a306422de5dbbdc6168fbd29922a3ded13c2f0cfb98c2af7fd6",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Normal.png": "sha256:4b900d0ea825d9158915ecb1a19fee41b7ed3c10f89251bbfbae2e7637e38b30",
+        "materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_ORM.png": "sha256:060bc3de700178616538f325438bfda9164d6663eb4af3384fc52a8ff8d1765b"
+      },
+      "native_qualified": false,
+      "geometry": {
+        "sku_root": "/RootNode",
+        "meters_per_unit": 0.01,
+        "asset_sha256": "sha256:7c7348b37d7be04eafabcaf20f1f5a05c7a9c0633bc1ba7048ff4fae2ba005c5",
+        "bounds_m": [
+          [
+            -1.236823272705078,
+            -0.38099998474121094,
+            0.0
+          ],
+          [
+            1.236823272705078,
+            0.38099998474121094,
+            0.9940513610839844
+          ]
+        ],
+        "dimensions_m": [
+          2.473646545410156,
+          0.7619999694824219,
+          0.9940513610839844
+        ],
+        "support_mesh": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_TableTop",
+        "support_top_m": 0.9940513610839844,
+        "support_polygon_m": [
+          [
+            -1.21821533203125,
+            -0.3581422424316406,
+            0.9940512084960937
+          ],
+          [
+            -1.21821533203125,
+            0.3581422805786133,
+            0.9940513610839844
+          ],
+          [
+            1.21821533203125,
+            0.3581422805786133,
+            0.9940513610839844
+          ],
+          [
+            1.21821533203125,
+            -0.3581422424316406,
+            0.9940512084960937
+          ]
+        ],
+        "collision_profiles": [
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_TableTop",
+            "approximation": "convexHull"
+          },
+          {
+            "path": "/RootNode/Geometry/M_HeavyDutyPackingTable_C01_Body",
+            "approximation": "convexDecomposition"
+          }
+        ]
+      }
+    }
+  },
+  "enabled_profiles": [
+    "clean",
+    "randomized",
+    "stress",
+    "fixture_sku_cpu_dev"
+  ],
+  "allowed_splits": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "scope": "tote_exchange DispatchTable natural source/packing_c01/packing_c02 only; no native qualification",
+  "production_enabled": false,
+  "standard_candidate_generation_enabled": true,
+  "qualification_policy": "Catalog geometry approval enables candidate generation only. No SKU has global native qualification; every exact scene/robot/version must pass the standard certified gate before policy execution."
+}

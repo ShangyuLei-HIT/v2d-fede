@@ -1,0 +1,13 @@
+{
+  "schema": "fede.eal.industrial_environment.v2",
+  "apron_margin_m": 12.0,
+  "panel_thickness_m": 0.18,
+  "wall_height_m": 9.0,
+  "fill_height_m": 4.0,
+  "fill_intensity": 7200.0,
+  "fill_width_m": 1.8,
+  "fill_depth_m": 0.6,
+  "material_policy": "frozen_SimReady_concrete_paint_steel",
+  "visual_approval": "requires_native_render_review",
+  "lighting_basis": "Fixed cell-area lighting increased after raw native reviews showed lost black chair and forklift detail; requires new render review, no material albedo edits."
+}

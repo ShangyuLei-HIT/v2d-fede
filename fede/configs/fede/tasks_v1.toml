@@ -1,0 +1,26 @@
+schema = "fede.tasks.v2"
+review_status = "proposed_requires_family_review"
+split_manifest = "configs/fede/splits/robotwin_v1_30task_stratified.json"
+taxonomy_audit = "report/FEDE_RoboTwin_split_taxonomy_audit_20261021.json"
+# Task membership follows the frozen 30-task split; labels are multi-valued.
+# Dual-arm coordination is supplementary and does not satisfy direct handover.
+[family_definitions]
+pick_place = "Grasp and reposition, lift, orient, or place a movable object; includes pick-only tasks."
+stacking = "Build an object-on-object stack as a required goal."
+articulated = "Intentionally move a hinged or sliding scene mechanism."
+latched_contact = "Task success records a transient required contact in a persistent latch."
+bimanual_handover = "Transfer the same object directly between grippers; parallel picks, co-lifting, and table-mediated regrasp do not qualify."
+tool_use = "Operate an object in its intended tool role (hammering, stamping, or pressing a stapler); merely moving a tool does not qualify."
+container = "Place or pour contents into a receptacle; a container object merely being lifted or placed on a support does not qualify."
+
+[families]
+pick_place = ["beat_block_hammer", "pick_dual_bottles", "pick_diverse_bottles", "handover_block", "stack_blocks_two", "place_container_plate", "place_empty_cup", "place_shoe", "adjust_bottle", "blocks_ranking_rgb", "blocks_ranking_size", "grab_roller", "lift_pot", "move_playingcard_away", "rotate_qrcode", "stack_blocks_three", "handover_mic", "stamp_seal", "place_bread_basket", "stack_bowls_two", "place_dual_shoes", "put_object_cabinet", "place_can_basket", "move_stapler_pad", "place_cans_plasticbox"]
+stacking = ["stack_blocks_two", "stack_blocks_three", "stack_bowls_two"]
+articulated = ["open_microwave", "open_laptop", "put_object_cabinet"]
+latched_contact = ["click_bell", "click_alarmclock", "press_stapler"]
+bimanual_handover = ["handover_block", "handover_mic"]
+tool_use = ["beat_block_hammer", "stamp_seal", "press_stapler"]
+container = ["place_bread_basket", "place_dual_shoes", "put_object_cabinet", "place_can_basket", "place_cans_plasticbox"]
+
+[supplementary_capabilities]
+bimanual_coordination = ["pick_dual_bottles", "pick_diverse_bottles", "handover_block", "grab_roller", "lift_pot", "place_cans_plasticbox", "handover_mic", "place_bread_basket", "place_dual_shoes", "put_object_cabinet", "place_can_basket"]

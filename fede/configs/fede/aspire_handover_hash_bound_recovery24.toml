@@ -1,0 +1,118 @@
+# One train101 continuation after strict SHA256 representation normalization.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 80
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 159
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_feature_tracking_recovery23_20261024"
+grasping_change_reason = "Recovery23 stopped after one charged planner call because the correct64hex source digest omitted the sha256: prefix and the gate compared raw strings. No implementation or physical policy ran. Normalize only valid equivalent SHA256 representations in the plan identity check; preserve rejection of wrong/malformed digests and original public plan provenance. Continue one fresh real planner/actor round with exactly the same r22source, public review, memory and method; keep native/runtime services, eight cases and prior costs."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 32768
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_feature_tracking_recovery23_preflight/public_review.json"
+public_review_sha256 = "sha256:04bef85159682ff0e190bdba4ececba428178352c74fd1906421dfd22f6544a5"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_feature_tracking_recovery23_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:60d05d68b7daab10a1af4125550b37fcbca42bd1a8cdbe3ca41ea0b039bd50af"
+max_source_chars = 75000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = true
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "observed_feature_tracking_and_effective_pose_repair"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement", "giver_transport_retention"], move_to_joints_both = ["giver_precise_placement", "closed_retention_recovery"], point_prompt_molmo = ["giver_transport_retention"] }
+requirements = [
+  "Repair the actual r22r001 source, not the earlier plans. It passed8 synthetic cases and completed578native steps but failed. Actual improvements were correct quaternion angle and local crop-to-full-image pointing without a far-right identity jump. Actual unresolved issues were two semantic queries selecting the same feature, ineffective zero-step correction calls, and failure recovery proceeding to another approach with jaws still closed. Keep confirmed fixes, and distinguish observed failures from unexecuted transport/receiver risks. Only native full-task verdict establishes success.",
+  "Replace the forced semantic head-centroid/handle-centroid evidence pair with two independently corresponding visible object features. They may lie on the same reliably observed rigid part. The executed short probes returned nearly coincident semantic centers, so semantic_pair rejected before testing co-motion; do not simply reduce the separation threshold or relabel duplicated points. Use actual prior/current RGB patches plus valid aligned metric depth and object-region support to establish distinct correspondences. A bounded local patch search with normalized appearance matching, separation/ambiguity checks and calibrated reprojection is one available approach using public numeric operations; predicted positions only constrain search. Reject textureless, occluded, depth-invalid or ambiguous matches as uncertain. Measure returned current pixels through current depth; do not fill them with predicted gripper-following coordinates.",
+  "Bind baseline RGB-D, feature identities, camera calibration and gripper pose to the same fresh postclose observation. Track features through each bounded probe/transport segment and preserve the reference only when validated. Keep the working crop-point-to-full-image mapping and original grasp-service input scope, but derive ROI and displacement bounds from the trusted object region and measured motion instead of globally querying whenever a prior is missing. If features become occluded, obtain bounded new measurements and re-establish a valid paired baseline; an observation ID increment alone does not establish correspondence. The first actual r22 probe moved only about2.098mm despite a5mm request; the existing classifier requires at least4mm of actual motion. Treat an under-achieved probe as insufficient measurement, and use a bounded additional closed motion above verified support if feasible to establish a measurable pair, with fresh actual pose checks. Never substitute requested displacement for achieved motion or repeatedly issue a no-op target. Emit concise public diagnostic values for paired pixels/worldpoints, validity reasons and returned state, so a real failure can be audited without hidden state.",
+  "The new physical-angle gate was reached, but two attempted fine corrections executed zero native steps and returned unchanged observations. Public movement defaults stop when joint L2 error<0.02; repeating the same IK result can be a no-op even while Cartesian pose is unacceptable. The public IK wrapper stops on successive joint solutions and its solver optimizes soft pose/limit/motion costs; a finite joint result is not a certified reachable Cartesian pose. Check measured joint targets and actual Cartesian residual, distinguish solver target error from controller convergence, and change the bounded reapproach/staging geometry or choose a better feasible candidate when a repeated command cannot progress. Do not mark a candidate feasible merely because solve_arm returned seven finite joints. Offline forward-kinematics review of the recorded public joints using the generic public robot model found the first IK solution already had7.546mm/12.733degree target error, while actual-to-solution rotation differed only0.120degree. The third solution itself had4.716mm/8.062degree error; the second solution was essentially exact and its remaining3.627mm/.902degree preclose error was tracking. All18 observed poses matched the documented input-frame conversion and generic-model FK, so do not invent a coordinate offset to fix this specific discrepancy. These are public-model diagnostics, not a new runtime FK tool or contact truth. Do not loosen the0.008m/0.035rad close gate solely to admit the same pose, claim a correction because a tool returned, invent an unsupported tolerance argument, or inject a seed-specific pose offset. Use public measured feedback to verify any changed physical command.",
+  "Implement the declared candidate strategy inside select_giver_target and select_grasp_from_mask: r22 left both functions byte-identical to r21, so the claimed head-aware scoring never happened. Preserve trusted head/handle geometry from the same observation even when the head-only planner returns no candidates; rank whole-object proposals by actual front F=G.p-0.0166*G.approach and closing-axis relation to those parts, reachable approach, and free receiver handle. Candidate2 vs0 is not evidence the requested head/neck strategy was tested. Do not hardcode candidate index or historical pose. Evaluate distinct plausible geometry and regenerate after interaction; verify actual arrival before closing. If wrist configuration makes a proposal infeasible, consider the parallel-jaw half-turn(pi) about the proposal local approach/+Z axis (not arbitrary angle or world yaw), only where equal symmetric finger opening preserves the contact geometry. At a clear contact-free staging pose, recompute the complete documented target transform and check actual reach/clearance; do not twist in place while holding an object. The palm/wrist/arm path and asymmetric real finger positions need not share that symmetry. Treat this as a new testable orientation hypothesis, not a guaranteed equivalent collision-free pose or an arbitrary yaw offset. Use coherent exact edits to the existing selector functions, not an unused parallel helper.",
+  "Implement separate measured orientation alignment at a clear staging position before translating along the candidate approach. Current waypoint code still combines both despite the plan. Bound progress, preserve the other arm with move_to_joints_both, and maintain public clearance. Second r22 attempt closed with3.627mm/.902degree preclose residual but postclose jaws were near-empty, so tighter arrival alone did not establish a successful grasp; candidate/object geometry and visible contact evidence still matter. Do not attribute all failure to tolerance or interpret rejected inaccurate attempts as executed grasps.",
+  "Use an explicit attempt state for open/closed, tentative retention, support and verified holding. Removing blind open was useful, but r22 then moved into the third acquisition with the jaws still closed. After uncertain retention, keep closed while measuring/retreating; verify the actual achieved support pose and observed object/table support before opening, then acquire fresh geometry and only then attempt a new grasp. If support cannot be established, stop or make a bounded closed recovery instead of continuing acquisition as though open. A verified table release and a verified receiver handover release are separate conditions; do not use elapsed attempts, missing localization or width as support evidence.",
+  "Preserve the repaired transport final-state behavior that avoids comparing the same observation ID twice. Every carry and object-height correction needs fresh bounded evidence actually consumed by the control path. Handle receiver approach with the same true angle/position arrival semantics, independent same-frame receiver evidence before giver release, and new evidence after release rather than the remaining width-only postrelease check. Keep measured initial midpoint, public hammer-height[0.15,0.20] and all10 declared stages. These later paths were not reached inr22 and are not proven physical causes.",
+  "Use at most12 exact-source edits, replaced fraction<=0.7 and source<=75000characters, preserving valid conversion and numeric helpers and the self-contained8-case classifier. Before final output, check the selected existing functions were actually edited and called; avoid merely restating a plan. Keep imports/functions within the public AST and numeric capabilities. No manual controller import, hidden state, task/oracle source, private reasoning, fixed seed coordinates, selection or heldout feedback. Log factual measurements and uncertainty, not claimed success.",
+]
+
+[method.retention_contract]
+enabled = true
+
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.7
+max_program_chars = 75000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

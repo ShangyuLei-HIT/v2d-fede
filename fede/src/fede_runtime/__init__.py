@@ -1,0 +1,93 @@
+"""FEDE Runtime Protocol shared by the orchestrator and RoboTwin workers."""
+
+from .contracts import (
+    Attempt,
+    AttemptKind,
+    Candidate,
+    CandidateRole,
+    Checkpoint,
+    CheckpointKind,
+    Episode,
+    Failure,
+    FailureType,
+    Observability,
+    Outcome,
+    Stage,
+    Status,
+    Verdict,
+    VerdictRecord,
+    derive_attempt_outcome,
+    derive_episode_result,
+)
+from .fake_world import FakeWorker, FakeWorld
+from .gate import GateError, GateResult, check_program
+from .ids import canonical_json, new_id, sha256, state_digest
+from .metrics_core import bootstrap, paired_bootstrap, pass_at_k
+from .monitors import EventMonitor, MonitorConfig, MonitorEvent, detect_events
+from .program import (
+    Program,
+    ProgramBlock,
+    ProgramError,
+    compile_program,
+    extract_source,
+    parse_program,
+)
+from .stream import NativeActionStream, read_stream, replay_prefix, stream_digest, write_stream
+from .taxonomy import RECOVERABLE, default_observability, is_recoverable, stage_for_api
+from .version import GATE_VERSION, GRADER_VERSION, MONITOR_VERSION, PROTOCOL_VERSION, SCHEMA_VERSION
+
+__all__ = [
+    "GATE_VERSION",
+    "GRADER_VERSION",
+    "MONITOR_VERSION",
+    "PROTOCOL_VERSION",
+    "RECOVERABLE",
+    "SCHEMA_VERSION",
+    "Attempt",
+    "AttemptKind",
+    "Candidate",
+    "CandidateRole",
+    "Checkpoint",
+    "CheckpointKind",
+    "Episode",
+    "EventMonitor",
+    "Failure",
+    "FailureType",
+    "FakeWorker",
+    "FakeWorld",
+    "GateError",
+    "GateResult",
+    "MonitorConfig",
+    "MonitorEvent",
+    "NativeActionStream",
+    "Observability",
+    "Outcome",
+    "Program",
+    "ProgramBlock",
+    "ProgramError",
+    "Stage",
+    "Status",
+    "Verdict",
+    "VerdictRecord",
+    "bootstrap",
+    "canonical_json",
+    "check_program",
+    "compile_program",
+    "default_observability",
+    "derive_attempt_outcome",
+    "derive_episode_result",
+    "detect_events",
+    "extract_source",
+    "is_recoverable",
+    "new_id",
+    "paired_bootstrap",
+    "parse_program",
+    "pass_at_k",
+    "read_stream",
+    "replay_prefix",
+    "sha256",
+    "stage_for_api",
+    "state_digest",
+    "stream_digest",
+    "write_stream",
+]

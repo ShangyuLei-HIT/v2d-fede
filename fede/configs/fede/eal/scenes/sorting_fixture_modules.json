@@ -1,0 +1,26 @@
+{
+  "schema": "fede.eal.sorting_fixture_modules.v1",
+  "native_qualified": false,
+  "geometry_policy": "add_constant_cross_section_modules_preserve_source_meshes",
+  "fixtures": {
+    "feed_trough": {
+      "axis": 1,
+      "base_functional_dimensions_m": [0.7, 2.4, 0.14],
+      "extension_ranges_m": {"single_module": [0.04, 0.08], "double_module": [0.12, 0.2]},
+      "rise_per_m": 0.0375
+    },
+    "belt_platform": {
+      "axis": 1,
+      "base_functional_dimensions_m": [0.44, 0.94, 0.035],
+      "extension_ranges_m": {"single_module": [0.02, 0.04], "double_module": [0.05, 0.09]},
+      "rise_per_m": 0.0
+    },
+    "reject_tray": {
+      "axis": 0,
+      "base_functional_dimensions_m": [0.5, 0.44, 0.045],
+      "extension_ranges_m": {"single_module": [0.015, 0.025], "double_module": [0.03, 0.045]},
+      "rise_per_m": 0.0
+    }
+  },
+  "scope": "Candidate modular functional lengths/widths; source support geometry and inventory unchanged, independently measured native qualification required"
+}

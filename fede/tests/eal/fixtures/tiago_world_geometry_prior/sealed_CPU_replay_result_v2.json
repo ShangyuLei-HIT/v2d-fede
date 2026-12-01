@@ -1,0 +1,27 @@
+{
+  "actual_initial_mask_and_default_API_complete_output_equal_sealed": true,
+  "postdock_actual_target_pixels": 0,
+  "strict_IK_eligible_indices": [
+    1,
+    5,
+    13,
+    17,
+    25,
+    29
+  ],
+  "selected_clearance": {
+    "accepted": true,
+    "minimum_clearance_m": 0.008152130600226647,
+    "required_clearance_m": 0.003,
+    "object_interval_in_jaw_m": [
+      -0.03250005389607292,
+      0.03250005389607292
+    ],
+    "object_center_offset_m": 0.0,
+    "open_aperture_m": 0.08130436899259913,
+    "source": "full native world-fact box corners and frozen source open-jaw geometry",
+    "scope": "closing-axis feasibility only; native collision/contact validation still required"
+  },
+  "native_actions": 0,
+  "physical_success_claimed": false
+}

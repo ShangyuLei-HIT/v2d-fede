@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"FEDE Candidate v1","type":"object","required":["schema","candidate_id","episode_id","role"],"properties":{"schema":{"const":"cap.candidate.v1"},"candidate_id":{"type":"string"},"episode_id":{"type":"string"},"role":{"enum":["initial","recovery"]}}}

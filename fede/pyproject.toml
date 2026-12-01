@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fede"
+version = "0.1.0"
+description = "Failure-aware Embodied Data Engine with RoboTwin rollout support"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.26", "scipy>=1.13", "mujoco==3.11.0", "torch>=2.4",
+  "pillow>=10", "trimesh>=4.4", "viser>=1.1", "imageio-ffmpeg>=0.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+export = ["h5py>=3.10", "pyarrow>=15"]
+isaac-authoring = ["usd-core==26.8"]
+native-evidence = ["zstandard==0.25.0"]
+
+[project.scripts]
+fede = "fede.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fede_runtime = ["schemas/*.json"]
+cap_runtime = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "tools/fede"]
+cache_dir = "runs/test/pytest-cache"
+addopts = "--basetemp=runs/test/pytest"
+
+[tool.ruff]
+line-length = 100
+cache-dir = "runs/test/ruff-cache"

@@ -1,0 +1,88 @@
+schema = "fede.campaign.v1"
+
+[backend]
+name = "robotwin2"
+root = "${FEDE_ROBOTWIN_ROOT:-/workspace/robotwin_delivery/RoboTwin-2.0}"
+python = "${FEDE_ROBOTWIN_PYTHON:-/workspace/robotwin_cap/envs/robotwin310/bin/python}"
+task_config = "demo_clean"
+gpu_slots = [{gpu = 0, workers = 1}]
+recycle_after_episodes = 50
+episode_start_timeout_s = 360
+
+[generation]
+mode = "oneshot"
+prompt_mode = "instruction"
+provider = "openai-compatible"
+model = "deepseek-v4.1-flash"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 180
+temperatures = [0.2, 0.6, 0.9]
+n_initial = 1
+max_gate_repairs = 2
+max_output_tokens = 4096
+llm_max_inflight = 16
+
+[execution]
+block_timeout_s = 120
+attempt_timeout_s = 600
+max_ticks_per_attempt = 15000
+max_plan_calls = 200
+fail_fast = true
+frame_every_ticks = 15
+feedback_frames = ["mark", "failure", "final"]
+
+[recovery]
+enabled = true
+checkpoint_kinds = ["failure_settled"]
+n_recovery = 3
+max_depth = 2
+max_attempts_per_episode = 7
+recovery_token_budget = 60000
+feedback = ["F0", "F1", "F2"]
+
+[grader]
+version = "rtg-1"
+latched_every_tick = true
+monitor_every_ticks = 10
+sustain_checks = 50
+
+[monitor]
+version = "monitor-1"
+
+[storage]
+root = "runs/fede"
+render_policy = "all"
+disk_quota_gb = 2000
+
+[rsi]
+enabled = false
+min_cluster_size = 8
+max_patches_per_round = 4
+min_gain_pp = 3
+max_cost_ratio = 1.25
+max_family_regression_pp = 5
+bootstrap_samples = 10000
+cost_unit = {input_token = 1, output_token = 4, sim_second = 2000}
+
+[budget]
+max_llm_calls = 60
+max_llm_usd = 0
+
+[generation.vision]
+provider = "openai-compatible"
+model = "deepseek-v4.1-flash"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+supports_images = true
+max_failures = 4
+max_images = 4
+max_calls = 60
+timeout_s = 60
+max_output_tokens = 768

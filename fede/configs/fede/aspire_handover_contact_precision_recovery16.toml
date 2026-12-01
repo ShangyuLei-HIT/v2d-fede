@@ -1,0 +1,114 @@
+# Test measured pre/post closure placement and fresh, identity-consistent recovery.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 70
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 136
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_shared_pose_recovery15_20261024"
+grasping_change_reason = "Recovery15 distinguished head-proposal unavailability, an occluded semantic identity jump, and a later genuine head candidate that lost contact on short lift. The latest initial close lacked a final fresh preclose pose; postclose error cannot identify when its mainly transverse displacement occurred. Test measured precise placement and pre/post closure separation, then reground after every failed physical recovery instead of reusing one stale proposal batch. Keep native/runtime/model settings fixed."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_contact_precision_recovery16_preflight/public_review.json"
+public_review_sha256 = "sha256:05d698485e0932980e8d751a1021ccd20657e0eff5322c5236ca487bf8012d8d"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_contact_precision_recovery16_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:35b8a945f0a72483ca5948437992332cb5629d8c1eb5d697908b51581e2d0ab2"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "measured_grasp_placement_and_fresh_recovery"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement"], move_to_joints_both = ["giver_precise_placement"] }
+requirements = [
+  "Primary causal test: in the current r003 initial head grasp, the selected candidate was genuinely grounded and approached about15.6deg from down. There is no fresh observation between the final placement move and first close. The postclose target error12.26mm was mainly transverse (proposal axes approximately closing+1.21mm,height-11.33mm,approach-4.54mm), so it does not prove a preclose depth error. Add fresh final preclose measurement, perform a bounded actual corrective placement or re-approach if needed, then measure immediately after close and after a short lift. Aim for a few-millimetre placement error (e.g.3-4mm) and small orientation error where physically achievable; do not merely accept the old4cm coarse arrival gate or add an early stop without testing a measured corrective action. Do not change the shared coordinate conversions or blindly add a fixed6mm offset.",
+  "Use the same reference class for target and actual robot pose, exactly one observed_to_input conversion for measured EEF state. Preserve the selected grasp proposal-to-input conversion. Record target/actual pose, position/angular residual and selected candidate identity before close, after close, and after short lift as computed public diagnostics. Separate closure-induced displacement, placement error and later retention loss. Model collision geometry and Panda contact pads differ; this is not proof of a wrong offset or of excessive width for the selected candidate. A proposal score or qpos alone does not certify contact.",
+  "Repair the actual low-lift recovery path as well as initial placement. The latest low-lift helper achieved small pose errors but iterated twelve placements/closures using one old thirteen-candidate scene. After each failed physical interaction, first obtain a new unobstructed observation, re-associate the tracked hammer, regenerate proposals and choose a measured distinct candidate; do not keep using old grasp poses after open/move/close may have moved the object. Bound recovery attempts across the whole procedure. Before release verify support over the original table; open before approach and verify precise fresh arrival before close. Do not release into the central gap.",
+  "Preserve temporal object identity. Establish initial whole-hammer/head/handle anchors while visible, with masks and public RGB-D geometry. Before verified carrying, a fresh head point cannot justify an approximately1m target jump to the opposite robot. Require point containment, plausible object/part extent and association with the tracked object; reject table-sized/background masks. When occluded, use a bounded retreat or another available public view to obtain an unobstructed measurement, or retain a previously grounded target only with current consistency evidence. Do not chase an arbitrary semantic detection. This fixes the observed r002 defect; it is not asserted as the cause of r003.",
+  "Head-only masks may return no plan_grasp proposal. A whole-hammer or head-adjacent candidate is a different declared scope, not automatically a head-only grasp. Use an actually grounded intended part/adjacent region and documented proposal-frame anchor for ranking, not IK-input coordinates minus an object OBB center. Never treat a semantic surface point as an observed EEF pose. If no reliable candidate exists, state the intervention remains untested and stop or reacquire fresh evidence rather than constructing an arbitrary fallback.",
+  "Keep CONTACT_MIN=0.006,GAP_MIN=0.012 and current visual tolerance; do not loosen evidence thresholds to hide loss. A nonempty mask, wide open qpos or a blocking move returningNone cannot establish retention/arrival. Use fresh object features relative to the gripper and retain the actively achieved pose after any recovery so later lifts do not use the old grasp state.",
+  "After verified pickup, continue the existing measured rotation/translation strategy toward a shared region near the initial measured gripper midpoint and achieve hammer height[0.15,0.20]. Detect measured stalls and change a bounded feasible path/posture instead of repeated ineffective commands. Keep>=0.08m gripper clearance, use plan_grasp for Arm1 on the free handle, verify receiver before giver release and receiver retention after. Native success alone is full-task success; no hidden state or seed-specific coordinates.",
+  "The declared method stages intentionally include giver recovery, precise placement and all three observations. The public plan and implementation must cover the real initial and low-lift recovery code paths, not only the main transport helper. Use the rolling executed-action memory to distinguish new physical intervention from unexecuted code. Keep corrections compact and consistent, use allowed numeric Python/explicit state, and produce all controller bytes through this real response and verified edit contract.",
+]
+
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

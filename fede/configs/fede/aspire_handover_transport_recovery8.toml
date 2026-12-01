@@ -1,0 +1,104 @@
+# Change the physical handover strategy after public transport-contact degradation.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 57
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 106
+max_input_tokens = 16800000
+max_output_tokens = 1000000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_transport_recovery7_20261024"
+grasping_change_reason = "Recovery4 removed the false margin but public qpos still degraded during Arm0 lateral transport and recovery lost the hold before receiver selection. Change the physical strategy: after fresh verified pickup/lift, keep Arm0 at the measured hold pose and move Arm1 toward the current giver/hammer position with explicit both-arm targets, then reobserve and grasp the free handle. Use only registered public calls or inline code, preserve CONTACT_MIN/GAP_MIN, and never claim receiver execution without fresh retention. The receiver candidate selection must use the measured semantic center for z and must not gate transformed gripper z."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+public_review_path = "/workspace/fede/runs/test/aspire_handover_transport_recovery8_preflight/static_review.json"
+public_review_sha256 = "sha256:666e519ec2a60fb09296b2c74bb4e670e8c1e0ae6af0d6a4a235b4188028ee9a"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 500000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "collision_aware_receiver_waypoints"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "Recovery7 reached the Arm1 receiver approach, but Arm0 contact collapsed during the direct linear approach before Arm1 close. Keep Arm0 stationary and preserve its hold while Arm1 approaches the fresh free-handle target.",
+  "When moving Arm1, refresh the current Arm0 joint vector on every short step before move_to_joints_both; never replay a stale Arm0 joint vector over the whole approach. After each short Arm1 segment, reobserve and require registered Arm0 contact_ok and verify_held_hammer before continuing.",
+  "Construct a collision-aware two-stage receiver approach from the fresh semantic free-handle point and free_axis: first move to a finite pregrasp waypoint offset away from the held giver along the free-axis/approach direction, then advance in short segments to the target. Do not use the contaminated OBB center as object truth or invent hidden pose.",
+  "Use transformed plan_grasp proposals only as gripper poses; select finite reachable candidates by distance, free-axis alignment and score. Use the fresh deprojected handle point for the receiver target and let native scoring determine true height and handover.",
+  "Use only registered CONTACT_MIN=0.006 and GAP_MIN=0.012, verify Arm1 contact before release, and stop truthfully on contact loss. Use registered public tools and inline code only; no callable helper outside the public contract, unsupported margins, stale targets, table clamps, or unsupported success claim."
+]
+[repair_edits]
+enabled = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

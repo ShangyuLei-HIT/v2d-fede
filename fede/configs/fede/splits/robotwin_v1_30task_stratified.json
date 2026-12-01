@@ -1,0 +1,258 @@
+{
+  "schema": "fede.split.v2",
+  "name": "robotwin_v1_30task_stratified",
+  "supersedes_for_new_campaigns": [
+    "robotwin_v1",
+    "robotwin_v1_30task"
+  ],
+  "source": {
+    "path": "renference/code/RoboTwin-2.0/code_gen/task_info.py",
+    "sha256": "sha256:5324e2c825360370f870d46bbdab13d94b8082d48e016980563afa7ba3686ea8",
+    "commit": "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f"
+  },
+  "splits": {
+    "train": [
+      "beat_block_hammer",
+      "pick_dual_bottles",
+      "pick_diverse_bottles",
+      "handover_block",
+      "stack_blocks_two",
+      "place_container_plate",
+      "place_empty_cup",
+      "place_shoe",
+      "adjust_bottle",
+      "blocks_ranking_rgb",
+      "blocks_ranking_size",
+      "click_bell",
+      "grab_roller",
+      "lift_pot",
+      "place_cans_plasticbox",
+      "move_playingcard_away",
+      "open_microwave",
+      "rotate_qrcode"
+    ],
+    "dev": [
+      "stack_blocks_three",
+      "handover_mic",
+      "stamp_seal",
+      "open_laptop",
+      "place_bread_basket",
+      "click_alarmclock"
+    ],
+    "test": [
+      "stack_bowls_two",
+      "place_dual_shoes",
+      "press_stapler",
+      "put_object_cabinet",
+      "place_can_basket",
+      "move_stapler_pad"
+    ]
+  },
+  "families": {
+    "beat_block_hammer": [
+      "pick_place",
+      "tool_use"
+    ],
+    "pick_dual_bottles": [
+      "pick_place"
+    ],
+    "pick_diverse_bottles": [
+      "pick_place"
+    ],
+    "handover_block": [
+      "pick_place",
+      "bimanual_handover"
+    ],
+    "stack_blocks_two": [
+      "pick_place",
+      "stacking"
+    ],
+    "place_container_plate": [
+      "pick_place"
+    ],
+    "place_empty_cup": [
+      "pick_place"
+    ],
+    "place_shoe": [
+      "pick_place"
+    ],
+    "adjust_bottle": [
+      "pick_place"
+    ],
+    "blocks_ranking_rgb": [
+      "pick_place"
+    ],
+    "blocks_ranking_size": [
+      "pick_place"
+    ],
+    "click_bell": [
+      "latched_contact"
+    ],
+    "grab_roller": [
+      "pick_place"
+    ],
+    "lift_pot": [
+      "pick_place"
+    ],
+    "place_cans_plasticbox": [
+      "pick_place",
+      "container"
+    ],
+    "move_playingcard_away": [
+      "pick_place"
+    ],
+    "open_microwave": [
+      "articulated"
+    ],
+    "rotate_qrcode": [
+      "pick_place"
+    ],
+    "stack_blocks_three": [
+      "pick_place",
+      "stacking"
+    ],
+    "handover_mic": [
+      "pick_place",
+      "bimanual_handover"
+    ],
+    "stamp_seal": [
+      "pick_place",
+      "tool_use"
+    ],
+    "open_laptop": [
+      "articulated"
+    ],
+    "place_bread_basket": [
+      "pick_place",
+      "container"
+    ],
+    "click_alarmclock": [
+      "latched_contact"
+    ],
+    "stack_bowls_two": [
+      "pick_place",
+      "stacking"
+    ],
+    "place_dual_shoes": [
+      "pick_place",
+      "container"
+    ],
+    "press_stapler": [
+      "latched_contact",
+      "tool_use"
+    ],
+    "put_object_cabinet": [
+      "pick_place",
+      "articulated",
+      "container"
+    ],
+    "place_can_basket": [
+      "pick_place",
+      "container"
+    ],
+    "move_stapler_pad": [
+      "pick_place"
+    ]
+  },
+  "family_policy": "Conservative multi-label task capabilities, independently audited from public task descriptions and source. Direct handover is not interchangeable with dual-arm coordination. The user approved only the test.bimanual_handover coverage exception on 2026-10-21; the original all-partition coverage requirement remains unmet.",
+  "review_status": "user_approved_exception",
+  "seed_interval": "half_open",
+  "seed_ranges": {
+    "train": [
+      0,
+      10000
+    ],
+    "seen_task_dev": [
+      20000,
+      20100
+    ],
+    "dev": [
+      30000,
+      30100
+    ],
+    "test": [
+      100000,
+      100100
+    ]
+  },
+  "embodiments": [
+    "aloha-agilex",
+    "franka-panda"
+  ],
+  "invariants": {
+    "task_disjoint": true,
+    "seed_disjoint": true,
+    "test_closed_before_release": true
+  },
+  "family_definitions": {
+    "pick_place": "Grasp and reposition, lift, orient, or place a movable object; includes pick-only tasks.",
+    "stacking": "Build an object-on-object stack as a required goal.",
+    "articulated": "Intentionally move a hinged or sliding scene mechanism.",
+    "latched_contact": "Task success records a transient required contact in a persistent latch.",
+    "bimanual_handover": "Transfer the same object directly between grippers; parallel picks, co-lifting, and table-mediated regrasp do not qualify.",
+    "tool_use": "Operate an object in its intended tool role (hammering, stamping, or pressing a stapler); merely moving a tool does not qualify.",
+    "container": "Place or pour contents into a receptacle; a container object merely being lifted or placed on a support does not qualify."
+  },
+  "supplementary_capabilities": {
+    "bimanual_coordination": [
+      "pick_dual_bottles",
+      "pick_diverse_bottles",
+      "handover_block",
+      "grab_roller",
+      "lift_pot",
+      "place_cans_plasticbox",
+      "handover_mic",
+      "place_bread_basket",
+      "place_dual_shoes",
+      "put_object_cabinet",
+      "place_can_basket"
+    ]
+  },
+  "coverage_exceptions": [
+    {
+      "partition": "test",
+      "family": "bimanual_handover",
+      "constraint": "insufficient_direct_handover_tasks",
+      "reason": "The frozen 50-task public registry has only two tasks requiring direct gripper-to-gripper transfer (handover_block and handover_mic), fewer than three disjoint partitions. They remain in train and dev; test has no direct handover. On 2026-10-21 the user explicitly approved retaining these 30 tasks and this exact test.bimanual_handover exception. The original plan requirement remains unmet.",
+      "evidence": "report/FEDE_RoboTwin_split_taxonomy_audit_20261021.json",
+      "status": "user_approved",
+      "approval_date": "2026-10-21",
+      "approved_by": "user"
+    }
+  ],
+  "revision": {
+    "date": "2026-10-21",
+    "previous_file_sha256": "sha256:6eeaf96251dc66428d70f8f5bf5b783d209e265c1d661c88c410a51635a725f5",
+    "replaced_train_task": {
+      "from": "move_can_pot",
+      "to": "place_cans_plasticbox",
+      "reason": "The former places a can beside a pot; the latter places cans inside a box, ensuring genuine train container coverage."
+    },
+    "prior_frozen_campaigns": "Unchanged; new campaigns freeze this revised manifest.",
+    "protocol_approval_date": "2026-10-21",
+    "approval_change": "Protocol status only; task assignments, family labels, seeds, and prior frozen campaigns are unchanged."
+  },
+  "taxonomy_audit": {
+    "path": "report/FEDE_RoboTwin_split_taxonomy_audit_20261021.json",
+    "sha256": "sha256:0f422b92e87b04d6417ba6c35dfa6f9d86109f11383c4c96729e978056a89c53",
+    "report": "report/FEDE_RoboTwin_split_taxonomy_audit_20261021.md",
+    "generation_use": false,
+    "human_reviewed": true,
+    "human_review_scope": "protocol_exception_only"
+  },
+  "protocol_approval": {
+    "status": "approved",
+    "approved_by": "user",
+    "authority": "current_conversation",
+    "date": "2026-10-21",
+    "decision": "Retain the existing 30-task 18/6/6 assignment and allow test to lack direct bimanual handover.",
+    "allowed_coverage_exceptions": [
+      {
+        "partition": "test",
+        "family": "bimanual_handover"
+      }
+    ],
+    "scope_sha256": "sha256:43d33ab68c0ee7b92070dd502610626f3915963e05a4020993e8a79e107ee65d",
+    "scope": "Only the test.bimanual_handover coverage exception in this unchanged task/label/seed manifest. No approval of other missing families, broader handover definitions, new task assignments, per-task source review, or empirical success claims."
+  }
+}

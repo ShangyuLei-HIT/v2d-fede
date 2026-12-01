@@ -1,0 +1,893 @@
+{
+  "version": "eal_candidate_capabilities_v5_cross_embodiment",
+  "qualification_status": "static_bounds_only_native_witness_required",
+  "g1_dex3": {
+    "task": "logistics_sorting",
+    "posture": "existing_standing_controller",
+    "support_height_candidate_m": [
+      0.5,
+      1.05
+    ],
+    "max_target_height_m": 1.28,
+    "ground_pickup": "not_certified",
+    "high_pickup": "not_certified",
+    "source": "Canonical lower-leg surface geometry and native settled shoulder link measurements define the working-surface band. Each exact scene still requires native reachability and ego-visibility evidence.",
+    "candidate_authored_height_bound_m": 1.3151757049988166,
+    "candidate_loaded_footprint_m": [
+      0.8,
+      0.9
+    ],
+    "max_target_height_policy": "Goods/rails/scanner may exceed working-surface height; max_target_height_m is legacy metadata, not a support-height or parcel-top sampler clamp.",
+    "robot_height_measurement": {
+      "stage_path": "assets/real2sim/logistics_sorting_benchmark/logistics_sorting_isaac/scene.usda",
+      "stage_sha256": "sha256:0cc1a1a336c116f7eacc21765f96f99bcbea1016f19bb471def3eccc6084588f",
+      "prim_path": "/World/Robot",
+      "bounds_m": [
+        [
+          -0.3984149547629184,
+          -1.9165018458772007,
+          0.0005908549427986604
+        ],
+        [
+          -0.028157029470333602,
+          -1.383482396444432,
+          1.3157665599416153
+        ]
+      ],
+      "height_m": 1.3151757049988166,
+      "meters_per_unit": 1.0,
+      "method": "UsdGeom.BBoxCache default/render composed world aligned range; max_z-minus-min_z"
+    },
+    "controller_height_scope": {
+      "posture": "fixed_standing",
+      "ground_level_pickup": "not_implemented_or_certified",
+      "upper_height_pickup": "not_certified; package height and approach/lift clearance also apply",
+      "failure_policy": "record controller-specific unreachable or unsupported posture; do not assert robot hardware impossibility"
+    },
+    "working_height_band_measurement": {
+      "schema": "fede.eal.working_height_band_measurement.v1",
+      "stage_path": "assets/real2sim/logistics_sorting_benchmark/logistics_sorting_isaac/scene.usda",
+      "stage_sha256": "sha256:0cc1a1a336c116f7eacc21765f96f99bcbea1016f19bb471def3eccc6084588f",
+      "prim_path": "/World/Robot",
+      "meters_per_unit": 1.0,
+      "lower_bound_m": 0.4,
+      "upper_bound_m": 1.05,
+      "range_m": [
+        0.4,
+        1.05
+      ],
+      "reference_pose": "conservative_canonical_calf_shell_and_native_settled_shoulders",
+      "lower_landmark": {
+        "definition": "maximum visible upper bound of both lower-leg/knee-link bodies in canonical authored standing",
+        "prim_paths": [
+          "/World/Robot/left_knee_link",
+          "/World/Robot/right_knee_link"
+        ],
+        "body_bounds_m": [
+          [
+            [
+              -0.22420322353883093,
+              -1.8044135945793627,
+              0.026096639106845565
+            ],
+            [
+              -0.05190464765463246,
+              -1.7327144819256304,
+              0.3947649540741073
+            ]
+          ],
+          [
+            [
+              -0.2242032220586308,
+              -1.5672819119933605,
+              0.026096639106845565
+            ],
+            [
+              -0.05190464765463246,
+              -1.4955859323087692,
+              0.3947649467720419
+            ]
+          ]
+        ],
+        "raw_height_m": 0.3947649540741073
+      },
+      "upper_landmark": {
+        "definition": "minimum left/right shoulder pitch link origin in measured native settled standing",
+        "prim_paths": [
+          "/World/Robot/left_shoulder_pitch_link",
+          "/World/Robot/right_shoulder_pitch_link"
+        ],
+        "points_world_m": [
+          [
+            -0.11088094860315323,
+            -1.759186029434204,
+            1.052780032157898
+          ],
+          [
+            -0.11607596278190613,
+            -1.558869481086731,
+            1.0570861101150513
+          ]
+        ],
+        "raw_height_m": 1.052780032157898
+      },
+      "rounding": {
+        "step_m": 0.01,
+        "lower": "ceil_to_centimetre",
+        "upper": "floor_to_centimetre"
+      },
+      "canonical_landmarks": [
+        {
+          "path": "/World/Robot/Joints/left_knee_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/left_hip_yaw_link"
+          ],
+          "localPos0": [
+            -0.0782729983329773,
+            0.0021488999482244253,
+            -0.17734000086784363
+          ],
+          "joint_anchor0_world_m": [
+            -0.1536011153008304,
+            -1.7686008999482243,
+            0.3475877837342081
+          ],
+          "body1": [
+            "/World/Robot/left_knee_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.15360118473304296,
+            -1.7686008999999998,
+            0.34758777401815094
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/right_knee_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/right_hip_yaw_link"
+          ],
+          "localPos0": [
+            -0.0782729983329773,
+            -0.0021488999482244253,
+            -0.17734000086784363
+          ],
+          "joint_anchor0_world_m": [
+            -0.15360111530083037,
+            -1.5313991000517755,
+            0.3475877837342081
+          ],
+          "body1": [
+            "/World/Robot/right_knee_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.15360118473304296,
+            -1.5313991,
+            0.34758777401815094
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/left_shoulder_pitch_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/torso_link"
+          ],
+          "localPos0": [
+            0.00395630020648241,
+            0.10022000223398209,
+            0.2477799952030182
+          ],
+          "joint_anchor0_world_m": [
+            -0.11999280020648243,
+            -1.750220002233982,
+            1.086982177598323
+          ],
+          "body1": [
+            "/World/Robot/left_shoulder_pitch_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.11999280000000001,
+            -1.7502199999999999,
+            1.086982182395305
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/left_shoulder_roll_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/left_shoulder_pitch_link"
+          ],
+          "localPos0": [
+            0.0,
+            0.03799999877810478,
+            -0.013830999843776226
+          ],
+          "joint_anchor0_world_m": [
+            -0.11725257862677407,
+            -1.7904849602333668,
+            1.0844286303504869
+          ],
+          "body1": [
+            "/World/Robot/left_shoulder_roll_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.11725257847956967,
+            -1.7904849615115834,
+            1.0844286316341762
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/left_shoulder_yaw_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/left_shoulder_roll_link"
+          ],
+          "localPos0": [
+            0.0,
+            0.006240000016987324,
+            -0.10320000350475311
+          ],
+          "joint_anchor0_world_m": [
+            -0.0967157350142599,
+            -1.8165449567137013,
+            0.986508802007384
+          ],
+          "body1": [
+            "/World/Robot/left_shoulder_yaw_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.09671572290988556,
+            -1.816544967799259,
+            0.986508811191141
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/right_shoulder_pitch_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/torso_link"
+          ],
+          "localPos0": [
+            0.00395630020648241,
+            -0.10021000355482101,
+            0.2477799952030182
+          ],
+          "joint_anchor0_world_m": [
+            -0.1199928002064824,
+            -1.549789996445179,
+            1.086982177598323
+          ],
+          "body1": [
+            "/World/Robot/right_shoulder_pitch_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.11999279999999998,
+            -1.54979,
+            1.086982182395305
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/right_shoulder_roll_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/right_shoulder_pitch_link"
+          ],
+          "localPos0": [
+            0.0,
+            -0.03799999877810478,
+            -0.013830999843776226
+          ],
+          "joint_anchor0_world_m": [
+            -0.11725257862677403,
+            -1.509525039766633,
+            1.0844286303504869
+          ],
+          "body1": [
+            "/World/Robot/right_shoulder_roll_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.11725257847956963,
+            -1.5095250384884162,
+            1.0844286316341762
+          ]
+        },
+        {
+          "path": "/World/Robot/Joints/right_shoulder_yaw_joint",
+          "type": "PhysicsRevoluteJoint",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.0
+          ],
+          "body0": [
+            "/World/Robot/right_shoulder_roll_link"
+          ],
+          "localPos0": [
+            0.0,
+            -0.006240000016987324,
+            -0.10320000350475311
+          ],
+          "joint_anchor0_world_m": [
+            -0.09671573501425984,
+            -1.4834650432862984,
+            0.986508802007384
+          ],
+          "body1": [
+            "/World/Robot/right_shoulder_yaw_link"
+          ],
+          "localPos1": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joint_anchor1_world_m": [
+            -0.09671572290988552,
+            -1.483465032200741,
+            0.986508811191141
+          ]
+        },
+        {
+          "path": "/World/Robot/pelvis",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.12,
+            -1.65,
+            0.7852021823953048
+          ],
+          "body_bounds_m": [
+            [
+              -0.18143124401569366,
+              -1.7177763894200324,
+              0.6331967036555664
+            ],
+            [
+              -0.06187194854021071,
+              -1.5822392642498015,
+              0.7877021893243448
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/left_knee_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.15360118473304296,
+            -1.7686008999999998,
+            0.34758777401815094
+          ],
+          "body_bounds_m": [
+            [
+              -0.22420322353883093,
+              -1.8044135945793627,
+              0.026096639106845565
+            ],
+            [
+              -0.05190464765463246,
+              -1.7327144819256304,
+              0.3947649540741073
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/right_knee_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.15360118473304296,
+            -1.5313991,
+            0.34758777401815094
+          ],
+          "body_bounds_m": [
+            [
+              -0.2242032220586308,
+              -1.5672819119933605,
+              0.026096639106845565
+            ],
+            [
+              -0.05190464765463246,
+              -1.4955859323087692,
+              0.3947649467720419
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/torso_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.1160365,
+            -1.65,
+            0.8392021823953049
+          ],
+          "body_bounds_m": [
+            [
+              -0.19966343339586257,
+              -1.7577145785093307,
+              0.7960842196176903
+            ],
+            [
+              -0.047425883971691125,
+              -1.542287068068981,
+              1.3157665599416153
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/left_shoulder_pitch_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.11999280000000001,
+            -1.7502199999999999,
+            1.086982182395305
+          ],
+          "body_bounds_m": [
+            [
+              -0.15838157449171858,
+              -1.8371253523384774,
+              1.03363908988918
+            ],
+            [
+              -0.0795995698303084,
+              -1.737704476004164,
+              1.1511742468881103
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/left_shoulder_roll_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.11725257847956967,
+            -1.7904849615115834,
+            1.0844286316341762
+          ],
+          "body_bounds_m": [
+            [
+              -0.1646020794254318,
+              -1.8518005515397573,
+              0.9708293671580517
+            ],
+            [
+              -0.05684008726954368,
+              -1.749587754947828,
+              1.1322182386904074
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/left_shoulder_yaw_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.09671572290988556,
+            -1.816544967799259,
+            0.986508811191141
+          ],
+          "body_bounds_m": [
+            [
+              -0.15102299343756626,
+              -1.8735932605082821,
+              0.8597191452620434
+            ],
+            [
+              -0.04152595705048206,
+              -1.7680825495900887,
+              1.029746772736569
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/right_shoulder_pitch_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.11999279999999998,
+            -1.54979,
+            1.086982182395305
+          ],
+          "body_bounds_m": [
+            [
+              -0.15838157449171858,
+              -1.5623055240519181,
+              1.0336390898730956
+            ],
+            [
+              -0.07959956983029678,
+              -1.4628846476615227,
+              1.1511742468881103
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/right_shoulder_roll_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.11725257847956963,
+            -1.5095250384884162,
+            1.0844286316341762
+          ],
+          "body_bounds_m": [
+            [
+              -0.16460207942543173,
+              -1.5504222379352761,
+              0.9708293671580517
+            ],
+            [
+              -0.056840215055682305,
+              -1.4482094484602432,
+              1.1322182137837298
+            ]
+          ]
+        },
+        {
+          "path": "/World/Robot/right_shoulder_yaw_link",
+          "type": "Xform",
+          "world_origin_m": [
+            -0.09671572290988552,
+            -1.483465032200741,
+            0.986508811191141
+          ],
+          "body_bounds_m": [
+            [
+              -0.1510229941754025,
+              -1.5319274511299596,
+              0.8597191452620435
+            ],
+            [
+              -0.04152595705048193,
+              -1.4264167394917184,
+              1.0297467763163617
+            ]
+          ]
+        }
+      ],
+      "urdf": {
+        "path": "assets/robot/g1_29dof_with_hand.urdf",
+        "sha256": "sha256:ff42042eea4041f6f8a4c06330dec849d87f2b2aa03aa257c5dd78353d048c1e",
+        "joints": [
+          {
+            "name": "left_knee_joint",
+            "type": "revolute",
+            "parent": "left_hip_yaw_link",
+            "child": "left_knee_link",
+            "origin_xyz": [
+              -0.078273,
+              0.0021489,
+              -0.17734
+            ],
+            "origin_rpy": [
+              0.0,
+              0.1749,
+              0.0
+            ],
+            "usd_joint_anchor_world_m": [
+              -0.15360118473304296,
+              -1.7686008999999998,
+              0.34758777401815094
+            ],
+            "usd_parent_origin_error_m": 1.6670227004356164e-09
+          },
+          {
+            "name": "right_knee_joint",
+            "type": "revolute",
+            "parent": "right_hip_yaw_link",
+            "child": "right_knee_link",
+            "origin_xyz": [
+              -0.078273,
+              -0.0021489,
+              -0.17734
+            ],
+            "origin_rpy": [
+              0.0,
+              0.1749,
+              0.0
+            ],
+            "usd_joint_anchor_world_m": [
+              -0.15360118473304296,
+              -1.5313991,
+              0.34758777401815094
+            ],
+            "usd_parent_origin_error_m": 1.6670227004356164e-09
+          },
+          {
+            "name": "head_joint",
+            "type": "fixed",
+            "parent": "torso_link",
+            "child": "head_link",
+            "origin_xyz": [
+              0.0039635,
+              0.0,
+              -0.044
+            ],
+            "origin_rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "d435_joint",
+            "type": "fixed",
+            "parent": "torso_link",
+            "child": "d435_link",
+            "origin_xyz": [
+              0.0576235,
+              0.01753,
+              0.42987
+            ],
+            "origin_rpy": [
+              0.0,
+              0.8307767239493009,
+              0.0
+            ]
+          },
+          {
+            "name": "left_shoulder_pitch_joint",
+            "type": "revolute",
+            "parent": "torso_link",
+            "child": "left_shoulder_pitch_link",
+            "origin_xyz": [
+              0.0039563,
+              0.10022,
+              0.24778
+            ],
+            "origin_rpy": [
+              0.27931,
+              5.4949e-05,
+              -0.00019159
+            ],
+            "usd_joint_anchor_world_m": [
+              -0.11999280000000001,
+              -1.7502199999999999,
+              1.086982182395305
+            ],
+            "usd_parent_origin_error_m": 4.7969818117721275e-09
+          },
+          {
+            "name": "right_shoulder_pitch_joint",
+            "type": "revolute",
+            "parent": "torso_link",
+            "child": "right_shoulder_pitch_link",
+            "origin_xyz": [
+              0.0039563,
+              -0.10021,
+              0.24778
+            ],
+            "origin_rpy": [
+              -0.27931,
+              5.4949e-05,
+              0.00019159
+            ],
+            "usd_joint_anchor_world_m": [
+              -0.11999279999999998,
+              -1.54979,
+              1.086982182395305
+            ],
+            "usd_parent_origin_error_m": 4.7969818117721275e-09
+          }
+        ]
+      },
+      "native_reference": {
+        "simulation_time_s": 10.002000475069508,
+        "files": {
+          "runs/eal_completion_20261024_03/height_measurement/native/standing_landmarks.json": "sha256:c28944c3ba9a1df4c4ffb7eed23ce13bd445e61f4254fcb419a6581302ac81d3",
+          "runs/eal_completion_20261024_03/height_measurement/native/frame_000_initial_native_links.json": "sha256:0fd1383414f94a1219c412c840baa9f016d1af1a52fc81bc00f9cf3c372648af",
+          "runs/eal_completion_20261024_03/height_measurement/native/frame_000_initial.npz": "sha256:92dccff8d67dea22e6aa8e955fedd17a9832bfacb9dde7cbe40598bfd628e195",
+          "runs/eal_completion_20261024_03/height_measurement/native/controller_identity.json": "sha256:609842609097c222227695044df036ada38473dc79d91b4e65aed949415f6277"
+        },
+        "scope": "observed standing landmark geometry, not task/reachability certification",
+        "original_capture_locators": {
+          "runs/test/eal_sorting_fix_20261024/native_probe03/standing_landmarks.json": "sha256:c28944c3ba9a1df4c4ffb7eed23ce13bd445e61f4254fcb419a6581302ac81d3",
+          "runs/test/eal_sorting_fix_20261024/native_probe03/frame_000_initial_native_links.json": "sha256:0fd1383414f94a1219c412c840baa9f016d1af1a52fc81bc00f9cf3c372648af",
+          "runs/test/eal_sorting_fix_20261024/native_probe03/frame_000_initial.npz": "sha256:92dccff8d67dea22e6aa8e955fedd17a9832bfacb9dde7cbe40598bfd628e195",
+          "runs/test/eal_sorting_fix_20261024/native_probe03/controller_identity.json": "sha256:609842609097c222227695044df036ada38473dc79d91b4e65aed949415f6277"
+        }
+      },
+      "ego_camera_native": {
+        "world_camera_optical_matrix": [
+          [
+            -0.025919207107506424,
+            0.7777286497062377,
+            -0.6280655555983239,
+            -0.1776140105185445
+          ],
+          [
+            0.9994331542512497,
+            0.033662697028330094,
+            0.0004393315119850559,
+            -1.682053332782984
+          ],
+          [
+            0.021484061215625846,
+            -0.6276981521837481,
+            -0.7781603079435444,
+            1.2329793826760653
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "intrinsics": [
+          [
+            465.6028747558594,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            465.6029052734375,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "resolution": [
+          640,
+          480
+        ],
+        "eye_height_m": 1.2329793826760653,
+        "downward_pitch_deg": 51.09244218625161,
+        "horizontal_fov_deg": 69.00000165654632,
+        "vertical_fov_deg": 54.53865277718334,
+        "vertical_frustum_downward_angle_range_deg": [
+          23.82311579765994,
+          78.36176857484328
+        ],
+        "upper_work_surface_vertical_plane_visibility_distance_m": [
+          0.037687530751617355,
+          0.4144168924052842
+        ],
+        "source": "actual native snapshot intrinsics and world_camera, not authored USD optics"
+      },
+      "visibility_contract": {
+        "height_band_alone_guarantees_visibility": false,
+        "required": [
+          "real per-observation intrinsics and optical pose",
+          "target parcel/image projection within sensor FOV",
+          "actual depth/semantic pixels or native rays resolving occlusion by fixture/other parcels/robot",
+          "legal reachable observation stance and native grasp/retreat qualification"
+        ],
+        "goods_and_side_rails_may_exceed_working_surface_upper_bound": true
+      },
+      "source_config_changes": false,
+      "native_qualified": false
+    },
+    "operational_support_height_policy": {
+      "range_m": [
+        0.5,
+        1.05
+      ],
+      "measured_band_m": [
+        0.4,
+        1.05
+      ],
+      "lower_margin_m": 0.1,
+      "reason": "avoid the measured calf-shell endpoint when the current loaded placement controller has no map-legal reachable stance; retain shoulder cap for line of sight",
+      "height_scope": "load_bearing_work_surfaces_only"
+    },
+    "tasks": [
+      "logistics_sorting",
+      "tote_exchange"
+    ],
+    "task_bindings": {
+      "logistics_sorting": {
+        "backend": "isaac_logistics",
+        "controller": "AMO_balance_efforts_plus_Dex3_native_grasp",
+        "contact_sensor": "native_hand_contact_pairs"
+      },
+      "tote_exchange": {
+        "backend": "isaac_tote_exchange",
+        "controller": "G1_balance_and_dual_arm_native_tote_controller",
+        "contact_sensor": "native_hand_contact_pairs_plus_tote_contacts",
+        "qualification": "cross_embodiment_native_witness_required"
+      }
+    }
+  },
+  "pal_tiago_dual": {
+    "task": "tote_exchange",
+    "posture": "existing_mobile_dual_arm_controller",
+    "support_height_candidate_m": [
+      0.7,
+      1.1
+    ],
+    "max_target_height_m": 1.7,
+    "ground_pickup": "not_certified",
+    "high_pickup": "not_certified",
+    "source": "dense inventory reference authored lower shelf; runtime must remeasure",
+    "candidate_authored_height_bound_m": 1.75,
+    "candidate_loaded_footprint_m": [
+      0.9,
+      1.0
+    ],
+    "tasks": [
+      "tote_exchange",
+      "logistics_sorting"
+    ],
+    "task_bindings": {
+      "tote_exchange": {
+        "backend": "isaac_tote_exchange",
+        "controller": "TIAGo_wheel_velocity_and_dual_arm_position_drives",
+        "contact_sensor": "native_finger_palm_contacts_and_tote_contacts"
+      },
+      "logistics_sorting": {
+        "backend": "isaac_logistics",
+        "controller": "TIAGo_wheel_velocity_and_dual_arm_position_drives",
+        "contact_sensor": "native_finger_palm_contacts_and_parcel_contacts",
+        "qualification": "cross_embodiment_native_witness_required"
+      }
+    }
+  }
+}

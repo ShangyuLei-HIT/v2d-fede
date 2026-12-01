@@ -1,0 +1,35 @@
+# One paper-native task. This is a pilot, never the full ASPIRE benchmark.
+schema = "fede.aspire.single_task.v1"
+
+[pilot]
+task = "two_arm_handover"
+max_revisions = 8
+max_episodes = 450
+
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4.1-flash"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 180
+thinking_type = "disabled"
+temperature = 0.2
+max_output_tokens = 8192
+
+[budget]
+max_llm_calls = 24
+max_llm_usd = 0
+
+[execution]
+max_steps = 5000
+capture_videos = true

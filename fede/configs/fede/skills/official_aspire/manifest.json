@@ -1,0 +1,162 @@
+{
+  "schema": "fede.aspire_skill_seed_manifest.v1",
+  "upstream_repository": "https://github.com/NVlabs/ASPIRE.git",
+  "upstream_commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+  "source_library": ".claude/skills/iterative-debugging/skills",
+  "source_status": "official_public_seed_with_editable_working_copy",
+  "source_files": [
+    {
+      "path": ".claude/skills/iterative-debugging/skills/README.md",
+      "sha256": "sha256:a3188000bad237de00757053c4acad1da80197be0c7e06b99aa8141b3bd2c7b8"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/grasp.md",
+      "sha256": "sha256:2ca0fee3df9117ddf764805a388d10a70c8f190263a5c438b1a46ecc58551284"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/localize.md",
+      "sha256": "sha256:88d2b8eb60dc0d43fd891110a92b3327e524e5392ac17ad675c85e2143861d75"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/transport.md",
+      "sha256": "sha256:6390321c603d31748a771caee1d04fa3082b44ae89acf7054f72e4444a18fdbe"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/manipulation.md",
+      "sha256": "sha256:e7733e886aa54f3f94678abbad584944cebdb8257e4ae00776de2a69c9e8e1bc"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/task-exploration.md",
+      "sha256": "sha256:a60e33eb881bb7e38d821e66835acf8e92106f83493b47ef9d9380462f6bd632"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/behavior/skills/navigation.md",
+      "sha256": "sha256:666f47d18037baf22708dddd0e2bebec9006da5752a5a4e8d28d18419e1662e6"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/behavior/skills/search.md",
+      "sha256": "sha256:2fc417d1982c295389a74a039512c0aae5e282dd4315435d548112411075d501"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/behavior/skills/mobile-grasp.md",
+      "sha256": "sha256:6f1d2e0a03d37c92288c4ad3787ce6f91406546fda0771d68fb4d0439c1b8111"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/behavior/skills/time-budget.md",
+      "sha256": "sha256:8b19d17e22862ebe9c6e3a624f550acd5318d20ed7b96b62eea71ffa134a218d"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/behavior/skills/isaac-operations.md",
+      "sha256": "sha256:d2b75efa9f1eb9978e10a684800867ac4b797076ee96e9d0cdd423867360118a"
+    },
+    {
+      "path": ".claude/skills/evosearch/skills/evosearch-iteration.md",
+      "sha256": "sha256:fc0adca88aaa4e67933b39c341f4dce8c58597820361df6efbabea62a6e66ef0"
+    }
+  ],
+  "logistics_overlay": [
+    {
+      "path": "logistics_sorting/README.md",
+      "sha256": "sha256:bee017140bea37a99be00aed9e2d94b41e4ff6e1a81eb1f4bcd1f6520d80a800"
+    },
+    {
+      "path": "logistics_sorting/localize.md",
+      "sha256": "sha256:8f770dae6cdcf413376f15d2a31d37fd65fe955ac81d36179f3247a16da746ee"
+    },
+    {
+      "path": "logistics_sorting/navigation.md",
+      "sha256": "sha256:0cb08dbe6a3e67b5afba78130611e114d421af273d2b58078514ce2e1a2f4335"
+    },
+    {
+      "path": "logistics_sorting/pick.md",
+      "sha256": "sha256:c9d38fdb6d1099a03cec2896007d1f94ba49d7337ff07fa43da6da41448c2898"
+    },
+    {
+      "path": "logistics_sorting/place.md",
+      "sha256": "sha256:9fe289f0c3d3969aa7276d6ddc88e6edaae812df3c047e2f41bc5f4f1b344703"
+    },
+    {
+      "path": "logistics_sorting/recovery.md",
+      "sha256": "sha256:49905c855d96c8a66a3b986bdd4944ad46399bcd0114355f6487812bb1acf2b9"
+    }
+  ],
+  "lifecycle": "seed guidance is not a released FEDE Skill until native independent verification",
+  "installed_at": "/workspace/fede/configs/fede/skills/official_aspire/manifest.json",
+  "library_mode": "official_skill_library_as_editable_working_copy",
+  "immutable_seed_root": "configs/fede/skills/official_aspire/seed",
+  "fede_working_root": "configs/fede/skills/official_aspire/working",
+  "fede_working_files": [
+    {
+      "path": "configs/fede/skills/official_aspire/working/README.md",
+      "sha256": "sha256:2d0fc18d563445ab8f8680485b5f7d2f8dd763f62c3a6b32a8775583ee624a25"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/grasp.md",
+      "sha256": "sha256:b3e5f929988d494feeb979e14e7ca488402f466c8a77d78a1f4aa92b37b86d25"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/localize.md",
+      "sha256": "sha256:ebdad401e93276ec60c264ab6c44b1352ec86f08ab9164d403553e33efe9a217"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/transport.md",
+      "sha256": "sha256:aa22335c883e72fc1c61fa0c9da59972a5b8e72b537ae844f4f32c23396e27c1"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/manipulation.md",
+      "sha256": "sha256:ad635caa17cb1c4b2dc4de6a32beb61b6cb5a4685c7797fba16492c01b99cd55"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/task-exploration.md",
+      "sha256": "sha256:629f3c1ca0e4aa9ef73b6e5a2b0c2da2da6df5862d9bedb279b05762818d2927"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/navigation.md",
+      "sha256": "sha256:86dd501b3e02fcc8775e7842e47545d16810692d748bf157c0bb3f98c275af5b"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/search.md",
+      "sha256": "sha256:365532623821f34b1e36a3320466d6e6ca457ed0bf18da841a8179d1c08d2b8c"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/mobile-grasp.md",
+      "sha256": "sha256:90339118e219ef64c578861a8c3171fcad77a4f191d7e747911ee0122afc6e83"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/time-budget.md",
+      "sha256": "sha256:cd404e9bf7c69aeaae5190723ac7d3e97a5aadaceac3e1fb64c50a40974c6e36"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/isaac-operations.md",
+      "sha256": "sha256:f3f612d1f1b33cb22bb4ec2446910125d539db72b739cb1fd8386f955a7ba610"
+    },
+    {
+      "path": "configs/fede/skills/official_aspire/working/evosearch-iteration.md",
+      "sha256": "sha256:7be7c7e21ca6dc3d3712c1ccf4243f85505adb94cfc765ceab329c44bf128572"
+    }
+  ],
+  "aspire_working_root": "renference/code/ASPIRE/.claude/skills/iterative-debugging/skills",
+  "aspire_working_files": [
+    {
+      "path": ".claude/skills/iterative-debugging/skills/README.md",
+      "sha256": "sha256:2d0fc18d563445ab8f8680485b5f7d2f8dd763f62c3a6b32a8775583ee624a25"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/grasp.md",
+      "sha256": "sha256:b3e5f929988d494feeb979e14e7ca488402f466c8a77d78a1f4aa92b37b86d25"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/localize.md",
+      "sha256": "sha256:ebdad401e93276ec60c264ab6c44b1352ec86f08ab9164d403553e33efe9a217"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/transport.md",
+      "sha256": "sha256:aa22335c883e72fc1c61fa0c9da59972a5b8e72b537ae844f4f32c23396e27c1"
+    },
+    {
+      "path": ".claude/skills/iterative-debugging/skills/manipulation.md",
+      "sha256": "sha256:ad635caa17cb1c4b2dc4de6a32beb61b6cb5a4685c7797fba16492c01b99cd55"
+    }
+  ],
+  "working_update_policy": "directly edit the imported official entries; keep seed hashes and provenance; native verification is required before a pattern is released as a FEDE Skill"
+}

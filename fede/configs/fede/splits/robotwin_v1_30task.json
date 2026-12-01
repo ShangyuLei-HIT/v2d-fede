@@ -1,0 +1,99 @@
+{
+  "schema": "fede.split.v1",
+  "name": "robotwin_v1_30task",
+  "source": {
+    "path": "/workspace/robotwin_delivery/RoboTwin-2.0/code_gen/task_info.py",
+    "sha256": "sha256:5324e2c825360370f870d46bbdab13d94b8082d48e016980563afa7ba3686ea8",
+    "task_count": 50,
+    "selection": "canonical task_info source order, first 30 tasks"
+  },
+  "tasks": [
+    "beat_block_hammer",
+    "pick_dual_bottles",
+    "pick_diverse_bottles",
+    "handover_block",
+    "stack_blocks_two",
+    "stack_blocks_three",
+    "place_container_plate",
+    "place_empty_cup",
+    "place_shoe",
+    "place_dual_shoes",
+    "adjust_bottle",
+    "blocks_ranking_rgb",
+    "blocks_ranking_size",
+    "click_bell",
+    "grab_roller",
+    "lift_pot",
+    "move_can_pot",
+    "move_playingcard_away",
+    "move_stapler_pad",
+    "click_alarmclock",
+    "dump_bin_bigbin",
+    "handover_mic",
+    "hanging_mug",
+    "move_pillbottle_pad",
+    "place_a2b_left",
+    "place_a2b_right",
+    "place_bread_basket",
+    "place_bread_skillet",
+    "place_can_basket",
+    "place_cans_plasticbox"
+  ],
+  "splits": {
+    "train": [
+      "beat_block_hammer",
+      "pick_dual_bottles",
+      "pick_diverse_bottles",
+      "handover_block",
+      "stack_blocks_two",
+      "stack_blocks_three",
+      "place_container_plate",
+      "place_empty_cup",
+      "place_shoe",
+      "place_dual_shoes",
+      "adjust_bottle",
+      "blocks_ranking_rgb",
+      "blocks_ranking_size",
+      "click_bell",
+      "grab_roller",
+      "lift_pot",
+      "move_can_pot",
+      "move_playingcard_away"
+    ],
+    "dev": [
+      "move_stapler_pad",
+      "click_alarmclock",
+      "dump_bin_bigbin",
+      "handover_mic",
+      "hanging_mug",
+      "move_pillbottle_pad"
+    ],
+    "test": [
+      "place_a2b_left",
+      "place_a2b_right",
+      "place_bread_basket",
+      "place_bread_skillet",
+      "place_can_basket",
+      "place_cans_plasticbox"
+    ]
+  },
+  "seed_ranges": {
+    "train": [
+      0,
+      19
+    ],
+    "dev": [
+      20,
+      39
+    ],
+    "test": [
+      40,
+      59
+    ]
+  },
+  "invariants": {
+    "task_disjoint": true,
+    "seed_disjoint": true,
+    "test_closed_before_release": true
+  }
+}

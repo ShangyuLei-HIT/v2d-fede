@@ -1,0 +1,1390 @@
+{
+  "scope": "actual_compiled_nominal_scan_exit_route_inputs_not_native_pose",
+  "scene_content_hash": "sha256:e7765629451d1d43d1ca8a045da903b578eb5eff14cd0fbf6777f608123002d6",
+  "navigation": {
+    "bounds_xy": [
+      [
+        -18.0,
+        -17.0
+      ],
+      [
+        18.0,
+        17.0
+      ]
+    ],
+    "collision_geometry_ref": "map_geometry.json",
+    "loaded_route_verified": false,
+    "loaded_swept_footprint": {
+      "reason": "requires actual carried geometry, arm configuration and native swept-path validation",
+      "status": "unknown"
+    },
+    "map": "map.npz",
+    "obstacles": [
+      {
+        "bounds_world": [
+          [
+            -6.0,
+            4.774999997019767,
+            0.0
+          ],
+          [
+            6.0,
+            4.925000002980232,
+            4.5
+          ]
+        ],
+        "center_xyz": [
+          0.0,
+          4.85,
+          2.25
+        ],
+        "collision_prim_paths": [
+          "/World/Environment/BackWall/Shape"
+        ],
+        "dimensions_xyz": [
+          12.0,
+          0.15000000596046448,
+          4.5
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/Environment/BackWall/Shape",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            5.824999997019768,
+            -5.0,
+            0.0
+          ],
+          [
+            5.975000002980233,
+            5.0,
+            4.5
+          ]
+        ],
+        "center_xyz": [
+          5.9,
+          0.0,
+          2.25
+        ],
+        "collision_prim_paths": [
+          "/World/Environment/SideWall5/Shape"
+        ],
+        "dimensions_xyz": [
+          0.15000000596046448,
+          10.0,
+          4.5
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/Environment/SideWall5/Shape",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -5.975000002980233,
+            -5.0,
+            0.0
+          ],
+          [
+            -5.824999997019768,
+            5.0,
+            4.5
+          ]
+        ],
+        "center_xyz": [
+          -5.9,
+          0.0,
+          2.25
+        ],
+        "collision_prim_paths": [
+          "/World/Environment/SideWalln5/Shape"
+        ],
+        "dimensions_xyz": [
+          0.15000000596046448,
+          10.0,
+          4.5
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/Environment/SideWalln5/Shape",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -18.0,
+            17.0,
+            2.9802322831784522e-09
+          ],
+          [
+            18.0,
+            17.18000030517578,
+            9.0
+          ]
+        ],
+        "center_xyz": [
+          0.0,
+          17.09000015258789,
+          4.5000000014901165
+        ],
+        "collision_prim_paths": [
+          "/World/IndustrialHall/WallBack"
+        ],
+        "dimensions_xyz": [
+          36.0,
+          0.18000030517578125,
+          8.999999997019767
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/IndustrialHall/WallBack",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -18.0,
+            -17.18000030517578,
+            2.9802322831784522e-09
+          ],
+          [
+            18.0,
+            -17.0,
+            9.0
+          ]
+        ],
+        "center_xyz": [
+          0.0,
+          -17.09000015258789,
+          4.5000000014901165
+        ],
+        "collision_prim_paths": [
+          "/World/IndustrialHall/WallFront"
+        ],
+        "dimensions_xyz": [
+          36.0,
+          0.18000030517578125,
+          8.999999997019767
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/IndustrialHall/WallFront",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -18.18000030517578,
+            -17.18000030517578,
+            2.9802322831784522e-09
+          ],
+          [
+            -18.0,
+            17.18000030517578,
+            9.0
+          ]
+        ],
+        "center_xyz": [
+          -18.09000015258789,
+          0.0,
+          4.5000000014901165
+        ],
+        "collision_prim_paths": [
+          "/World/IndustrialHall/WallLeft"
+        ],
+        "dimensions_xyz": [
+          0.18000030517578125,
+          34.36000061035156,
+          8.999999997019767
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/IndustrialHall/WallLeft",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            18.0,
+            -17.18000030517578,
+            2.9802322831784522e-09
+          ],
+          [
+            18.18000030517578,
+            17.18000030517578,
+            9.0
+          ]
+        ],
+        "center_xyz": [
+          18.09000015258789,
+          0.0,
+          4.5000000014901165
+        ],
+        "collision_prim_paths": [
+          "/World/IndustrialHall/WallRight"
+        ],
+        "dimensions_xyz": [
+          0.18000030517578125,
+          34.36000061035156,
+          8.999999997019767
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "/World/IndustrialHall/WallRight",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -2.5435270152578804,
+            1.2706083137070856,
+            0.7933508368233672
+          ],
+          [
+            0.7134841216328001,
+            1.954738795017158,
+            0.8283508369723788
+          ]
+        ],
+        "center_xyz": [
+          -0.9150214468125402,
+          1.6126735543621218,
+          0.810850836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/DenseShelfDeck0/Shape"
+        ],
+        "dimensions_xyz": [
+          3.2570111368906804,
+          0.6841304813100724,
+          0.03500000014901161
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "DenseShelfDeck0",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -2.5435270152578804,
+            1.2706083137070856,
+            1.593350836823367
+          ],
+          [
+            0.7134841216328001,
+            1.954738795017158,
+            1.6283508369723787
+          ]
+        ],
+        "center_xyz": [
+          -0.9150214468125402,
+          1.6126735543621218,
+          1.610850836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/DenseShelfDeck1/Shape"
+        ],
+        "dimensions_xyz": [
+          3.2570111368906804,
+          0.6841304813100724,
+          0.03500000014901161
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "DenseShelfDeck1",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.2198619795057217,
+            1.0138369768863207,
+            1.1175871339474952e-10
+          ],
+          [
+            4.221417404110641,
+            2.473261311890927,
+            0.600000000372529
+          ]
+        ],
+        "center_xyz": [
+          3.220639691808181,
+          1.7435491443886237,
+          0.30000000024214385
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessDispatch/DispatchTable/TopPlate",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Leg_0",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Foot_0",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Leg_1",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Foot_1",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Leg_2",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Foot_2",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Leg_3",
+          "/World/Fixtures/AccessDispatch/DispatchTable/Foot_3"
+        ],
+        "dimensions_xyz": [
+          2.001555424604919,
+          1.459424335004606,
+          0.6000000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "DispatchTable",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.2198619795057217,
+            -5.009712167502303,
+            1.1175871339474952e-10
+          ],
+          [
+            4.221417404110641,
+            -3.550287832497698,
+            0.600000000372529
+          ]
+        ],
+        "center_xyz": [
+          3.220639691808181,
+          -4.28,
+          0.30000000024214385
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/TopPlate",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Leg_0",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Foot_0",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Leg_1",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Foot_1",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Leg_2",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Foot_2",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Leg_3",
+          "/World/Fixtures/AccessDispatch/FullShelfDispatchTable/Foot_3"
+        ],
+        "dimensions_xyz": [
+          2.001555424604919,
+          1.4594243350046052,
+          0.6000000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "FullShelfDispatchTable",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -4.469999992847443,
+            -1.5699999988079072,
+            1.1175871339474952e-10
+          ],
+          [
+            -3.8300000071525577,
+            -1.130000001192093,
+            0.250000000372529
+          ]
+        ],
+        "center_xyz": [
+          -4.15,
+          -1.35,
+          0.12500000024214386
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/TopPlate",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Leg_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Foot_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Leg_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Foot_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Leg_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Foot_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Leg_3",
+          "/World/Fixtures/AccessReserve/FullShelfReserve2/Foot_3"
+        ],
+        "dimensions_xyz": [
+          0.6399999856948853,
+          0.4399999976158142,
+          0.2500000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "FullShelfReserve2",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -3.1199999928474424,
+            -3.619999998807907,
+            1.1175871339474952e-10
+          ],
+          [
+            -2.480000007152557,
+            -3.180000001192093,
+            0.250000000372529
+          ]
+        ],
+        "center_xyz": [
+          -2.8,
+          -3.4,
+          0.12500000024214386
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/TopPlate",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Leg_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Foot_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Leg_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Foot_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Leg_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Foot_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Leg_3",
+          "/World/Fixtures/AccessReserve/FullShelfReserve3/Foot_3"
+        ],
+        "dimensions_xyz": [
+          0.6399999856948853,
+          0.4399999976158142,
+          0.2500000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "FullShelfReserve3",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -4.469999992847443,
+            -3.619999998807907,
+            1.1175871339474952e-10
+          ],
+          [
+            -3.8300000071525577,
+            -3.180000001192093,
+            0.250000000372529
+          ]
+        ],
+        "center_xyz": [
+          -4.15,
+          -3.4,
+          0.12500000024214386
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/TopPlate",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Leg_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Foot_0",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Leg_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Foot_1",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Leg_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Foot_2",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Leg_3",
+          "/World/Fixtures/AccessReserve/FullShelfReserve4/Foot_3"
+        ],
+        "dimensions_xyz": [
+          0.6399999856948853,
+          0.4399999976158142,
+          0.2500000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "FullShelfReserve4",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.4892731054428547,
+            -1.7266733988682164,
+            1.0819999999997196
+          ],
+          [
+            2.938812763657515,
+            -1.5590980265119938,
+            1.1022164171922533
+          ]
+        ],
+        "center_xyz": [
+          2.714042934550185,
+          -1.642885712690105,
+          1.0921082085959863
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/Keyboard/Visual/Geometry/sm_keyboard_a01_decal_01",
+          "/World/Fixtures/Keyboard/Visual/Geometry/opaque__plastic__black_keyboard_a",
+          "/World/Fixtures/Keyboard/Visual/Geometry/opaque__plastic__black_glossy_keyboard_a"
+        ],
+        "dimensions_xyz": [
+          0.44953965821466024,
+          0.16757537235622255,
+          0.020216417192533642
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "Keyboard",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.4256256989509097,
+            -1.5250538408818508,
+            1.0819999999999999
+          ],
+          [
+            2.9767597508725236,
+            -1.3214688070965304,
+            1.4761996295556505
+          ]
+        ],
+        "center_xyz": [
+          2.7011927249117167,
+          -1.4232613239891907,
+          1.2790998147778252
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/Monitor/Visual/Geometry/opaque__plastic__blue_officemonitor_a",
+          "/World/Fixtures/Monitor/Visual/Geometry/opaque__plastic__black_officemonitor_a",
+          "/World/Fixtures/Monitor/Visual/Geometry/opaque__plastic__black_gloss_officemonitor_a",
+          "/World/Fixtures/Monitor/Visual/Geometry/opaque__metal__glossy_officemonitor_a",
+          "/World/Fixtures/Monitor/Visual/Geometry/trans__decal__officemonitor_a",
+          "/World/Fixtures/Monitor/Visual/Lights/opaque__emissive__officemonitor_a"
+        ],
+        "dimensions_xyz": [
+          0.5511340519216139,
+          0.20358503378532045,
+          0.3941996295556507
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "Monitor",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -3.0612565254766824,
+            -2.203637837402975,
+            1.1175871339474952e-10
+          ],
+          [
+            -2.421256539781797,
+            -1.763637839787161,
+            0.250000000372529
+          ]
+        ],
+        "center_xyz": [
+          -2.7412565326292397,
+          -1.983637838595068,
+          0.12500000024214386
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/AccessReserve/ReservePallet/TopPlate",
+          "/World/Fixtures/AccessReserve/ReservePallet/Leg_0",
+          "/World/Fixtures/AccessReserve/ReservePallet/Foot_0",
+          "/World/Fixtures/AccessReserve/ReservePallet/Leg_1",
+          "/World/Fixtures/AccessReserve/ReservePallet/Foot_1",
+          "/World/Fixtures/AccessReserve/ReservePallet/Leg_2",
+          "/World/Fixtures/AccessReserve/ReservePallet/Foot_2",
+          "/World/Fixtures/AccessReserve/ReservePallet/Leg_3",
+          "/World/Fixtures/AccessReserve/ReservePallet/Foot_3"
+        ],
+        "dimensions_xyz": [
+          0.6399999856948853,
+          0.439999997615814,
+          0.2500000002607703
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "ReservePallet",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            0.771489839280485,
+            3.806925572126539,
+            0.0
+          ],
+          [
+            1.4848677021652874,
+            4.346944940404638,
+            0.509927089737495
+          ]
+        ],
+        "center_xyz": [
+          1.128178770722886,
+          4.076935256265589,
+          0.2549635448687475
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/Stock_0_4/Visual/Geometry/Cardbox_A1"
+        ],
+        "dimensions_xyz": [
+          0.7133778628848024,
+          0.5400193682780992,
+          0.509927089737495
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "Stock_0_4",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            0.771489839280485,
+            3.806925572126539,
+            0.509927101135254
+          ],
+          [
+            1.4848677021652874,
+            4.346944940404638,
+            1.019854190872749
+          ]
+        ],
+        "center_xyz": [
+          1.128178770722886,
+          4.076935256265589,
+          0.7648906460040015
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/Stock_1_4/Visual/Geometry/Cardbox_A1"
+        ],
+        "dimensions_xyz": [
+          0.7133778628848024,
+          0.5400193682780992,
+          0.509927089737495
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "Stock_1_4",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -2.6588146190031217,
+            1.3117044398052713,
+            1.7763568394002505e-15
+          ],
+          [
+            0.8518978381037222,
+            2.866656507247832,
+            3.028045061139844
+          ]
+        ],
+        "center_xyz": [
+          -0.9034583904496998,
+          2.0891804735265516,
+          1.5140225305699229
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_frame01_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_rowspacer_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_framebolts01_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_shelfgrid02_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_shelfbolts02_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_shelf02_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_frame02_01",
+          "/World/Fixtures/TargetRack/Visual/Geometry/sm_rack_h3m_s02_framebolts02_01",
+          "/World/Fixtures/TargetRack/ProceduralSupport_0/BasePlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_0/TopPlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_0/LoadPedestal",
+          "/World/Fixtures/TargetRack/ProceduralSupport_1/BasePlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_1/TopPlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_1/LoadPedestal",
+          "/World/Fixtures/TargetRack/ProceduralSupport_2/BasePlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_2/TopPlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_2/LoadPedestal",
+          "/World/Fixtures/TargetRack/ProceduralSupport_3/BasePlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_3/TopPlate",
+          "/World/Fixtures/TargetRack/ProceduralSupport_3/LoadPedestal"
+        ],
+        "dimensions_xyz": [
+          3.5107124571068438,
+          1.5549520674425608,
+          3.028045061139842
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "TargetRack",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.3750905034828778,
+            -1.8080794091905035,
+            0.0
+          ],
+          [
+            3.0313501187554257,
+            -1.0356633528912051,
+            1.0822051760061413
+          ]
+        ],
+        "center_xyz": [
+          2.7032203111191517,
+          -1.4218713810408543,
+          0.5411025880030707
+        ],
+        "collision_prim_paths": [
+          "/World/Fixtures/WMSCart/Visual/Geometry/SM_ComputerCart_A01_Wheel01_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/SM_ComputerCart_A01_Wheel02_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/SM_ComputerCart_A01_Wheel03_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/SM_ComputerCart_A01_Wheel04_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Wire",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_WheelBody",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_TableDown",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_SocketBox",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Rails",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_MainsPlug",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Countertop",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Circle",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Bolts",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Body",
+          "/World/Fixtures/WMSCart/Visual/Geometry/Metal_Glossy_A",
+          "/World/Fixtures/WMSCart/Visual/Geometry/Chrome_A",
+          "/World/Fixtures/WMSCart/Visual/Geometry/Aluminium_Brushed_A",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_TableUp",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Rails_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Countertop_01",
+          "/World/Fixtures/WMSCart/Visual/Geometry/M_ComputerCart_A01_Bolts_01"
+        ],
+        "dimensions_xyz": [
+          0.656259615272548,
+          0.7724160562992983,
+          1.0822051760061413
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "WMSCart",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -3.4892291722377946,
+            3.4639722922290765,
+            0.0
+          ],
+          [
+            -2.7366134989052915,
+            4.2130001080097506,
+            0.5596650952175608
+          ]
+        ],
+        "center_xyz": [
+          -3.112921335571543,
+          3.8384862001194135,
+          0.2798325476087804
+        ],
+        "collision_prim_paths": [
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/trans__fabric__decal_stitch_vinylpaddedmobilestool_a",
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/opaque__plastic__polyurethane_black_rough_vinylpaddedmobilestool_a",
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/opaque__plastic__glossy_black_a",
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/opaque__metal__painted_gray_matte_vinylpaddedmobilestool_a",
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/opaque__metal__glossy_vinylpaddedmobilestool_a",
+          "/World/Clutter/clutter_000_chair/Units/Origin/Model/Geometry/opaque__leather__black_glossy_a"
+        ],
+        "dimensions_xyz": [
+          0.7526156733325031,
+          0.749027815780674,
+          0.5596650952175608
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "clutter_000_chair",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -4.942522647709694,
+            1.3981271066433774,
+            0.0
+          ],
+          [
+            -4.310211143757845,
+            2.0304978965432348,
+            1.0652309737642127
+          ]
+        ],
+        "center_xyz": [
+          -4.62636689573377,
+          1.714312501593306,
+          0.5326154868821064
+        ],
+        "collision_prim_paths": [
+          "/World/Clutter/clutter_001_waste_bin/Units/Origin/Model/Geometry/merged"
+        ],
+        "dimensions_xyz": [
+          0.6323115039518488,
+          0.6323707898998574,
+          1.0652309737642127
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "clutter_001_waste_bin",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -4.962656948206822,
+            2.554744197102744,
+            0.0
+          ],
+          [
+            -3.949064856236643,
+            3.898326524740032,
+            0.952531039881757
+          ]
+        ],
+        "center_xyz": [
+          -4.455860902221732,
+          3.226535360921388,
+          0.4762655199408785
+        ],
+        "collision_prim_paths": [
+          "/World/Clutter/clutter_002_cart/Units/Origin/Model/Geometry/opaque__rubber__darkgray_glossy_a_platformluggagecart_a",
+          "/World/Clutter/clutter_002_cart/Units/Origin/Model/Geometry/opaque__rubber__black_glossy_a_platformluggagecart_a",
+          "/World/Clutter/clutter_002_cart/Units/Origin/Model/Geometry/opaque__polyester__gray_glossy_a_platformluggagecart_a",
+          "/World/Clutter/clutter_002_cart/Units/Origin/Model/Geometry/opaque__metal__glossy_a_platformluggagecart_a",
+          "/World/Clutter/clutter_002_cart/Units/Origin/Model/Geometry/opaque__aluminium__brushed_a_platformluggagecart_a"
+        ],
+        "dimensions_xyz": [
+          1.0135920919701795,
+          1.343582327637288,
+          0.952531039881757
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "clutter_002_cart",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -0.9949798971814029,
+            3.368854728411108,
+            0.0
+          ],
+          [
+            -0.08071250706821745,
+            4.281639250742906,
+            0.8681440703799407
+          ]
+        ],
+        "center_xyz": [
+          -0.5378462021248102,
+          3.825246989577007,
+          0.43407203518997034
+        ],
+        "collision_prim_paths": [
+          "/World/Clutter/clutter_003_drum/Units/Origin/Model/Geometry/M_SteelDrum_A01_Rim",
+          "/World/Clutter/clutter_003_drum/Units/Origin/Model/Geometry/M_SteelDrum_A01_Detail",
+          "/World/Clutter/clutter_003_drum/Units/Origin/Model/Geometry/M_SteelDrum_A01_Cover",
+          "/World/Clutter/clutter_003_drum/Units/Origin/Model/Geometry/M_SteelDrum_A01_Body"
+        ],
+        "dimensions_xyz": [
+          0.9142673901131855,
+          0.9127845223317976,
+          0.8681440703799407
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "clutter_003_drum",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            3.059630435856768,
+            1.0691862996531363,
+            0.46499999936670056
+          ],
+          [
+            3.2891469403499567,
+            1.0861205719900289,
+            0.5749999987706541
+          ]
+        ],
+        "center_xyz": [
+          3.1743886881033623,
+          1.0776534358215826,
+          0.5199999990686773
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/old_tote_destination/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22951650449318883,
+          0.016934272336892597,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "old_tote_destination",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -2.239330128189355,
+            1.3378064062368902,
+            0.7213508371958961
+          ],
+          [
+            -2.009417397127528,
+            1.346219259504888,
+            0.8313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -2.1243737626584416,
+          1.3420128328708891,
+          0.7763508368978729
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_01/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182675,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_01",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -1.4397457983283632,
+            1.312020762154398,
+            0.7213508371958961
+          ],
+          [
+            -1.209833067266537,
+            1.320433615422396,
+            0.8313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -1.32478943279745,
+          1.316227188788397,
+          0.7763508368978729
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_02/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.2299127310618263,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_02",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -0.6401614684673717,
+            1.2862351180719058,
+            0.7213508371958961
+          ],
+          [
+            -0.4102487374055452,
+            1.2946479713399037,
+            0.8313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -0.5252051029364584,
+          1.2904415447059048,
+          0.7763508368978729
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_03/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182647,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_03",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            0.15942286139362005,
+            1.2604494739894136,
+            0.7213508371958961
+          ],
+          [
+            0.38933559245544647,
+            1.2688623272574115,
+            0.8313508365998497
+          ]
+        ],
+        "center_xyz": [
+          0.27437922692453326,
+          1.2646559006234126,
+          0.7763508368978729
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_04/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182641,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_04",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -2.239330128189355,
+            1.3378064062368902,
+            1.5213508371958961
+          ],
+          [
+            -2.009417397127528,
+            1.346219259504888,
+            1.6313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -2.1243737626584416,
+          1.3420128328708891,
+          1.576350836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_05/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182675,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_05",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -1.4397457983283632,
+            1.312020762154398,
+            1.5213508371958961
+          ],
+          [
+            -1.209833067266537,
+            1.320433615422396,
+            1.6313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -1.32478943279745,
+          1.316227188788397,
+          1.576350836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_06/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.2299127310618263,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_06",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            -0.6401614684673717,
+            1.2862351180719058,
+            1.5213508371958961
+          ],
+          [
+            -0.4102487374055452,
+            1.2946479713399037,
+            1.6313508365998497
+          ]
+        ],
+        "center_xyz": [
+          -0.5252051029364584,
+          1.2904415447059048,
+          1.576350836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_07/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182647,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_07",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            0.15942286139362005,
+            1.2604494739894136,
+            1.5213508371958961
+          ],
+          [
+            0.38933559245544647,
+            1.2688623272574115,
+            1.6313508365998497
+          ]
+        ],
+        "center_xyz": [
+          0.27437922692453326,
+          1.2646559006234126,
+          1.576350836897873
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Regions/shelf_slot_08/LocationLabel/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.22991273106182641,
+          0.0084128532679979,
+          0.10999999940395355
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "shelf_slot_08",
+        "yaw_degrees": 0.0
+      },
+      {
+        "bounds_world": [
+          [
+            2.599711747901854,
+            -1.829879649854588,
+            1.1350000023841857
+          ],
+          [
+            2.849343326926743,
+            -1.8142788461784538,
+            1.2649999976158142
+          ]
+        ],
+        "center_xyz": [
+          2.7245275374142985,
+          -1.8220792480165209,
+          1.2
+        ],
+        "collision_prim_paths": [
+          "/World/Task/Terminal/Code/Backing/Shape"
+        ],
+        "dimensions_xyz": [
+          0.2496315790248893,
+          0.015600803676134145,
+          0.12999999523162842
+        ],
+        "geometry_source": "actual_active_static_collision_world_aabb_conservative",
+        "id": "terminal",
+        "yaw_degrees": 0.0
+      }
+    ],
+    "permission": "validator_private",
+    "robot_collision_envelope": {
+      "bounds_m": [
+        [
+          -1.2141563884537367,
+          -3.158143627643585,
+          -1.797466890868452e-09
+        ],
+        [
+          1.253493612026969,
+          -2.4418563723564146,
+          1.089200004446014
+        ]
+      ],
+      "circumscribed_radius_m": 1.2847532795209413,
+      "collider_paths": [
+        "/World/Robot/Geometry/base_link/wheel_front_right_link/Cylinder",
+        "/World/Robot/Geometry/base_link/wheel_front_left_link/Cylinder",
+        "/World/Robot/Geometry/base_link/wheel_rear_right_link/Cylinder",
+        "/World/Robot/Geometry/base_link/wheel_rear_left_link/Cylinder",
+        "/World/Robot/Geometry/base_link/torso_lift_link/head_1_link/head_2_link/head_2/head_2",
+        "/World/Robot/Geometry/base_link/torso_lift_link/head_1_link/head_1/head_1",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_right_finger_link/gripper_right_finger_link/gripper_right_finger_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_left_finger_link/gripper_left_finger_link/gripper_right_finger_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/Cylinder",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/Cylinder_1",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/Cylinder_2",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_link/gripper_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_6/arm_left_6",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_5/arm_left_5",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_4/arm_left_4",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_3/arm_left_3",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_2_link/arm_left_2/arm_left_2",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_left_1_link/arm_left_1/arm_left_1",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_right_finger_link/gripper_right_finger_link/gripper_right_finger_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_left_finger_link/gripper_left_finger_link/gripper_right_finger_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/Cylinder",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/Cylinder_1",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/Cylinder_2",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_link/gripper_link",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_6/arm_left_6",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_5/arm_left_5",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_4/arm_left_4",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_3/arm_left_3",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_2_link/arm_right_2/arm_left_2",
+        "/World/Robot/Geometry/base_link/torso_lift_link/arm_right_1_link/arm_right_1/arm_left_1",
+        "/World/Robot/Geometry/base_link/torso_lift_link/torso_lift_dual_arm/torso_lift_dual_arm",
+        "/World/Robot/Geometry/base_link/base_link/base_link",
+        "/World/Robot/Geometry/base_link/sick_tim551/sick_tim551",
+        "/World/Robot/Geometry/base_link/sick_tim551_1/sick_tim551",
+        "/World/Robot/Geometry/base_link/base_dock_link/base_dock_link",
+        "/World/Robot/Geometry/base_link/antenna/antenna",
+        "/World/Robot/Geometry/base_link/antenna_1/antenna",
+        "/World/Robot/Geometry/base_link/torso_fix/torso_fix",
+        "/World/Robot/Geometry/base_link/Box"
+      ],
+      "dimensions_m": [
+        2.467650000480706,
+        0.7162872552871704,
+        1.0892000062434808
+      ],
+      "folded_arm_footprint_verified": false,
+      "loaded_swept_footprint_verified": false,
+      "scope": "authored initial pose only; not a folded-arm or loaded navigation certificate",
+      "source": "active_USD_collision_geometry",
+      "status": "measured_authored_initial_pose"
+    },
+    "schema": "fede.eal.navigation.v1",
+    "spawn_xyz": [
+      0.019668612745768504,
+      -2.8,
+      0
+    ],
+    "waypoints": {
+      "full_shelf_destination_01": [
+        2.8021998948730076,
+        1.4919380628742143,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_02": [
+        3.600277148557921,
+        1.4365061483235941,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_03": [
+        2.8410022350584416,
+        2.050592140453653,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_04": [
+        3.639079488743355,
+        1.9951602259030332,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_05": [
+        2.8021998948730076,
+        -4.531611081514409,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_06": [
+        3.600277148557921,
+        -4.58704299606503,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_07": [
+        2.8410022350584416,
+        -3.97295700393497,
+        0.8140382385626435
+      ],
+      "full_shelf_destination_08": [
+        3.639079488743355,
+        -4.028388918485591,
+        0.8140382385626435
+      ],
+      "full_shelf_reserve_01": [
+        -2.7412565326292397,
+        -1.9836378385950681,
+        0.25
+      ],
+      "full_shelf_reserve_02": [
+        -4.15,
+        -1.35,
+        0.25
+      ],
+      "full_shelf_reserve_03": [
+        -2.8,
+        -3.4,
+        0.25
+      ],
+      "full_shelf_reserve_04": [
+        -4.15,
+        -3.4,
+        0.25
+      ],
+      "old_tote_destination": [
+        3.195713301374896,
+        1.3846731181401022,
+        0.8140382385626435
+      ],
+      "shelf_slot_01": [
+        -2.1166541854612455,
+        1.5813883916230234,
+        1.0453890754605164
+      ],
+      "shelf_slot_02": [
+        -1.317069855600254,
+        1.5556027475405312,
+        1.0453890754605164
+      ],
+      "shelf_slot_03": [
+        -0.5174855257392623,
+        1.529817103458039,
+        1.0453890754605164
+      ],
+      "shelf_slot_04": [
+        0.2820988041217294,
+        1.5040314593755468,
+        1.0453890754605164
+      ],
+      "shelf_slot_05": [
+        -2.1166541854612455,
+        1.5813883916230234,
+        1.8453890754605164
+      ],
+      "shelf_slot_06": [
+        -1.317069855600254,
+        1.5556027475405312,
+        1.8453890754605164
+      ],
+      "shelf_slot_07": [
+        -0.5174855257392623,
+        1.529817103458039,
+        1.8453890754605164
+      ],
+      "shelf_slot_08": [
+        0.2820988041217294,
+        1.5040314593755468,
+        1.8453890754605164
+      ],
+      "spare_stack": [
+        -3.4456282663146203,
+        -2.375,
+        0.25
+      ],
+      "target_slot": [
+        -1.317069855600254,
+        1.5556027475405312,
+        1.0453890754605164
+      ],
+      "terminal": [
+        2.724556742436204,
+        -1.822578394354477,
+        1.2
+      ]
+    }
+  },
+  "scan_origins": [
+    [
+      2.3202026092874113,
+      3.2116861684391
+    ],
+    [
+      2.134541274503837,
+      3.4250634604979826
+    ],
+    [
+      5.113472997184606,
+      -3.0058746768766946
+    ]
+  ]
+}

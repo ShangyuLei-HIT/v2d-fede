@@ -1,0 +1,112 @@
+# Generate a compact complete policy without sending prior controller source to either staged role.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 74
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 146
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_consistent_retention_recovery18_20261024"
+grasping_change_reason = "Recovery18 completed two failed train101 trials; source patching retained conflicting phase gates and repeated helper logic. Switch to genuine full-program generation with both staged roles receiving public API, full current public evidence and three-attempt action memory, but no prior controller bodies or verified-edit contract. This is a new controller synthesis strategy with unchanged native/model/runtime. At most2train101 rounds, all prior costs retained. Source-size settings under disabled edit mode are not claimed as enforced full-program caps."
+[planning]
+current_revision_only = false
+enabled = true
+include_repair_source = false
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_compact_policy_recovery19_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:cc3235f818b1a4efc246e9a59af20c164c3b632c8c5c33a3a337da38ea6fd55f"
+max_source_chars = 75000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 700000
+temporal = true
+repair_source = false
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "compact_complete_policy_from_public_evidence"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp", "get_observation"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "giver_recovery_selection", "receiver_target_selection"], get_observation = ["giver_preclose_measurement", "giver_postclose_measurement", "giver_short_lift_measurement", "giver_transport_retention"], move_to_joints_both = ["giver_precise_placement", "closed_retention_recovery"], point_prompt_molmo = ["giver_transport_retention"] }
+requirements = [
+  "Generate a NEW COMPLETE compact Python program, not edits, an outline or calls to previous controller functions. Prior controller bodies are deliberately absent. Use one coherent explicit state machine and shared helpers for localization, pose conversion/movement, grasp verification and receiver transfer. Target roughly20000source characters by eliminating duplicate gates and speculative recovery trees; this is a requested size target, not an enforced runtime cap. All required functions must be defined in this output or documented public API. Use only allowed NumPy/math and explicit dictionaries passed to helpers, no global statements, files, hidden state or private APIs.",
+  "Plan the entire public task: Arm0 acquires the hammer, verifies pickup and lifts it to a mutually reachable handover region near the measured initial gripper midpoint; hammer z must be[0.15,0.20]; Arm1 grasps the HANDLE, verifies retention, then Arm0 releases and Arm1 retains. Preserve>=0.08m gripper buffer, decompose rotation/translation and use measured small steps near contact. Choose a plausible shared pose/orientation that both arms can actually reach instead of mechanically repeating stalled IK targets. Native final scoring is unchanged and the only full-task success. Do not hardcode seed-specific object positions.",
+  "While initially unobstructed, ground whole hammer, head and handle from public pointing/segmentation/RGB-D with point containment, plausible dimensions and temporal association. Prefer a giver grasp on or near the head to leave handle free; use real plan_grasp proposals and distinguish head-only versus whole-hammer candidate scope. Rank candidate geometry using its documented proposal frame/anchor rather than subtracting an IK input reference from a surface point. Do not equate top score or nonempty mask with an acceptable part grasp. If a head mask yields no proposal, a declared whole-hammer or nearby supported candidate is a different grounded scope, not invented head evidence. Search bounded candidates using current geometry; do not chase an occluded point to the other robot.",
+  "Implement the documented observed-pose and proposal-to-IK input conversions exactly once, including WXYZ and the sign of delta; never shift object points or estimate table height from gripper pose. Use the same reference for commanded and observed poses and actual orientation for feature coordinates. Move with public IK and move_to_joints_both where the other arm must hold a fixed target; returningNone is not arrival. Freshly measure final arrival before each close, then immediately after close and after a short verification lift. Retain achieved pose when recovering. Generic frame algebra does not establish contact or a fixed6mm compensation; do not add arbitrary offsets.",
+  "Use a consistent tentative/held/uncertain/lost assessment. CONTACT_MIN0.006, GAP_MIN0.012 and the historical35mm feature limit remain warning/evidence values, not native truth or proof of contact. Establish a tentative same-object reference after closure, then perform bounded closed verification motion over the known support region before long carrying. A short2cm motion with a35mm error gate cannot by itself distinguish an object remaining on the table; require positive observed object motion consistent with measured gripper motion and current imagery, not just an error below that tolerance. Express stable features as R_gripper.T@(feature_world-p_gripper), compare before updating, and retain the same-grasp reference rather than resetting it at each warning. Missing localization/baseline or ambiguous semantic identity is uncertain. Invalidate after regrasp/open.",
+  "On a warning, obtain fresh same-object evidence while keeping closed. A unilateral0.103mm finger-threshold miss with13.119mm gap previously caused release without a new3D point, despite supporting RGB co-motion; do not repeat that unsupported decision. Conversely earlier near-empty short-lift failures must not be declared held from stale references. Allow bounded closed observation/retreat and remeasure its outcome/achieved pose; never map uncertain or loc=None to success. A rollback must not depend on generating a new plan_grasp proposal, since it does not acquire a new grasp. Only actual regrasp needs fresh proposals. Bound attempts and search independently; before a recovery release onto a table, establish observed support, not merely object-mask z in an arbitrary interval. Keep closed when support is uncertain, and never release into the central gap.",
+  "Use a measured-motion contract that can execute all necessary corrections. Previously a4cm arrival tolerance swallowed a<=3cm height command; do not reintroduce this. A hammer height correction must move when outside[0.15,0.20], then remeasure both object and robot and finish only on the actual task predicate. Include orientation in arrival and detect actual progress/stalls. Adjust bounded posture/path when needed instead of recirculating an unreachable target. Preserve uncertainty across helper returns and callers; a qpos warning with adequate verified retention must not endlessly consume recovery budget through a separate legacy hard gate.",
+  "For Arm1, re-observe the free handle after giver transport, use actual public plan_grasp candidate geometry in the same frame, approach with the giver target held, and remeasure after the FINAL correction before closing. Require independent fresh receiver-retention evidence before giver release and after release; absent localization cannot silently pass. A verified receiver grasp is the support condition for normal handover release, distinct from a table recovery release. Stop clearly on exhausted bounded recovery rather than continue unsafe unsupported actions.",
+  "The available memory and timeline are repeated train101 development evidence, not a heldout success rate. Latest r18 first trial failed539steps at the shortlift/regrasp path, second failed2020steps during staged lift. In the second trial, a commanded25mm initial probe actually lifted23.762mm and the gap was about1mm; a real closed rollback returned within0.680mm of the original input pose but the gap remained about1mm. Earlier precise placement had also failed the same initial head candidate. These observations do not isolate a physical cause, but smaller lift, precise arrival and closed rollback alone have been tested without retaining this grasp. Use current public geometry to select a genuinely distinct plausible grasp candidate/part/orientation when the previous grasp fails, rather than repeating the same failed pose or only changing later checks. New transport logic was not thereby validated. Perception/proposal outputs can differ between trials; do not assume identical policy text implies identical physical actions or infer a cause from a model claim. Use the actual public measurements. The goal of this complete rewrite is consistent executable decisions and actual task completion, not satisfying a tool checklist: all10 declared stages must be coherent, conditional regrasp stages only apply when a real new grasp is attempted, and no old helper names may be called unless defined here. Emit concise public phase/target/actual/feature diagnostics to support subsequent learning.",
+]
+
+[repair_edits]
+enabled = false
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 75000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

@@ -1,0 +1,1576 @@
+{
+  "assets_root": "/workspace/simready-assets/PhysicalAI-SimReady-Warehouse-01",
+  "collision_policy": "Parked static objects; exact original visible triangle meshes, no enclosing boxes.",
+  "entries": [
+    {
+      "asset_id": "sm_fabricmanagerschair_a01_01",
+      "category": "chair",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/Chrome_A.mdl": "sha256:fbe6835ea2d2e3ede5e6b3ba79a623e06513c2cc2d4c3fd4aa0ce6bd4f36f2b4",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/Metal_Painted_White_Rough_A.mdl": "sha256:331cea818e1e05576814c867f6f46317ffabfebc05ca5f616771e788dd7db212",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/Plastic_Grainy_A.mdl": "sha256:c40be8156449b8e89cf1c2761f933739d08d6be36b7ce04500d9ae3267e2bf48",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/Polyester_Gray_Glossy_A.mdl": "sha256:c8183847f5323e8de524f0869b3d5a24ef3c513ce409d75067c31a34a30335e8",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Chrome_A/T_Metal_Chrome_A_Albedo.png": "sha256:24f1d4379e9e0eb0610853e0e3f8f2db8b912e42fea704528c0262882da2a7ed",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Chrome_A/T_Metal_Chrome_A_Normal.png": "sha256:9b3f4d4be323528e6f23d3d8c9d510a6312bc7eb1df4b4c1e5bd36d535c8e2ca",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Chrome_A/T_Metal_Chrome_A_ORM.png": "sha256:13a6f8c04ba3102ad702bfd785d5c3045eaf55b23f6677a0b8ea8fdc7e16a26c",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_Albedo.png": "sha256:2271d0bcb8443bc62c22ff0889d3ab734d62136fc7b309278de08963b04843c8",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_Normal.png": "sha256:a001ffcd31a697ac009ff366110cb02b8d1aa7ceeb077e779235c246b10811d2",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_ORM.png": "sha256:cf7d5669e412eaa65a1606b5fdc9795eb83e5862b1388ac3d2cb646b65234a2f",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Plastic_Grainy_A/T_Plastic_Grainy_A1_Albedo.png": "sha256:8f6e52b19f44083b4937dea4cfc69b1f6e7b4e03dbf75720c17941643875c8ca",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Plastic_Grainy_A/T_Plastic_Grainy_A1_Normal.png": "sha256:bae632916d51a928dbd68f8099a277b5f52e7ddb872a67e2829915916a204069",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Plastic_Grainy_A/T_Plastic_Grainy_A1_ORM.png": "sha256:988307ec669cc857da9b315669b77bdf296549696db68556fda43401aa98d107",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_Albedo.png": "sha256:af30de737b0fb12208eb34a0a1ac7825129d31f2104889800e0796d004703cb9",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_Normal.png": "sha256:a6dc843dbc3b398ca8fb4bf42e94e41d0aecb62994f2869579f1e9d0d0386ca8",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_ORM.png": "sha256:b4714e1d5a2504e9cdd8faa167e2cb50d66176e8e8902f402790e825144ccc46",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/T_Plastic_Grainy_A1_ORM.png": "sha256:7c5715cef0dd8346fff253ce392908be180cd5b2005850e20ec603a3d4422be9",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/t_fabricmanagerschair_a01_decal_albedo.png": "sha256:54de6ad33d29216a63eff498937ceca3ab2a9a1767d11d7412f561811cc154f3",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/t_fabricmanagerschair_a01_decal_normal.png": "sha256:e9d8c955fd6886e7b2e40d31f344fb7d6816639016f35ede79fba8d9fe1b956e",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/t_fabricmanagerschair_a01_decal_opacity.png": "sha256:3daceac55cec4adafc03d5dc24892f58b5dc67545977e95ac2a4b5cbb0db4b72",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/t_fabricmanagerschair_a01_decal_orm.png": "sha256:6b49955e6e625d3b979f7ed81df6a257889f654f6f8818f634f71f98e00e85f2",
+        "Props/general/sm_fabricmanagerschair_a01_01/materials/textures/t_fabricmanagerschair_plastic_a_ORM.png": "sha256:ecdc5177ffb0e85bc66849cd4bf46ae484f9f724032dfdf248d4cd3ba30cc12f",
+        "Props/general/sm_fabricmanagerschair_a01_01/sm_fabricmanagerschair_a01_01.usd": "sha256:6919f9557f9ecce4513a6cf71039ca46f9288c74fe1e337de271d1fdae55c07a"
+      },
+      "dimensions_m": [
+        0.6746697235107422,
+        0.7059794616699219,
+        1.1253794836997986
+      ],
+      "mesh_count": 6,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -33.733489990234375,
+          -35.29894256591797,
+          2.384185791015625e-07
+        ],
+        [
+          33.733482360839844,
+          35.29900360107422,
+          112.53794860839844
+        ]
+      ],
+      "relative_path": "Props/general/sm_fabricmanagerschair_a01_01/sm_fabricmanagerschair_a01_01.usd",
+      "sha256": "sha256:6919f9557f9ecce4513a6cf71039ca46f9288c74fe1e337de271d1fdae55c07a",
+      "split": "train",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_officechairamf_a01_black_01",
+      "category": "chair",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_officechairamf_a01_black_01/materials/Metal_Painted_White_Rough_A.mdl": "sha256:66658a1ef882b71a4b02ce7fa17cb637b2d6a22893da0f9302f70eac3ed406fd",
+        "Props/general/sm_officechairamf_a01_black_01/materials/Plastic_Black_A.mdl": "sha256:c55a192652601a7ad3dccef12c07a553c1ee54fa8a398a07554c77f0a00bd676",
+        "Props/general/sm_officechairamf_a01_black_01/materials/Plastic_Grainy_A.mdl": "sha256:3cba6ad8fcee660510202978ff0b485af0765c5922d80539a027fdb58a65151e",
+        "Props/general/sm_officechairamf_a01_black_01/materials/Polyester_Gray_LinePattern_A.mdl": "sha256:0588f2d39030f3ff8d255e45030024331076646ff4ed0481a0dc5bc89550562c",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_Albedo.png": "sha256:2271d0bcb8443bc62c22ff0889d3ab734d62136fc7b309278de08963b04843c8",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_ORM.png": "sha256:cf7d5669e412eaa65a1606b5fdc9795eb83e5862b1388ac3d2cb646b65234a2f",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Albedo.png": "sha256:00ad88d4a87014911c9bbbf554544621595c44313197a5d2004a7df340f69cdd",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Normal.png": "sha256:531220b1e6d692b3f6f72a31f73c36cf9fe4a233a195e350156afaac81b5abf2",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_ORM.png": "sha256:86a06701c6898c5d0026c92432c01a06ca43b34eb37f08376b9746f0ffa8b6b5",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Plastic_Grainy_A/T_Plastic_Grainy_A1_Albedo.png": "sha256:8f6e52b19f44083b4937dea4cfc69b1f6e7b4e03dbf75720c17941643875c8ca",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Plastic_Grainy_A/T_Plastic_Grainy_A1_ORM.png": "sha256:988307ec669cc857da9b315669b77bdf296549696db68556fda43401aa98d107",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Polyester_Gray_LinePattern_A/T_Polyester_Gray_LinePattern_Albedo.png": "sha256:c4c2332b59b355d1d2c246e46b7cac0588f8f842b814e0508a2beec3866687d8",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Polyester_Gray_LinePattern_A/T_Polyester_Gray_LinePattern_Normal.png": "sha256:8c7b6c4d7a19d8476a6db96622abce9440b96fe59922b027a2d4d226ff8ee41d",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/Polyester_Gray_LinePattern_A/T_Polyester_Gray_LinePattern_ORM.png": "sha256:1338e7f5904d36584c4a777ffac07f5899066bbbb3731bccbe2b709c059778d4",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/T_Metal_Painted_White_Rough_A_Normal.png": "sha256:a001ffcd31a697ac009ff366110cb02b8d1aa7ceeb077e779235c246b10811d2",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/T_Plastic_Grainy_A1_Normal.png": "sha256:bae632916d51a928dbd68f8099a277b5f52e7ddb872a67e2829915916a204069",
+        "Props/general/sm_officechairamf_a01_black_01/materials/textures/t_metalpainted_dots_a_normal_2.png": "sha256:c5ac2013e8b7f640d5ee74bc5c5893c23b072f3a93aa12995ba0711bc5e61cdb",
+        "Props/general/sm_officechairamf_a01_black_01/sm_officechairamf_a01_black_01.usd": "sha256:9e1c0f3ce0281f1c8dc5a9b200de9f5c5e996786be67bdc4d23b0004ddca3e9d"
+      },
+      "dimensions_m": [
+        0.5397334480285645,
+        0.5722833824157715,
+        0.809605683684349
+      ],
+      "mesh_count": 4,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -26.986648559570312,
+          -28.614131927490234,
+          -0.00010389089584350586
+        ],
+        [
+          26.986696243286133,
+          28.614206314086914,
+          80.96046447753906
+        ]
+      ],
+      "relative_path": "Props/general/sm_officechairamf_a01_black_01/sm_officechairamf_a01_black_01.usd",
+      "sha256": "sha256:9e1c0f3ce0281f1c8dc5a9b200de9f5c5e996786be67bdc4d23b0004ddca3e9d",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_vinylpaddedmobilestool_a01_01",
+      "category": "chair",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/Leather_Black_Glossy_A.mdl": "sha256:28f46e72a0d47a17bba1f58bb7ad3098a805abf17192b29efa6da7c7dcca4bc0",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/Plastic_Glossy_Black_A.mdl": "sha256:553217b5e7b3dd727813d7211c63187d2fbcab38c0fb0b116f0cd6474134dacf",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/Polyurethane_Black_Rough_A.mdl": "sha256:16bd1b7ff5cb1764b7312c0350505371196ea35a53d719e97b849965eaf0c039",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/opaque__metal__painted_gray_matte_a.mdl": "sha256:65be3fe3e1df943406da6b07de52aeb395f18c85b70dbaebf699e720e4368bc2",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Leather_Black_Glossy_A/T_Leather_Black_Glossy_A_Albedo.png": "sha256:627c80f5cb75d09e8af96f2e269cc983e656bf5d3254e38adff5020f1f87c48f",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Leather_Black_Glossy_A/T_Leather_Black_Glossy_A_Normal.png": "sha256:aacf746ca1b3373c42a422c5af76a464f9fa3524445ce98bba3d6968da07715d",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Leather_Black_Glossy_A/T_Leather_Black_Glossy_A_ORM.png": "sha256:2812dbc0b17fa1f2e694d28ce324c1fffdffc368485256b5c47ba025efde6bd4",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Albedo.png": "sha256:41b2ed241d07a23cda60ed5f7bca1b67cf49aaa195a9e7391f08d5c2c05de2f3",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Normal.png": "sha256:9cabb2f91d006f9ecca17dd14e4e568505f5e29a231c39d886952943a08a3145",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_ORM.png": "sha256:230ac43de27e78878c2cb8f1cefc7fe5250a0b8f71fc6fdf83b0a48df4db72e5",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Polyurethane_Black_Rough_A/T_Polyurethane_Black_Rough_A_Albedo.png": "sha256:e72d17f99f70fdea9198a0bedcefa9a2234c9decc5072471a76748530b278ecd",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Polyurethane_Black_Rough_A/T_Polyurethane_Black_Rough_A_Normal.png": "sha256:479dffeb19d20dbd5522f331275d9831cc2430ffaf2c25f89b407eeb23974a79",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/Polyurethane_Black_Rough_A/T_Polyurethane_Black_Rough_A_ORM.png": "sha256:b0b189d4bca21cfa90dfe2d62541c9c14d2357a6055ce0e5d519a5602adaa118",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/opaque__metal__painted_gray_matte_a/T_Aluminium_Raw_A_Normal.png": "sha256:0bf0724b81f901644224f42430d5a03f6e1066ef6b3f2363cb5db340705e1841",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/opaque__metal__painted_gray_matte_a/T_MetalPainted_Gray_Worn_Albedo.png": "sha256:3457c4daac5b07d968df9ec693255310d1ec4eeef3195d3274045bf95b1ee560",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/opaque__metal__painted_gray_matte_a/T_metalpainted_gray_metallic_a_ORM.png": "sha256:735fb54a9dd355be805ed391e7ba17abb826ee6942fb3c720a4ef1dfa45eb88a",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/t_vinylpaddedmobilestool_a01_decal_albedo.png": "sha256:02ec66092c3cd273d16a968cf9393ddeb2b01a3a97466133810874b20d94005b",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/t_vinylpaddedmobilestool_a01_decal_normal.png": "sha256:647e05b931c840dd59df508ac25963a701f0a38d668c836978e0a0119699c89c",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/t_vinylpaddedmobilestool_a01_decal_opacity.png": "sha256:daa0de56f1d6b606ac1376ae169fce9df371c9890b8bc03b4fd501531aec541e",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/materials/textures/t_vinylpaddedmobilestool_a01_decal_orm.png": "sha256:b9ef146dab696d7c08a9bccddba2557493739e28a092527336398e4446b155c9",
+        "Props/general/sm_vinylpaddedmobilestool_a01_01/sm_vinylpaddedmobilestool_a01_01.usd": "sha256:5b5c09ceb3ae9e26374b7af30dafa75301f562de2a38794feb701e66cfada568"
+      },
+      "dimensions_m": [
+        0.5297626304626465,
+        0.5459175109863281,
+        0.5596651077270508
+      ],
+      "mesh_count": 6,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -24.568408966064453,
+          -27.669265747070312,
+          -0.002033233642578125
+        ],
+        [
+          28.407854080200195,
+          26.9224853515625,
+          55.9644775390625
+        ]
+      ],
+      "relative_path": "Props/general/sm_vinylpaddedmobilestool_a01_01/sm_vinylpaddedmobilestool_a01_01.usd",
+      "sha256": "sha256:5b5c09ceb3ae9e26374b7af30dafa75301f562de2a38794feb701e66cfada568",
+      "split": "test",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_TrashCanWithWheels_A01_Green_01",
+      "category": "waste_bin",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/SM_TrashCanWithWheels_A01_Green_01.usd": "sha256:ba358897b2e6ba305a889aaee5f1e8ff55ca43b8dc03fb42fd27fc8920565022",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Plastic_Black_A.mdl": "sha256:c55a192652601a7ad3dccef12c07a553c1ee54fa8a398a07554c77f0a00bd676",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Plastic_Glossy_Black_A.mdl": "sha256:553217b5e7b3dd727813d7211c63187d2fbcab38c0fb0b116f0cd6474134dacf",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Plastic_Glossy_White_A.mdl": "sha256:ac328a9e00f92a2c42a93a1d1b41ff2e27bd57d02fef607c62069d80f6285b9c",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Plastic_Green_A.mdl": "sha256:3b0210d16474862d611eab9ccff2caa6aa45226d6cc9420f1f1998a5513a3328",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/Rubber_Black_Glossy_A.mdl": "sha256:10eac9783e565997cb6ff06cbf3e41ca61b4166137f9902cbbb8472b7e64a948",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Albedo.png": "sha256:00ad88d4a87014911c9bbbf554544621595c44313197a5d2004a7df340f69cdd",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Normal.png": "sha256:531220b1e6d692b3f6f72a31f73c36cf9fe4a233a195e350156afaac81b5abf2",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_ORM.png": "sha256:86a06701c6898c5d0026c92432c01a06ca43b34eb37f08376b9746f0ffa8b6b5",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Albedo.png": "sha256:41b2ed241d07a23cda60ed5f7bca1b67cf49aaa195a9e7391f08d5c2c05de2f3",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Normal.png": "sha256:9cabb2f91d006f9ecca17dd14e4e568505f5e29a231c39d886952943a08a3145",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_ORM.png": "sha256:230ac43de27e78878c2cb8f1cefc7fe5250a0b8f71fc6fdf83b0a48df4db72e5",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Albedo.png": "sha256:59e069a0a014f9d6ef72f84064a530e3ef846b124d029c5827ae24500cc5f165",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Normal.png": "sha256:43822bd5794bdd3f88fd23b7bc51cb964fe790816ce42ec05894239f9850286e",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_ORM.png": "sha256:bcfca209c1dfadea93972b27a7d11d84366679f90e0e26bc6152f3e4abe281ac",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Green_A/T_Plastic_Green_A_Albedo.png": "sha256:42b4575f372d606bffbacd3f525af95c5cfb676575dbd030d6302c95dd23f150",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Green_A/T_Plastic_Green_A_Normal.png": "sha256:05efb8df98a0c0683cec4ce95d432be7eed6b523f6a972b11486bffcd32d5e62",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Plastic_Green_A/T_Plastic_Green_A_ORM.png": "sha256:fb1d5c14cc98be800c238d3a687323c9034d500c792e42edc8c11c1956c3000e",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_Albedo_1.png": "sha256:2df68c99a98b062217be75bd164dd3f40b11f0968869d752baa81f30d8e4f98f",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_Normal.png": "sha256:21a6d36dc7a3f23e72e2886bf39da39ba17a6ce4a8751d5a1a73ee0bac3d848f",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_ORM.png": "sha256:956abf8e162b955c8a642a09e7d9b7f3287c3aeea8673227e1def9a5ec88f52c",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/T_TrashCanWithWheels_A01_Albedo.png": "sha256:1b9265d3a8e11a4c2ca07421f42b1a51143409bc9118b19ad9f6884be0b39fd2",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/T_TrashCanWithWheels_A01_Normal.png": "sha256:1bc0d3f9ca57c7385e973ad580d20eb17d2dd429bebdc06bdfbe4fd2e014d11a",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/T_TrashCanWithWheels_A01_ORM.png": "sha256:8bc7eb3f8cd1c6b829e88e4a0b7c6129a879da48675839975e3e4c39b9a146a3",
+        "Props/general/SM_TrashCanWithWheels_A01_Green_01/materials/textures/T_TrashCanWithWheels_A01_Opacity.png": "sha256:2fe2b18150ef6cc4d9b12aa37e28f470019bf98dea67ce6ccead31b1fc5f49f1"
+      },
+      "dimensions_m": [
+        0.8352884292602539,
+        0.8764308547973633,
+        1.17337830790726
+      ],
+      "mesh_count": 7,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -41.76442337036133,
+          -43.821590423583984,
+          -0.00039792939787730575
+        ],
+        [
+          41.76441955566406,
+          43.821495056152344,
+          117.33743286132812
+        ]
+      ],
+      "relative_path": "Props/general/SM_TrashCanWithWheels_A01_Green_01/SM_TrashCanWithWheels_A01_Green_01.usd",
+      "sha256": "sha256:ba358897b2e6ba305a889aaee5f1e8ff55ca43b8dc03fb42fd27fc8920565022",
+      "split": "train",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_OfficeTrashCan_A03_Black_01",
+      "category": "waste_bin",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_OfficeTrashCan_A03_Black_01/SM_OfficeTrashCan_A03_Black_01.usd": "sha256:9f0189eb7cfa3de50ea7ca343821a4a015fa6349996718925bbee8db8404a768",
+        "Props/general/SM_OfficeTrashCan_A03_Black_01/materials/Plastic_Glossy_Black_A.mdl": "sha256:553217b5e7b3dd727813d7211c63187d2fbcab38c0fb0b116f0cd6474134dacf",
+        "Props/general/SM_OfficeTrashCan_A03_Black_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Albedo.png": "sha256:41b2ed241d07a23cda60ed5f7bca1b67cf49aaa195a9e7391f08d5c2c05de2f3",
+        "Props/general/SM_OfficeTrashCan_A03_Black_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_Normal.png": "sha256:9cabb2f91d006f9ecca17dd14e4e568505f5e29a231c39d886952943a08a3145",
+        "Props/general/SM_OfficeTrashCan_A03_Black_01/materials/textures/Plastic_Glossy_Black_A/T_Plastic_Glossy_Black_A_ORM.png": "sha256:230ac43de27e78878c2cb8f1cefc7fe5250a0b8f71fc6fdf83b0a48df4db72e5"
+      },
+      "dimensions_m": [
+        0.399997615814209,
+        0.29999969482421873,
+        0.5000040385928741
+      ],
+      "mesh_count": 1,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -19.999876022338867,
+          -14.999983787536621,
+          4.313320005167043e-06
+        ],
+        [
+          19.99988555908203,
+          14.999985694885254,
+          50.00040817260742
+        ]
+      ],
+      "relative_path": "Props/general/SM_OfficeTrashCan_A03_Black_01/SM_OfficeTrashCan_A03_Black_01.usd",
+      "sha256": "sha256:9f0189eb7cfa3de50ea7ca343821a4a015fa6349996718925bbee8db8404a768",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_DomedWasteTrashCan_B01_Blue_01",
+      "category": "waste_bin",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/SM_DomedWasteTrashCan_B01_Blue_01.usd": "sha256:3b062c035e86ecaf3e0c8f5d44e53af08c3d94afa79be5dd46b68a16926d52a9",
+        "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/materials/Plastic_White_A.mdl": "sha256:bc2fd66a49c1a61f38bfd1d682de282c7ff1b7f9565a84a340040c9d5074cd8b",
+        "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/materials/textures/Plastic_White_A/T_Plastic_Gray_A_ORM.png": "sha256:bef1ad44f19a5b97acc74228afee4032ef75c913680fc923d3c30a2cd0347da4",
+        "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/materials/textures/T_Plastic_Grainy_A1_Normal.png": "sha256:bae632916d51a928dbd68f8099a277b5f52e7ddb872a67e2829915916a204069",
+        "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/materials/textures/T_Plastic_Gray_A_Normal.png": "sha256:1b2fa542a371fda616d1dcc54c8e543aeb101e2aab300aad614f1e2daa602ce0"
+      },
+      "dimensions_m": [
+        0.47147598266601565,
+        0.4716079902648926,
+        1.0652309975739809
+      ],
+      "mesh_count": 1,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -23.57379913330078,
+          -23.434246063232422,
+          -2.08389410545351e-05
+        ],
+        [
+          23.57379913330078,
+          23.726552963256836,
+          106.52307891845703
+        ]
+      ],
+      "relative_path": "Props/general/SM_DomedWasteTrashCan_B01_Blue_01/SM_DomedWasteTrashCan_B01_Blue_01.usd",
+      "sha256": "sha256:3b062c035e86ecaf3e0c8f5d44e53af08c3d94afa79be5dd46b68a16926d52a9",
+      "split": "test",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_Forklift_A01_Blue_01",
+      "category": "forklift",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_Forklift_A01_Blue_01/SM_Forklift_A01_Blue_01.usd": "sha256:4ba2b0125034afcaa7fa53d808b9c0d51a68ec9d649395b5c3b80609f725f288",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_ForkliftDecal_A1_Albedo.png": "sha256:2b577de32c310da47f3ebb1cbadabc5ba37afc2fb08db2c0e009e910c58ab280",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_ForkliftDecal_A1_Opacity.png": "sha256:fb9eb1fe546e0cff20d61038be676eb67947c8fa03aa17f8f9ba54ece1c6271b",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Albedo.1001.png": "sha256:6fd7e5d6b521cb6123ae97c8d248a1d7d1a418c3dfe26a3b7b80a2872aa44d0d",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Albedo.1002.png": "sha256:c7422b45d9b818025ba9ec37494b6f5ef9b8358d4bb8ac00faaaa9c503e6980c",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Albedo.1003.png": "sha256:fb639c4c18773b1ad7e548a62f161dffd1740dc3043e6f2833522160d0939260",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Normal.1001.png": "sha256:a4fffeb53b2677401f92b8b8cd1944ad86c046c7cfd071ac2b11b080cbefcadf",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Normal.1002.png": "sha256:01c8665c2f5f857af4d84d68a1800a0726bad1af479f9a216c3c579bca3fcb95",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_Normal.1003.png": "sha256:29e3e79bc03111bab7053796944e95b4801179a1a1f4b79651c35abad7cb51a2",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_ORM.1001.png": "sha256:625d0eb04f63ed97a1f5c008e26ccd36a77982e434708ca005a5cdd8ce3ff429",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_ORM.1002.png": "sha256:ed5713b3fb41dfa3656556fbcea928a5bb0623722da385fc1d9305b14e716729",
+        "Props/general/SM_Forklift_A01_Blue_01/materials/textures/T_Forklift_A1_ORM.1003.png": "sha256:c5e9afa3e94fbeed9885eb65b8a3daf1f9d3c5945d62624f743df31f6ca55d36"
+      },
+      "dimensions_m": [
+        0.8226044082641601,
+        1.8852861404418946,
+        1.9651105403900146
+      ],
+      "mesh_count": 4,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -41.130218505859375,
+          -153.41311645507812,
+          -0.38346004486083984
+        ],
+        [
+          41.13022232055664,
+          35.11549758911133,
+          196.12759399414062
+        ]
+      ],
+      "relative_path": "Props/general/SM_Forklift_A01_Blue_01/SM_Forklift_A01_Blue_01.usd",
+      "sha256": "sha256:4ba2b0125034afcaa7fa53d808b9c0d51a68ec9d649395b5c3b80609f725f288",
+      "split": "train",
+      "unresolved": [
+        "OmniGlass.mdl",
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_Forklift_B01_Red_01",
+      "category": "forklift",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_Forklift_B01_Red_01/SM_Forklift_B01_Red_01.usd": "sha256:a21165251a8995bdd2ce873c790f9a092f507ba9944c50308fd38b443fc86215",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1001.png": "sha256:69a5138261a9ffda95f897ef08b6205b27b03810ebdfca1ff965104b66fae27e",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1002.png": "sha256:db4931f56de285a543224dd0f9719c0b5249ebb4724aa28eb63a7b3973bfb306",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1003.png": "sha256:827d86334043e90bc8340bd4c05512b2dfeda019c6f75c7df8f763de43503369",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1004.png": "sha256:968942bbb1b6a1524f07b2bbc4f0c136f877e7297be90eb9bdc151be62e0ce2d",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1005.png": "sha256:50b9e400ae17fd498e8ac17ecb99fbe2aef159c9e457d43b9ab9a0cc0df042cf",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1006.png": "sha256:aa16926289f386faad7dcbf70fe0a5f829a3671e455878d85394198c1f5f95c6",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1007.png": "sha256:d430a624ee09f2c73f3d102e721f5af16d8fa82bcede2ae0bde51a0394de182f",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Albedo.1008.png": "sha256:819549f44d47754e0f6925341b2fa584d189b60af4f704526fbd932593f0d45e",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Decal_Albedo.png": "sha256:3c69294396e1bc20a76a86629f07c058fe7aec31afedd96f1c7b75a0059a2e64",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Decal_Normal.png": "sha256:2f2307d04d0499ee7b33ea355083a10a13a052aa16e48019d318918725584f4c",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Decal_Opacity.png": "sha256:a5cd85687ed82223d72c7934a92573531e404666f59989b5fac70b2caccdfef5",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1001.png": "sha256:d1ec3f584d967049cb9839e33d5e6763c85bf3092e29a66edca807b8f41ef75b",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1002.png": "sha256:b28c12410a21eb956dd1ed8d84459448352144bc41f6bf35c0bd34238ee6aab7",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1003.png": "sha256:4b6cc0849f8dbd09a4e06d25dacb5c1e8fbd0e416d12aa5f7517c41900797779",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1004.png": "sha256:cc11b664a9bb1907afa8aa5fcc619b1cb67f108a3bed9d23e428f190259dff13",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1005.png": "sha256:01625ff37773c30c3652a5867cbcae19d49b82b241612961b3c69a49e4533f3c",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1006.png": "sha256:7b4c89120f55e2de253d702f9d8e4f661cfe3bc5e3ee48df198e6cd327357dbd",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1007.png": "sha256:cdf04c096cd9902e47d71c22119e662e6ec52d8e153450fe941ae8020e617605",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_Normal.1008.png": "sha256:d5728a1cea96bf560d8a70087c97596b14fafb03048bb19ae0ba9288611a763b",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1001.png": "sha256:604210346f7a4c0f32d8350c266424e12141b4518e0835bc39664697e9abdadd",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1002.png": "sha256:f484b6dbf2dd6b6282d72a0444ee687671102e15af495b74c86d877fedb2af60",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1003.png": "sha256:b9dd6eb1cd0ec7788b0c1278c5f932cabb6d9fae83b14c514a9aaff943966003",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1004.png": "sha256:46a36967e5bdecc1bba3305af15e20315b279353b49bc0233b38afa668d84f65",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1005.png": "sha256:0266ea56a0051de445504ea08c72005f90badaebce4d8764b12fca084124665b",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1006.png": "sha256:eaaaf8df87314c939b827e9924e4a412e81cd6103ef351c95341aa73b80123fb",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1007.png": "sha256:0e49ad363572447986cd7df80b015905128f0fb3092a0de52143e60d90f2e894",
+        "Props/general/SM_Forklift_B01_Red_01/materials/textures/T_Forklift_B1_ORM.1008.png": "sha256:5bd321f8ddd02c273172b3a233d81fcbac9ef8a20e5be70c9bfc32640769a19f"
+      },
+      "dimensions_m": [
+        1.1293843078613282,
+        3.0312791442871094,
+        2.9331714338064194
+      ],
+      "mesh_count": 5,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -56.469215393066406,
+          -214.61517333984375,
+          0.009394705295562744
+        ],
+        [
+          56.469215393066406,
+          88.51274108886719,
+          293.3265380859375
+        ]
+      ],
+      "relative_path": "Props/general/SM_Forklift_B01_Red_01/SM_Forklift_B01_Red_01.usd",
+      "sha256": "sha256:a21165251a8995bdd2ce873c790f9a092f507ba9944c50308fd38b443fc86215",
+      "split": "dev",
+      "unresolved": [
+        "OmniGlass.mdl",
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_Forklift_C01_Red_01",
+      "category": "forklift",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_Forklift_C01_Red_01/SM_Forklift_C01_Red_01.usd": "sha256:e82e767ce31c298d743cd5971e8c97ec69a651e646e8e04c18cecd5a6b2af0d6",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1001.png": "sha256:40e6068184577e352c66f62ea195bbf19275530c8d200e4a09d0ed47afb8eb86",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1002.png": "sha256:73df9ad8b9b153c6de818b512072d4425b89cfa2ebc4bfebaa80f2940edb958e",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1003.png": "sha256:7151fa6aa18719d4ff176c7ae80ec78a119f4ac2dbbd4e5ce9d7e72eef821747",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1004.png": "sha256:82c956749cd5a2a4fb26ebf7b9bbe0295bd564e0b861cfbfff46a3c334ffdf1f",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1005.png": "sha256:b786678cd8d8ddffaa4be0e952e7bf38919474286775e26a9a48262cbee375bb",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1006.png": "sha256:534c2a0c05273c5dbb5955529067193c333e791e3891f7c51a4c4ff2e5ff2c8d",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1007.png": "sha256:1f0900624d3060b37d6e0ee1957f55945bc00cca78f871cf0f3fcdcd568e1699",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Albedo.1008.png": "sha256:14e60cc640f8cbdfacd21944918c1429e745b2ea08416cc3ed552480df2d40ad",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Decals_Albedo.1001.png": "sha256:46e32c1e9b9349ac1e71f6a9cf2d041469efd1562e399061189d8f2c5fb67ad8",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Decals_Normal.1001.png": "sha256:64b9fe118632066ec2ea0a1436dc1b4df8164f8e59b8284bf77c03f5bf5bcc0c",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Decals_ORM.1001.png": "sha256:b52d5a93f8e3eb0684c0e797da7cf8e454c3607ee13a1b9258b334086c8b3f5b",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Decals_Opacity.1001.png": "sha256:3ce24d2a541bb4a5562c034030615f4782665d22d557be0c172f19e1cd2ca1d8",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1001.png": "sha256:79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1002.png": "sha256:cb393aada3505f097c51196315f6a5e4a97c9970dfb7a0b8f45f2480475c5f0c",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1003.png": "sha256:5768defec630c79203b163ae1ba7057877f0a10e9aaf57c69cda5cb782c08f29",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1004.png": "sha256:001b3a358e62d0c654bd4e36a033ea46352fe93b87ee88493e74b138a7fca47b",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1005.png": "sha256:79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1006.png": "sha256:79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1007.png": "sha256:79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Emissive.1008.png": "sha256:79238174f0b3e2441720c46339b8cce2c8be2c19a1507831e726b51b8bbe3b82",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1001.png": "sha256:621186ce7a5e4b7bfcd75edc34de219dec3dac39488bf4c29b023794ee4c69ca",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1002.png": "sha256:4053db99d991bc676625226d92dcc1ece9a93f70f99d471032e684aae11a9636",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1003.png": "sha256:f06e0c1648778aececf2236c60e2cbcc61ebc13c83bf8188f397aa05ddeefb1b",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1004.png": "sha256:a2fc840758f0bcff8e088a1ab05046e5d32a9609e4d527cea7d2edd033726849",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1005.png": "sha256:3624174fd6a3a9d0d73ab5398054aa7621f7aed90f3b86491d289caea47cdc4f",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1006.png": "sha256:ab219b010a6420ab620890e841453342da9e333358f9b0f2d7dc7bcdb238561e",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1007.png": "sha256:af5c7036316256270ce5482cf4e9b850cee94e61668c7d216c00ffb6d38961e9",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Normal.1008.png": "sha256:872fe9cfc5c92e6cdd7334a01526cd1d5c07c7006d0f41c67d5972668daff933",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1001.png": "sha256:0500849d6ea78aced59068267ae5811214bc7b12d847bc91630512a16fe115c8",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1002.png": "sha256:a5331c57e7a23d0afff2c2cdfab011d873d2287b5dd21e2bf0d5ed405a788205",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1003.png": "sha256:4b9e1a25dde9f6337e1cd9668250947f48d6469be9632b07a3ef7fd7b29c7836",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1004.png": "sha256:90987b2c63520a3f7823bc2293d754e228aee13c5a341f3669f8392b0d840e54",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1005.png": "sha256:a6b52c0618a054135a108b4c85867ded33b30bf512e5238e981ee6ad815e1265",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1006.png": "sha256:4fcb66c8f32ea4f2e93006820179d7a383d61a15b0e05e840ae073ab84015806",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1007.png": "sha256:6e81c60f09038034a80e6c6e7ffdf3355e94803bacd089605191d10fb2cae123",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_ORM.1008.png": "sha256:1c798a14f5ebcbfecacaf67f6d64b77fbf23522aa3ef26098deac92a05b8880d",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1001.png": "sha256:b3eb111073fa656ce53f32f72c522d8d9413b5b3cdfba15739173449baf226f8",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1002.png": "sha256:0dad0dc41423fdea69a62dbdb9d7017531184d39ceb83ffcccd8f12815fc0957",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1003.png": "sha256:60919053f2598e9f80394ef9cd85addb8a1fb017d2473f1e9d866a1e05bd8bda",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1004.png": "sha256:ef134c7be5a27bfd4f6f2ac2199618ecaaeaf65723d57e596bcef20fc79aa98e",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1005.png": "sha256:8cbe6856f5920a23dd1a75b668d7f6d9f0958784582d60eb86d93763738239b4",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1006.png": "sha256:f7909553055de1b419948d95a1a3ff64bd4877c080626574836031b3f948a299",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1007.png": "sha256:4616c1ed4f1359aee236ad50a780a876e3a9f9c1db47524e9ae557c4a2ff7209",
+        "Props/general/SM_Forklift_C01_Red_01/materials/textures/T_Forklift_C01_Opacity.1008.png": "sha256:2762ffbb32a587baabcdd6812fe7bae1a2eeea50c21984d065212643e7ce8517"
+      },
+      "dimensions_m": [
+        1.3633068847656251,
+        3.7334043884277346,
+        2.174291076660156
+      ],
+      "mesh_count": 5,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -68.16533660888672,
+          -186.67027282714844,
+          0.0
+        ],
+        [
+          68.16535186767578,
+          186.670166015625,
+          217.42910766601562
+        ]
+      ],
+      "relative_path": "Props/general/SM_Forklift_C01_Red_01/SM_Forklift_C01_Red_01.usd",
+      "sha256": "sha256:e82e767ce31c298d743cd5971e8c97ec69a651e646e8e04c18cecd5a6b2af0d6",
+      "split": "test",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_HeavyDutyPackingTable_C01_01",
+      "category": "table",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/SM_HeavyDutyPackingTable_C01_01.usd": "sha256:d70bf0545157b0a7c4b6c6be358c90f903ad1807e6661bfe8ab86befab682215",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/Wood_Laminate_Gray_A.mdl": "sha256:bb221ae2c9f46e60e1340d1fce36e08fd23d780bdb567d651eaa5f2e2f67b8ad",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/Wood_Pressed_A.mdl": "sha256:40775359c16526a9bef766fbe5ae9841f17e9a5f60275093a4f80e7ba5ebdbb5",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:afe5f279ea75f5882dfc57b387ec5dc5f4a9d4511f8f572388f42306ccf76d72",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Albedo.png": "sha256:c0566c4fc38f4004c8db6d20009d3af675891bd30b574ec24ceb5325597bfbab",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Normal.png": "sha256:81ebfea8c17d8942fed2cebd5e13ade2f12729e99c9525320537fc447ca0c848",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_ORM.png": "sha256:915b2f6f4690dad4f6ea14d98751bbde91fd14329200a3d2528174b65ef5084b",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Albedo.png": "sha256:3065b2625f535a306422de5dbbdc6168fbd29922a3ded13c2f0cfb98c2af7fd6",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Normal.png": "sha256:4b900d0ea825d9158915ecb1a19fee41b7ed3c10f89251bbfbae2e7637e38b30",
+        "Props/general/SM_HeavyDutyPackingTable_C01_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_ORM.png": "sha256:060bc3de700178616538f325438bfda9164d6663eb4af3384fc52a8ff8d1765b"
+      },
+      "dimensions_m": [
+        1.8659014892578125,
+        1.2194812774658204,
+        0.9940522766750598
+      ],
+      "mesh_count": 4,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -93.29507446289062,
+          -60.97406768798828,
+          -6.373163774497925e-09
+        ],
+        [
+          93.29507446289062,
+          60.97406005859375,
+          99.40522766113281
+        ]
+      ],
+      "relative_path": "Props/general/SM_HeavyDutyPackingTable_C01_01/SM_HeavyDutyPackingTable_C01_01.usd",
+      "sha256": "sha256:d70bf0545157b0a7c4b6c6be358c90f903ad1807e6661bfe8ab86befab682215",
+      "split": "train",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_HeavyDutyPackingTable_C02_01",
+      "category": "table",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/SM_HeavyDutyPackingTable_C02_01.usd": "sha256:e9d4728ac4f97d0d69732589b80e429bd6690350eeaa6f79af11ec8dca24cd5c",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/Metal_Glossy_A.mdl": "sha256:c3d04b3d341e3c1b8cfb6dce47305d49378f5060d8dd9325842d62ca5b705991",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/Wood_Laminate_Gray_A.mdl": "sha256:bb221ae2c9f46e60e1340d1fce36e08fd23d780bdb567d651eaa5f2e2f67b8ad",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/Wood_Pressed_A.mdl": "sha256:40775359c16526a9bef766fbe5ae9841f17e9a5f60275093a4f80e7ba5ebdbb5",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:c9651a8eb7a7db92d51dbf319e6a54096869bf7b57d541137272b4be73325f20",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:774d302d5deb1b7233bb01d9480d889bb41c3c75c6a8274da3db22c387c9a352",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:fa86de21fe705fa4a826e4785d4001c6e90d5418bdefbfa24e7eaca14e5cc5bf",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo.png": "sha256:1f2c43526c30270e07b6e0ea5ccba7be5b588db5a19e70cc909ed69f17dabd4e",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal.png": "sha256:e3d8bdd35ff2bc77775b162b98d1723e0008b02cfbaf1a058d3160e90dc3fac6",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM.png": "sha256:a6474d52f77d44479366ad3da9d8b595bb3c90c2c1dd597226a477ccb1a3f4a6",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Albedo.png": "sha256:c0566c4fc38f4004c8db6d20009d3af675891bd30b574ec24ceb5325597bfbab",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_Normal.png": "sha256:81ebfea8c17d8942fed2cebd5e13ade2f12729e99c9525320537fc447ca0c848",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Laminate_Gray_A/T_Wood_Laminate_Gray_A_ORM.png": "sha256:915b2f6f4690dad4f6ea14d98751bbde91fd14329200a3d2528174b65ef5084b",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Albedo.png": "sha256:3065b2625f535a306422de5dbbdc6168fbd29922a3ded13c2f0cfb98c2af7fd6",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Normal.png": "sha256:4b900d0ea825d9158915ecb1a19fee41b7ed3c10f89251bbfbae2e7637e38b30",
+        "Props/general/SM_HeavyDutyPackingTable_C02_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_ORM.png": "sha256:060bc3de700178616538f325438bfda9164d6663eb4af3384fc52a8ff8d1765b"
+      },
+      "dimensions_m": [
+        2.473646545410156,
+        0.7619999694824219,
+        0.9940513610839844
+      ],
+      "mesh_count": 4,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -123.68232727050781,
+          -38.099998474121094,
+          0.0
+        ],
+        [
+          123.68232727050781,
+          38.099998474121094,
+          99.40513610839844
+        ]
+      ],
+      "relative_path": "Props/general/SM_HeavyDutyPackingTable_C02_01/SM_HeavyDutyPackingTable_C02_01.usd",
+      "sha256": "sha256:e9d4728ac4f97d0d69732589b80e429bd6690350eeaa6f79af11ec8dca24cd5c",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_tablemetal_a02_01",
+      "category": "table",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_tablemetal_a02_01/materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "Props/general/sm_tablemetal_a02_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:afe5f279ea75f5882dfc57b387ec5dc5f4a9d4511f8f572388f42306ccf76d72",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/sm_tablemetal_a02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/sm_tablemetal_a02_01/sm_tablemetal_a02_01.usd": "sha256:fa5be9802259a154b47c2e8cbb8e9bba0aed984e1fec7fef74946be9ad881228"
+      },
+      "dimensions_m": [
+        0.8665039062500001,
+        2.061165008544922,
+        2.355670011341572
+      ],
+      "mesh_count": 3,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -43.3251953125,
+          -103.0582504272461,
+          -4.556775093078613e-05
+        ],
+        [
+          43.3251953125,
+          103.0582504272461,
+          235.56695556640625
+        ]
+      ],
+      "relative_path": "Props/general/sm_tablemetal_a02_01/sm_tablemetal_a02_01.usd",
+      "sha256": "sha256:fa5be9802259a154b47c2e8cbb8e9bba0aed984e1fec7fef74946be9ad881228",
+      "split": "test",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_rack_h3m_s01_01",
+      "category": "rack",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_rack_h3m_s01_01/materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "Props/general/sm_rack_h3m_s01_01/materials/Steel_A.mdl": "sha256:49e6711f02070cfad4acfeb3042fbcbf005be11adb7232f27f53c88d6d258366",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:afe5f279ea75f5882dfc57b387ec5dc5f4a9d4511f8f572388f42306ccf76d72",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/Steel_A/T_Steel_A1_Albedo.png": "sha256:e0719e8c3c19fb31c4254b93d671939be59ba9e0b55409608b502cea17d0c834",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/Steel_A/T_Steel_A1_Normal.png": "sha256:e77d827725cac762bc9e6d8c5b169c9dd5ca1ac7ea80ce3bb8849f0f2dcb2a7b",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/Steel_A/T_Steel_A1_ORM.png": "sha256:39b0ec860ba5e5f945787792c90f1d03382dba4188db3b6a2c4fbe0c46de89d3",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/T_Steel_A1_Normal.png": "sha256:c6a0ba336a804cd04da8406859bd40323c3eee783ef879ee8cf1699de5d82f60",
+        "Props/general/sm_rack_h3m_s01_01/materials/textures/t_painted_weathered_a_roughtnes_1.png": "sha256:977767bb2da6fbc73e3cd2f27c90284ab336209e38293dde150fa40f1eeef6e5",
+        "Props/general/sm_rack_h3m_s01_01/sm_rack_h3m_s01_01.usd": "sha256:dc9b55ab12a760da0ee4a9ce4c29d30a7fda92f49bafd01746c7a8f87bf685a2"
+      },
+      "dimensions_m": [
+        3.485531158447266,
+        1.4373936462402344,
+        2.9996942912903615
+      ],
+      "mesh_count": 11,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -174.2765350341797,
+          -71.86981201171875,
+          -7.742317393422127e-06
+        ],
+        [
+          174.27658081054688,
+          71.86955261230469,
+          299.96942138671875
+        ]
+      ],
+      "relative_path": "Props/general/sm_rack_h3m_s01_01/sm_rack_h3m_s01_01.usd",
+      "sha256": "sha256:dc9b55ab12a760da0ee4a9ce4c29d30a7fda92f49bafd01746c7a8f87bf685a2",
+      "split": "train",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_rack_h3m_s02_01",
+      "category": "rack",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_rack_h3m_s02_01/materials/MetalPainted_White_Glossy_A.mdl": "sha256:f13854f109fc75ab840d14cf7b98c92bccbb9b39ac0d1b449e5d0f489c4c1564",
+        "Props/general/sm_rack_h3m_s02_01/materials/Steel_A.mdl": "sha256:49e6711f02070cfad4acfeb3042fbcbf005be11adb7232f27f53c88d6d258366",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Albedo.png": "sha256:afe5f279ea75f5882dfc57b387ec5dc5f4a9d4511f8f572388f42306ccf76d72",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/MetalPainted_White_Glossy_A/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/Steel_A/T_Steel_A1_Albedo.png": "sha256:e0719e8c3c19fb31c4254b93d671939be59ba9e0b55409608b502cea17d0c834",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/Steel_A/T_Steel_A1_Normal.png": "sha256:e77d827725cac762bc9e6d8c5b169c9dd5ca1ac7ea80ce3bb8849f0f2dcb2a7b",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/Steel_A/T_Steel_A1_ORM.png": "sha256:39b0ec860ba5e5f945787792c90f1d03382dba4188db3b6a2c4fbe0c46de89d3",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/T_MetalPainted_White_Glossy_A_Normal.png": "sha256:4afde307066d971a1535dce49b4605a9e58810bd11e591285ba834b9e58b4723",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/T_MetalPainted_White_Glossy_A_ORM.png": "sha256:b0e3182b3ba4892cd23a359f7ce37c00612636c3dab824a000654be230c03614",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/T_Steel_A1_Normal.png": "sha256:c6a0ba336a804cd04da8406859bd40323c3eee783ef879ee8cf1699de5d82f60",
+        "Props/general/sm_rack_h3m_s02_01/materials/textures/t_painted_weathered_a_roughtnes_1.png": "sha256:977767bb2da6fbc73e3cd2f27c90284ab336209e38293dde150fa40f1eeef6e5",
+        "Props/general/sm_rack_h3m_s02_01/sm_rack_h3m_s02_01.usd": "sha256:d91b25160cd8aa5b869a0e20fc569387ae3e7c91cf90a0a37f8eb9bb1a26f821"
+      },
+      "dimensions_m": [
+        2.8846586608886717,
+        1.4382324981689454,
+        2.9996942912903615
+      ],
+      "mesh_count": 11,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -144.23289489746094,
+          -71.91146087646484,
+          -7.742317393422127e-06
+        ],
+        [
+          144.23297119140625,
+          71.91178894042969,
+          299.96942138671875
+        ]
+      ],
+      "relative_path": "Props/general/sm_rack_h3m_s02_01/sm_rack_h3m_s02_01.usd",
+      "sha256": "sha256:d91b25160cd8aa5b869a0e20fc569387ae3e7c91cf90a0a37f8eb9bb1a26f821",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_BulkStorageRack_A03_01",
+      "category": "rack",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_BulkStorageRack_A03_01/SM_BulkStorageRack_A03_01.usd": "sha256:81558734b0de1b6e14998ef457f815444561048a7874c6f9febbf2e338fa8a74",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/Metal_Painted_White_Rough_A.mdl": "sha256:331cea818e1e05576814c867f6f46317ffabfebc05ca5f616771e788dd7db212",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/Wood_Pressed_A.mdl": "sha256:40775359c16526a9bef766fbe5ae9841f17e9a5f60275093a4f80e7ba5ebdbb5",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_Albedo.png": "sha256:d41ec0a5601c7cbdec4ac8e10659805c842a8d55d6ddd32e9eb8abf447f97bc8",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_Normal.png": "sha256:39f8a592ba3cacc42c4c872d429cb41a19c51710274c60a5aa32f60391da8877",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Metal_Painted_White_Rough_A/T_Metal_Painted_White_Rough_A_ORM.png": "sha256:9b3fad5d3514ae5e16ecf0feb45338eda0bdb897e1ab70d90b36ce04b2cb428a",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Albedo.png": "sha256:3065b2625f535a306422de5dbbdc6168fbd29922a3ded13c2f0cfb98c2af7fd6",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_Normal.png": "sha256:4b900d0ea825d9158915ecb1a19fee41b7ed3c10f89251bbfbae2e7637e38b30",
+        "Props/general/SM_BulkStorageRack_A03_01/materials/textures/Wood_Pressed_A/T_Wood_Pressed_A1_ORM.png": "sha256:060bc3de700178616538f325438bfda9164d6663eb4af3384fc52a8ff8d1765b"
+      },
+      "dimensions_m": [
+        2.4544949340820312,
+        1.2259651184082032,
+        2.4311094665527344
+      ],
+      "mesh_count": 3,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -122.72474670410156,
+          -61.29827117919922,
+          0.0
+        ],
+        [
+          122.72474670410156,
+          61.298240661621094,
+          243.11094665527344
+        ]
+      ],
+      "relative_path": "Props/general/SM_BulkStorageRack_A03_01/SM_BulkStorageRack_A03_01.usd",
+      "sha256": "sha256:81558734b0de1b6e14998ef457f815444561048a7874c6f9febbf2e338fa8a74",
+      "split": "test",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_CleaningTrolley_A01_01",
+      "category": "cart",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_CleaningTrolley_A01_01/SM_CleaningTrolley_A01_01.usd": "sha256:79a7decb10f0768621db053926a400929368db2ecf1c96b287077d482e5827cf",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Metal_Rough_A.mdl": "sha256:0b5aaadfa72637307b18f4379b92833307d002af4e78d994e16d6ae480838b2e",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Plastic_Black_A.mdl": "sha256:c55a192652601a7ad3dccef12c07a553c1ee54fa8a398a07554c77f0a00bd676",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Plastic_Blue_A.mdl": "sha256:c2f19215622271a40ea2c32e44cea3c6c3a0c3e83e12d803e9a712918b4b7216",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Plastic_Gray_A.mdl": "sha256:ae732e0d7bbe9b23304e312dd9a8b2b773a7314761c09e8dddcf1958a9575a78",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Plastic_Red_A.mdl": "sha256:e0cd271ce6970aaeddf2c9e56ba63b00742fb8529af530bef66b2c86958ce2eb",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/Plastic_White_A.mdl": "sha256:9faa320ba6f9750fb76ada7106b3af133b0b498fea98fa8cb71cfb52d1206fa8",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Albedo.png": "sha256:64a45fe44a159b9b9f87acff71f25e01e2a7ce3c8aec7bd498449e1b118cb2d5",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Normal.png": "sha256:3c9cbdd52c64347f797768c61a66bb695b2fdb2dec2321c2611b52cb99c7d6b9",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_ORM.png": "sha256:997c646c1d996b45bfd4f4f3c8c7b549785e3fbd24306795f6e9f95ac655f745",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Albedo.png": "sha256:00ad88d4a87014911c9bbbf554544621595c44313197a5d2004a7df340f69cdd",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_Normal.png": "sha256:531220b1e6d692b3f6f72a31f73c36cf9fe4a233a195e350156afaac81b5abf2",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Black_A/T_Plastic_Black_A_ORM.png": "sha256:86a06701c6898c5d0026c92432c01a06ca43b34eb37f08376b9746f0ffa8b6b5",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Albedo.png": "sha256:9a414b0d8551193f129ee80ea61c736a990c130fc19ac256d31dde1749d04e16",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Normal.png": "sha256:b276207f782c029f34dfd6034a9c718467e35e5aa6c8ba2dbcba1de25f045559",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_ORM.png": "sha256:dff7a9ec311c68b779576bbbf7ab1d121fcd784d49d3f1f730a7fe2ac647fbc9",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Gray_A/T_Plastic_Gray_A_Albedo.png": "sha256:b9ffd94ec2316d9c1408a60a0916179cd4a5fa0be6a0aa9ea17c0fbc7cf9b638",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Gray_A/T_Plastic_Gray_A_Normal.png": "sha256:1b2fa542a371fda616d1dcc54c8e543aeb101e2aab300aad614f1e2daa602ce0",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Red_A/T_Plastic_Red_A_Albedo.png": "sha256:c8af027c9cff90234ea5334eabbfb4b574d6ec2a36c22259f0afc820b0552911",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Red_A/T_Plastic_Red_A_Normal.png": "sha256:34c66c4b64c4d47c40a4b89840230e4ababafe43b7392b791e94b1d475191ade",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_Red_A/T_Plastic_Red_A_ORM.png": "sha256:a1cb7b517cc83561550c70f1ab5b4ead593400f28c67efa6b00e60c97c0ab104",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_White_A/T_Plastic_Gray_A_Normal.png": "sha256:1b2fa542a371fda616d1dcc54c8e543aeb101e2aab300aad614f1e2daa602ce0",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/Plastic_White_A/T_Plastic_Gray_A_ORM.png": "sha256:bef1ad44f19a5b97acc74228afee4032ef75c913680fc923d3c30a2cd0347da4",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Cloth_Albedo.png": "sha256:9b4322e04e197bae0322ddfb35a7b653b64d853d293f814209ad1ad902553610",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Cloth_Normal.png": "sha256:75fa6d3a7c74f6546715d6d425e1348f438b4752361e18e80ee65956fd4f18af",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Cloth_ORM.png": "sha256:4a6244c35b7dd0d3d237d41ea84c58a890bdd0112782e808ab75a5b7cdcda340",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Mop_Albedo.png": "sha256:8559597f8e138e48e9c7ec571c560f1f72920e26205d1efd2394aed677ba2058",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Mop_Normal.png": "sha256:06b6a29864a09008b4f48bb45c3274439f696db3100ba138b7d4f341cad03000",
+        "Props/general/SM_CleaningTrolley_A01_01/materials/textures/T_CleaningTrolley_A01_Mop_ORM.png": "sha256:386898103a326d614018f4e046abf9f9387c9ca9fb621bcc119b8fa3fea2c02a"
+      },
+      "dimensions_m": [
+        0.6648639869689942,
+        0.6964013481140137,
+        1.1343725633621216
+      ],
+      "mesh_count": 22,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -22.063711166381836,
+          -30.761110305786133,
+          -4.6253204345703125e-05
+        ],
+        [
+          44.42268753051758,
+          38.879024505615234,
+          113.43721008300781
+        ]
+      ],
+      "relative_path": "Props/general/SM_CleaningTrolley_A01_01/SM_CleaningTrolley_A01_01.usd",
+      "sha256": "sha256:79a7decb10f0768621db053926a400929368db2ecf1c96b287077d482e5827cf",
+      "split": "train",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_CleaningTrolley_B01_01",
+      "category": "cart",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_CleaningTrolley_B01_01/SM_CleaningTrolley_B01_01.usd": "sha256:3fc4de9eb078c4750e597dbe06cc314f04ac149a22b477c8ef9ffb26977e0e0e",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/Metal_Rough_A.mdl": "sha256:0b5aaadfa72637307b18f4379b92833307d002af4e78d994e16d6ae480838b2e",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/Plastic_Blue_A.mdl": "sha256:c2f19215622271a40ea2c32e44cea3c6c3a0c3e83e12d803e9a712918b4b7216",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/Plastic_Glossy_White_A.mdl": "sha256:ac328a9e00f92a2c42a93a1d1b41ff2e27bd57d02fef607c62069d80f6285b9c",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/Plastic_Gray_A.mdl": "sha256:bbcb1ef0134ab7625183aa8c8987331e52058485425eb800af303bb9f1906b56",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Albedo.png": "sha256:64a45fe44a159b9b9f87acff71f25e01e2a7ce3c8aec7bd498449e1b118cb2d5",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Normal.png": "sha256:3c9cbdd52c64347f797768c61a66bb695b2fdb2dec2321c2611b52cb99c7d6b9",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_ORM.png": "sha256:997c646c1d996b45bfd4f4f3c8c7b549785e3fbd24306795f6e9f95ac655f745",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Albedo.png": "sha256:9a414b0d8551193f129ee80ea61c736a990c130fc19ac256d31dde1749d04e16",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Normal.png": "sha256:b276207f782c029f34dfd6034a9c718467e35e5aa6c8ba2dbcba1de25f045559",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_ORM.png": "sha256:dff7a9ec311c68b779576bbbf7ab1d121fcd784d49d3f1f730a7fe2ac647fbc9",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Albedo.png": "sha256:59e069a0a014f9d6ef72f84064a530e3ef846b124d029c5827ae24500cc5f165",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Normal.png": "sha256:43822bd5794bdd3f88fd23b7bc51cb964fe790816ce42ec05894239f9850286e",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_ORM.png": "sha256:bcfca209c1dfadea93972b27a7d11d84366679f90e0e26bc6152f3e4abe281ac",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Gray_A/T_Plastic_Gray_A_Albedo.png": "sha256:b9ffd94ec2316d9c1408a60a0916179cd4a5fa0be6a0aa9ea17c0fbc7cf9b638",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Gray_A/T_Plastic_Gray_A_Normal.png": "sha256:1b2fa542a371fda616d1dcc54c8e543aeb101e2aab300aad614f1e2daa602ce0",
+        "Props/general/SM_CleaningTrolley_B01_01/materials/textures/Plastic_Gray_A/T_Plastic_Gray_A_ORM.png": "sha256:bef1ad44f19a5b97acc74228afee4032ef75c913680fc923d3c30a2cd0347da4"
+      },
+      "dimensions_m": [
+        0.3892975425720215,
+        0.5564027786254883,
+        1.0138498687744142
+      ],
+      "mesh_count": 14,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -19.464879989624023,
+          -30.369443893432617,
+          -7.62939453125e-05
+        ],
+        [
+          19.464874267578125,
+          25.27083396911621,
+          101.3849105834961
+        ]
+      ],
+      "relative_path": "Props/general/SM_CleaningTrolley_B01_01/SM_CleaningTrolley_B01_01.usd",
+      "sha256": "sha256:3fc4de9eb078c4750e597dbe06cc314f04ac149a22b477c8ef9ffb26977e0e0e",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "sm_platformluggagecart_a01_01",
+      "category": "cart",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/sm_platformluggagecart_a01_01/materials/Aluminium_Brushed_A.mdl": "sha256:2c32ad145afd7d41b5e45e9e4cfb8804081c19de7d81967a0be9e3e7a8215148",
+        "Props/general/sm_platformluggagecart_a01_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/sm_platformluggagecart_a01_01/materials/Polyester_Gray_Glossy_A.mdl": "sha256:c8183847f5323e8de524f0869b3d5a24ef3c513ce409d75067c31a34a30335e8",
+        "Props/general/sm_platformluggagecart_a01_01/materials/Rubber_Black_Glossy_A.mdl": "sha256:10eac9783e565997cb6ff06cbf3e41ca61b4166137f9902cbbb8472b7e64a948",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Albedo.png": "sha256:52ec9de5fea0d09cbed66080337b2719adb5ff1c5664b49d7c6d65b1fea05fae",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Normal.png": "sha256:b1030e311040ba2f2a1a36112ba12fcbf09d03d1103f9e8f7368671e30a50bd1",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_ORM.png": "sha256:ac2e926b2b4005e5d77c1e50dbb176d19f38340e04848e465597e93703feb8f3",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_Albedo.png": "sha256:af30de737b0fb12208eb34a0a1ac7825129d31f2104889800e0796d004703cb9",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_Normal.png": "sha256:a6dc843dbc3b398ca8fb4bf42e94e41d0aecb62994f2869579f1e9d0d0386ca8",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Polyester_Gray_Glossy_A/T_Polyester_Gray_Glossy_A_ORM.png": "sha256:b4714e1d5a2504e9cdd8faa167e2cb50d66176e8e8902f402790e825144ccc46",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_Albedo_1.png": "sha256:2df68c99a98b062217be75bd164dd3f40b11f0968869d752baa81f30d8e4f98f",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_Normal.png": "sha256:21a6d36dc7a3f23e72e2886bf39da39ba17a6ce4a8751d5a1a73ee0bac3d848f",
+        "Props/general/sm_platformluggagecart_a01_01/materials/textures/Rubber_Black_Glossy_A/T_Rubber_Black_Glossy_A_ORM.png": "sha256:956abf8e162b955c8a642a09e7d9b7f3287c3aeea8673227e1def9a5ec88f52c",
+        "Props/general/sm_platformluggagecart_a01_01/sm_platformluggagecart_a01_01.usd": "sha256:036013130ff6e7a522e28abe40aa66f8d82f0cc2601a035a3354ed751e1716c0"
+      },
+      "dimensions_m": [
+        0.671450424194336,
+        1.2190946960449218,
+        0.9525310611724853
+      ],
+      "mesh_count": 5,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -33.5725212097168,
+          -56.85212707519531,
+          -9.5367431640625e-07
+        ],
+        [
+          33.5725212097168,
+          65.05734252929688,
+          95.25310516357422
+        ]
+      ],
+      "relative_path": "Props/general/sm_platformluggagecart_a01_01/sm_platformluggagecart_a01_01.usd",
+      "sha256": "sha256:036013130ff6e7a522e28abe40aa66f8d82f0cc2601a035a3354ed751e1716c0",
+      "split": "test",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_FiberDrum_A02_01",
+      "category": "drum",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_FiberDrum_A02_01/SM_FiberDrum_A02_01.usd": "sha256:9dde094e966794521e0b2aff9ddf8d7a2b3ce1e6e6d324514eafd1e311c6ec79",
+        "Props/general/SM_FiberDrum_A02_01/materials/Aluminium_Brushed_A.mdl": "sha256:2c32ad145afd7d41b5e45e9e4cfb8804081c19de7d81967a0be9e3e7a8215148",
+        "Props/general/SM_FiberDrum_A02_01/materials/Cardboard.mdl": "sha256:a6e12057e13533cdb2f7c8c6c22f30a0c5f5a2790238b2088c6324f6df7ac896",
+        "Props/general/SM_FiberDrum_A02_01/materials/Metal_Glossy_A.mdl": "sha256:95e57e1123b2164bdc805d4f13f3cdcb4b35e9bd2ee0f2d2d374c8fd43b2ff8b",
+        "Props/general/SM_FiberDrum_A02_01/materials/Plastic_Glossy_White_A.mdl": "sha256:ac328a9e00f92a2c42a93a1d1b41ff2e27bd57d02fef607c62069d80f6285b9c",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Albedo.png": "sha256:52ec9de5fea0d09cbed66080337b2719adb5ff1c5664b49d7c6d65b1fea05fae",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Normal.png": "sha256:b1030e311040ba2f2a1a36112ba12fcbf09d03d1103f9e8f7368671e30a50bd1",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_ORM.png": "sha256:ac2e926b2b4005e5d77c1e50dbb176d19f38340e04848e465597e93703feb8f3",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Cardboard/Cardboard_BaseColor.png": "sha256:7a7f72b90675db921deda1c318ee9d372c0aee596e8803a76089c795b4759d25",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Cardboard/Cardboard_N.png": "sha256:c1acaa226b0e34eb8ae02472f9a734e02521c94b847484916051dd51acad9940",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Cardboard/Cardboard_ORM.png": "sha256:59141e9a74fea7b8e5ccee9078846a0efaaab2e3628f0fd0f6c472b4c1ca8322",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Albedo_1.png": "sha256:4e233488d3d42d94fc8889dde78ca8e546cd5fed08d51f5373384964c9b3a6e5",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_Normal_1.png": "sha256:e8254a2ca1b07a70fd151f752acb75b763bbcafb38681ddbb8a000f3452d2da3",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Metal_Glossy_A/T_Metal_Glossy_A_ORM_1.png": "sha256:48f7f6d85358d271f393382ee013635e970bf1ff4d5d66d91537a2f423f1361c",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Albedo.png": "sha256:59e069a0a014f9d6ef72f84064a530e3ef846b124d029c5827ae24500cc5f165",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Normal.png": "sha256:43822bd5794bdd3f88fd23b7bc51cb964fe790816ce42ec05894239f9850286e",
+        "Props/general/SM_FiberDrum_A02_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_ORM.png": "sha256:bcfca209c1dfadea93972b27a7d11d84366679f90e0e26bc6152f3e4abe281ac"
+      },
+      "dimensions_m": [
+        0.5775304985046387,
+        0.5860926246643067,
+        0.9072080329060555
+      ],
+      "mesh_count": 3,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -28.87651824951172,
+          -29.732736587524414,
+          -6.964802742004395e-05
+        ],
+        [
+          28.87653160095215,
+          28.87652587890625,
+          90.72073364257812
+        ]
+      ],
+      "relative_path": "Props/general/SM_FiberDrum_A02_01/SM_FiberDrum_A02_01.usd",
+      "sha256": "sha256:9dde094e966794521e0b2aff9ddf8d7a2b3ce1e6e6d324514eafd1e311c6ec79",
+      "split": "train",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_PlasticDrum_A01_Blue_01",
+      "category": "drum",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_PlasticDrum_A01_Blue_01/SM_PlasticDrum_A01_Blue_01.usd": "sha256:a893285d73f11147c5ee31cf7c29737ef3778a75b539298d79afa01e078cdde4",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/Plastic_Blue_A.mdl": "sha256:c2f19215622271a40ea2c32e44cea3c6c3a0c3e83e12d803e9a712918b4b7216",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/Plastic_Glossy_White_A.mdl": "sha256:ac328a9e00f92a2c42a93a1d1b41ff2e27bd57d02fef607c62069d80f6285b9c",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Albedo.png": "sha256:9a414b0d8551193f129ee80ea61c736a990c130fc19ac256d31dde1749d04e16",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_Normal.png": "sha256:b276207f782c029f34dfd6034a9c718467e35e5aa6c8ba2dbcba1de25f045559",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Blue_A/T_Plastic_Blue_A_ORM.png": "sha256:dff7a9ec311c68b779576bbbf7ab1d121fcd784d49d3f1f730a7fe2ac647fbc9",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Albedo.png": "sha256:59e069a0a014f9d6ef72f84064a530e3ef846b124d029c5827ae24500cc5f165",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_Normal.png": "sha256:43822bd5794bdd3f88fd23b7bc51cb964fe790816ce42ec05894239f9850286e",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/Plastic_Glossy_White_A/T_Plastic_Glossy_White_A_ORM.png": "sha256:bcfca209c1dfadea93972b27a7d11d84366679f90e0e26bc6152f3e4abe281ac",
+        "Props/general/SM_PlasticDrum_A01_Blue_01/materials/textures/T_NestablePlasticDrum_A1_Normal.png": "sha256:6ea3944f06aa10d6663bb1613440f7f304ca6b1f95508cae6fa186bd94046d58"
+      },
+      "dimensions_m": [
+        0.28273859024047854,
+        0.28424819946289065,
+        0.38661517180502414
+      ],
+      "mesh_count": 2,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -14.136929512023926,
+          -14.21238899230957,
+          -0.03999999910593033
+        ],
+        [
+          14.136929512023926,
+          14.212430953979492,
+          38.621517181396484
+        ]
+      ],
+      "relative_path": "Props/general/SM_PlasticDrum_A01_Blue_01/SM_PlasticDrum_A01_Blue_01.usd",
+      "sha256": "sha256:a893285d73f11147c5ee31cf7c29737ef3778a75b539298d79afa01e078cdde4",
+      "split": "dev",
+      "unresolved": [],
+      "up_axis": "Z"
+    },
+    {
+      "asset_id": "SM_SteelDrum_A01_01",
+      "category": "drum",
+      "collision_count": 0,
+      "dependencies": {
+        "Props/general/SM_SteelDrum_A01_01/SM_SteelDrum_A01_01.usd": "sha256:87842f23106a49d0f3e870e5dc4d9c9c22cec17de153486dfc95ced9e076b7c1",
+        "Props/general/SM_SteelDrum_A01_01/materials/Aluminium_Brushed_A.mdl": "sha256:2c32ad145afd7d41b5e45e9e4cfb8804081c19de7d81967a0be9e3e7a8215148",
+        "Props/general/SM_SteelDrum_A01_01/materials/Metal_Rough_A.mdl": "sha256:0b5aaadfa72637307b18f4379b92833307d002af4e78d994e16d6ae480838b2e",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Albedo.png": "sha256:52ec9de5fea0d09cbed66080337b2719adb5ff1c5664b49d7c6d65b1fea05fae",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_Normal.png": "sha256:b1030e311040ba2f2a1a36112ba12fcbf09d03d1103f9e8f7368671e30a50bd1",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Aluminium_Brushed_A/T_Aluminium_Brushed_A1_ORM.png": "sha256:ac2e926b2b4005e5d77c1e50dbb176d19f38340e04848e465597e93703feb8f3",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Albedo.png": "sha256:64a45fe44a159b9b9f87acff71f25e01e2a7ce3c8aec7bd498449e1b118cb2d5",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_Normal.png": "sha256:3c9cbdd52c64347f797768c61a66bb695b2fdb2dec2321c2611b52cb99c7d6b9",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/Metal_Rough_A/T_Metal_Rough_A_ORM.png": "sha256:997c646c1d996b45bfd4f4f3c8c7b549785e3fbd24306795f6e9f95ac655f745",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/T_SteelDrum_A_Normal.png": "sha256:9180994103914066d806c8e17566468c4ddf8450e67f2635093e8bba9d9bcd2f",
+        "Props/general/SM_SteelDrum_A01_01/materials/textures/T_SteelDrum_A_Roughness.png": "sha256:cf95634edcf97f035c60f65c6c18391c654a89007b0395fa018bcbadc5013abf"
+      },
+      "dimensions_m": [
+        0.6418462371826172,
+        0.6569354629516602,
+        0.8681440897844732
+      ],
+      "mesh_count": 4,
+      "meters_per_unit": 0.01,
+      "native_bounds": [
+        [
+          -32.092140197753906,
+          -33.601318359375,
+          -1.6298145055770874e-06
+        ],
+        [
+          32.09248352050781,
+          32.092227935791016,
+          86.81440734863281
+        ]
+      ],
+      "relative_path": "Props/general/SM_SteelDrum_A01_01/SM_SteelDrum_A01_01.usd",
+      "sha256": "sha256:87842f23106a49d0f3e870e5dc4d9c9c22cec17de153486dfc95ced9e076b7c1",
+      "split": "test",
+      "unresolved": [
+        "OmniPBR.mdl"
+      ],
+      "up_axis": "Z"
+    }
+  ],
+  "profile_counts": {
+    "clean": [
+      3,
+      4
+    ],
+    "randomized": [
+      5,
+      8
+    ],
+    "stress": [
+      8,
+      12
+    ],
+    "fixture_sku_cpu_dev": [
+      5,
+      8
+    ]
+  },
+  "reservations": {
+    "logistics_sorting": {
+      "bounds": [
+        {
+          "bounds": [
+            [
+              -0.7000000476837158,
+              2.049999952316284,
+              -1.4778316563220963e-08
+            ],
+            [
+              1.5000000565357645,
+              3.049999952316284,
+              2.2500000147783163
+            ]
+          ],
+          "prim_path": "/World/Fixtures/automation"
+        },
+        {
+          "bounds": [
+            [
+              0.14000000059604645,
+              0.1599999964237213,
+              0.0
+            ],
+            [
+              0.699999988079071,
+              1.2300000190734863,
+              1.3005000352859497
+            ]
+          ],
+          "prim_path": "/World/Fixtures/belt_platform"
+        },
+        {
+          "bounds": [
+            [
+              -1.5049999952316284,
+              -2.099137783050537,
+              0.0
+            ],
+            [
+              -0.4230285882949829,
+              0.4820702075958252,
+              0.8438567519187927
+            ]
+          ],
+          "prim_path": "/World/Fixtures/feed_trough"
+        },
+        {
+          "bounds": [
+            [
+              -1.4249999523162842,
+              1.8250000476837158,
+              0.0
+            ],
+            [
+              1.9749999046325684,
+              1.875,
+              1.7000000476837158
+            ]
+          ],
+          "prim_path": "/World/Fixtures/fence"
+        },
+        {
+          "bounds": [
+            [
+              1.0525000095367432,
+              -0.887499988079071,
+              0.0
+            ],
+            [
+              1.587499976158142,
+              -0.4124999940395355,
+              0.6499999761581421
+            ]
+          ],
+          "prim_path": "/World/Fixtures/reject_tray"
+        },
+        {
+          "bounds": [
+            [
+              -1.170718789100647,
+              0.48557499051094055,
+              0.0
+            ],
+            [
+              -0.43087339401245117,
+              1.154425024986267,
+              1.9611550569534302
+            ]
+          ],
+          "prim_path": "/World/Fixtures/scan_console"
+        },
+        {
+          "bounds": [
+            [
+              1.4500000476837158,
+              0.5999999642372131,
+              0.0
+            ],
+            [
+              2.370000123977661,
+              1.2000000476837158,
+              1.0399999618530273
+            ]
+          ],
+          "prim_path": "/World/Fixtures/side_table"
+        },
+        {
+          "bounds": [
+            [
+              -0.7900000214576721,
+              0.3900000048912792,
+              -3.212886706586e-09
+            ],
+            [
+              0.6899999976158142,
+              1.7599999904632568,
+              2.0299999713897705
+            ]
+          ],
+          "prim_path": "/World/Fixtures/workstation"
+        }
+      ],
+      "floor_bounds_xy": [
+        [
+          -5,
+          -5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "source_stage_sha256": "sha256:0cc1a1a336c116f7eacc21765f96f99bcbea1016f19bb471def3eccc6084588f"
+    },
+    "tote_exchange": {
+      "bounds": [
+        {
+          "bounds": [
+            [
+              -2.73079513528392,
+              1.4808837669889914,
+              1.6683703030206942e-15
+            ],
+            [
+              0.7307952878718196,
+              2.9191162330109353,
+              2.9996942242419706
+            ]
+          ],
+          "prim_path": "/World/Fixtures/TargetRack"
+        },
+        {
+          "bounds": [
+            [
+              1.4170492762241675,
+              0.8902593748958565,
+              5.027432616843628e-17
+            ],
+            [
+              3.282950723775833,
+              2.1097406251041466,
+              0.9940522544562604
+            ]
+          ],
+          "prim_path": "/World/Fixtures/DispatchTable"
+        },
+        {
+          "bounds": [
+            [
+              -3.2523159498203715,
+              -1.5969599018180394,
+              0.0
+            ],
+            [
+              -2.34768405017963,
+              -0.40304009818196085,
+              0.12115577426949647
+            ]
+          ],
+          "prim_path": "/World/Fixtures/ReservePallet"
+        },
+        {
+          "bounds": [
+            [
+              2.2908316204511947,
+              -1.7204883111139289,
+              0.0
+            ],
+            [
+              2.909168379548992,
+              -0.9795116888821016,
+              1.0822051760061417
+            ]
+          ],
+          "prim_path": "/World/Fixtures/WMSCart"
+        },
+        {
+          "bounds": [
+            [
+              2.329000002242624,
+              -1.436110413533962,
+              1.0820000000000003
+            ],
+            [
+              2.8709999977573744,
+              -1.263889586466039,
+              1.476199629555651
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Monitor"
+        },
+        {
+          "bounds": [
+            [
+              2.378999982051551,
+              -1.6410002859458332,
+              1.0819999999997196
+            ],
+            [
+              2.8210000179484473,
+              -1.4989997140541802,
+              1.1022164171922533
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Keyboard"
+        },
+        {
+          "bounds": [
+            [
+              -4.869116233010934,
+              0.35767070179422794,
+              1.6683702765509154e-15
+            ],
+            [
+              -3.4308837669889902,
+              3.2423292982057568,
+              2.9996942242419715
+            ]
+          ],
+          "prim_path": "/World/Fixtures/BackgroundRack0"
+        },
+        {
+          "bounds": [
+            [
+              2.507670701794227,
+              2.280883766988992,
+              1.6683702765509154e-15
+            ],
+            [
+              5.392329298205755,
+              3.719116233010937,
+              2.9996942242419715
+            ]
+          ],
+          "prim_path": "/World/Fixtures/BackgroundRack1"
+        },
+        {
+          "bounds": [
+            [
+              -2.4497175519976566,
+              3.819424110514902,
+              0.0
+            ],
+            [
+              -1.7502824480023436,
+              4.340575889485148,
+              0.5099270897374952
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_0_0"
+        },
+        {
+          "bounds": [
+            [
+              -1.576621698365621,
+              3.8247188529807614,
+              3.793354465177897e-12
+            ],
+            [
+              -1.0633783016343796,
+              4.335281147019244,
+              0.25968943596959726
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_0_1"
+        },
+        {
+          "bounds": [
+            [
+              -0.8897175519976568,
+              3.819424110514902,
+              0.0
+            ],
+            [
+              -0.1902824480023434,
+              4.340575889485148,
+              0.5099270897374952
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_0_2"
+        },
+        {
+          "bounds": [
+            [
+              -0.016621698365620725,
+              3.8247188529807614,
+              3.793354465177897e-12
+            ],
+            [
+              0.4966216983656204,
+              4.335281147019244,
+              0.25968943596959726
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_0_3"
+        },
+        {
+          "bounds": [
+            [
+              0.6702824480023437,
+              3.819424110514902,
+              0.0
+            ],
+            [
+              1.369717551997657,
+              4.340575889485148,
+              0.5099270897374952
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_0_4"
+        },
+        {
+          "bounds": [
+            [
+              -2.4497175519976566,
+              3.819424110514902,
+              0.5099271011352542
+            ],
+            [
+              -1.7502824480023436,
+              4.340575889485148,
+              1.0198541908727494
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_1_0"
+        },
+        {
+          "bounds": [
+            [
+              -1.576621698365621,
+              3.8247188529807614,
+              0.25968944177410846
+            ],
+            [
+              -1.0633783016343796,
+              4.335281147019244,
+              0.5193788777399124
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_1_1"
+        },
+        {
+          "bounds": [
+            [
+              -0.8897175519976568,
+              3.819424110514902,
+              0.5099271011352542
+            ],
+            [
+              -0.1902824480023434,
+              4.340575889485148,
+              1.0198541908727494
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_1_2"
+        },
+        {
+          "bounds": [
+            [
+              -0.016621698365620725,
+              3.8247188529807614,
+              0.25968944177410846
+            ],
+            [
+              0.4966216983656204,
+              4.335281147019244,
+              0.5193788777399124
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_1_3"
+        },
+        {
+          "bounds": [
+            [
+              0.6702824480023437,
+              3.819424110514902,
+              0.5099271011352542
+            ],
+            [
+              1.369717551997657,
+              4.340575889485148,
+              1.0198541908727494
+            ]
+          ],
+          "prim_path": "/World/Fixtures/Stock_1_4"
+        },
+        {
+          "bounds": [
+            [
+              -2.6200000047683716,
+              1.4300000083446502,
+              0.7649999999254943
+            ],
+            [
+              0.6200000047683716,
+              2.0099999916553495,
+              0.8000000000745059
+            ]
+          ],
+          "prim_path": "/World/Fixtures/DenseShelfDeck0"
+        },
+        {
+          "bounds": [
+            [
+              -2.6200000047683716,
+              1.4300000083446502,
+              1.5649999999254942
+            ],
+            [
+              0.6200000047683716,
+              2.0099999916553495,
+              1.6000000000745058
+            ]
+          ],
+          "prim_path": "/World/Fixtures/DenseShelfDeck1"
+        },
+        {
+          "bounds": [
+            [
+              -6.0,
+              4.774999997019767,
+              0.0
+            ],
+            [
+              6.0,
+              4.925000002980232,
+              4.5
+            ]
+          ],
+          "prim_path": "/World/Environment/BackWall"
+        },
+        {
+          "bounds": [
+            [
+              -5.975000002980233,
+              -5.0,
+              0.0
+            ],
+            [
+              -5.824999997019768,
+              5.0,
+              4.5
+            ]
+          ],
+          "prim_path": "/World/Environment/SideWalln5"
+        },
+        {
+          "bounds": [
+            [
+              5.824999997019768,
+              -5.0,
+              0.0
+            ],
+            [
+              5.975000002980233,
+              5.0,
+              4.5
+            ]
+          ],
+          "prim_path": "/World/Environment/SideWall5"
+        }
+      ],
+      "floor_bounds_xy": [
+        [
+          -5.75,
+          -4.75
+        ],
+        [
+          5.75,
+          4.6
+        ]
+      ],
+      "source_stage_sha256": "sha256:f8ff24c1ab6ac58528ac0f8439db1f511174b92e59b9cdecfc7da957ec956469"
+    }
+  },
+  "schema": "fede.eal.clutter_catalog.v1",
+  "split_policy": "Within each category, distinct real SKU identities are assigned to train/dev/test; core task assets remain shared."
+}

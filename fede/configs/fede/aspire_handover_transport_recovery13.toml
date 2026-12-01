@@ -1,0 +1,108 @@
+# Change the physical handover strategy after public transport-contact degradation.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 63
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 122
+max_input_tokens = 17600000
+max_output_tokens = 1400000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_transport_recovery12_20261024"
+grasping_change_reason = "Recovery12 only changed guards and exactly replayed the previous 75-action prefix before stopping. Next bounded campaign must change physical contact/transfer, while the engine retains measured experiment memory and explicit iteration rules. Native environment and scoring remain fixed."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+public_review_path = "/workspace/fede/runs/test/aspire_handover_transport_recovery13_preflight/static_review.json"
+public_review_sha256 = "sha256:5f9053a08153d4b8936ff58cafb8bb26b056be22fbbe1e107fc302c0ad6515cd"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_transport_recovery13_preflight/experiment_memory.json"
+experiment_memory_sha256 = "sha256:b3c5176383e65fbb059f1b256ebf76dc752e07b0ac31ecccdd73cca4e5a041c3"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 500000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "physical_contact_change_and_measured_transfer"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "The previous 75-command prefix did not test a physical grasp repair. In this revision make an actual bounded giver-contact change, not only new filters: test a 0.006 m advance along the selected grasp approach axis at giver placement (including recovery placement when used), motivated by the documented 6 mm finger-root difference. Apply it as an explicit candidate-relative contact hypothesis after the existing palm/IK conversion, not by altering that shared conversion or the receiver transform. Track the adjusted active pose consistently. If public clearance or arrival evidence invalidates this test, explain and implement a measured alternative contact adjustment rather than silently keeping the same grasp.",
+  "After stable pickup, physically establish a shared handover region derived from initial measured gripper midpoint and fresh object features. Keep task hammer z[0.15,0.20] as a goal to achieve with bounded measured motion, not a precondition that merely rejects every current target. Do not treat <=0.25 m from current Arm1 endpoint as reachability. Decompose giver rotation/translation, observe actual arrival and retention, and select reachable receiver poses with >=0.08 m gripper clearance.",
+  "Keep independent temporal retention verification with a consistently grounded feature in the gripper frame when orientation changes. Missing baseline is failure, not success. Keep CONTACT_MIN=0.006 and GAP_MIN=0.012 as strong evidence; do not increase visual tolerance to mask observed slip. If retention is lost while over the original table, recover using fresh tabletop observations; do not reuse an in-air target or close while fingers never reached the object.",
+  "Use plan_grasp for giver and receiver selection. Preserve registered grasp-to-IK and observation-to-IK conversions. Never overwrite a converted target coordinate with a raw surface-point coordinate. Do not use contaminated OBB center as held-object truth. Verify receiver contact before release and receiver retention after release; native success is the only full-task success.",
+  "Use only public APIs and allowed numeric Python. Global/Nonlocal are forbidden; pass or mutate explicit state containers. Exact unique old snippets with original indentation are preferred. If edit limits cannot express the physical change, state needs_new_plan instead of substituting rejection-only edits. Native controls, scoring and partitions stay fixed."
+]
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

@@ -1,0 +1,116 @@
+# One native ASPIRE task; explicit segmentation and pointing replacements.
+# One paper-native task with an explicitly declared public-checkpoint perception replacement.
+schema = "fede.aspire.single_task.v1"
+
+[pilot]
+task = "two_arm_handover"
+max_revisions = 38
+max_episodes = 450
+
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "low"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+
+[budget]
+max_llm_calls = 68
+max_input_tokens = 3900000
+max_output_tokens = 850000
+max_llm_usd = 0
+
+[execution]
+max_steps = 5000
+capture_videos = true
+
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_verified_edits_20261023"
+grasping_change_reason = "Explicit Apache-licensed FineGrasp candidate replaces the unavailable Contact-GraspNet tool; preserve prior costs and label cross-tool failed-source reuse."
+
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "low"
+response_format = "json_object"
+max_output_tokens = 32768
+
+[feedback]
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "recent"
+max_repair_targets = 1
+max_chars = 200000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+
+[method]
+name = "open_grasp_proposals_with_grounded_localized_repair"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+requirements = [
+  "Use plan_grasp with fresh public metric depth, matching camera calibration and a semantically checked object-part mask to obtain grasp candidates before choosing pickup contact, and again before receiver contact if that stage is reached. Evaluate candidates in the documented robot0-base and tool-reference conventions, selecting and verifying controls yourself. A score or collision-proxy clearance is not a physical grasp, Panda clearance certificate or measured object pose. Do not substitute a mention or unreachable call for actual tool use.",
+  "For movements during which one arm must retain a held object while the other arm moves, use move_to_joints_both with explicitly chosen joint targets for both arms. The public contract distinguishes fixed targets from single-arm calls that refresh the other arm target at each step. Verify fresh measured poses and retention afterward; this does not establish collision freedom or perfect holding.",
+  "Use point_prompt_molmo on a fresh public RGB frame to semantically locate the relevant hammer part before the giver pickup and again before choosing the receiver contact target. Choose the queries and controls yourself; no fixed target pixels, seed-specific targets or hidden state. An old projected center alone does not satisfy this method.",
+  "Use the same observation's RGB, metric depth and calibration for grounding and geometry. A returned point is a fallible model estimate, not a grasp or object pose. Check which semantic part a mask or derived geometry represents; reject gripper/background candidates instead of accepting a size gate as semantic proof.",
+  "After approach/transfer movements and before subsequent contact or release actions, compare commanded targets with fresh measured robot poses using the documented observation-to-IK convention. Verify both the moving arm's arrival and the holding arm's state. An IK result or blocking movement completion alone does not prove arrival; if tracking fails, reobserve and revise or stop rather than continue the old approach.",
+  "Verify object transport and receiver retention with fresh public visual/depth observations and proprioception, including after the giver releases. A nonzero gripper gap alone is insufficient. If the episode stops before a stage, report that limitation; do not claim that stage was verified.",
+  "Preserve the original task goal and native evaluation criterion. A segmentation OBB, a robot reference point, and a prediction are different physical quantities even when all are expressed in robot0-base. Do not invent offsets, table heights, lower-coordinate clamps, or successful target measurements."
+]
+
+[repair_edits]
+enabled = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "07f0f1a4180059e3291541be153e0e542f1c0c8d87aa65af5bb2d06d46176e6b"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

@@ -1,0 +1,113 @@
+# Test a different initial giver grasp geometry after three completed transport failures.
+schema = "fede.aspire.single_task.v1"
+[pilot]
+task = "two_arm_handover"
+max_revisions = 66
+max_episodes = 450
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+[perception]
+backend = "groundingdino-sam2.1"
+variant = "GroundingDINO-base+SAM2.1-hiera-large"
+model_repository = "IDEA-Research/grounding-dino-base+facebook/sam2.1-hiera-large"
+model_revision = "12bdfa3120f3e7ec7b434d90674b3396eccf88eb+665f8e2ad61cf5f53d65644ff27c8ee525124610"
+model_filename = "grounding-dino-base/model.safetensors+sam2.1_hiera_large.pt"
+source_commit = "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+checkpoint_sha256 = "6a3d8b71e769ecb600808ea5f98e57468d4fe0bfd5b26456db86c9ff3f052d63"
+service_script = "/workspace/fede/tools/fede/aspire_open_segmentation_service.py"
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4-pro"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 600
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 65536
+[budget]
+max_llm_calls = 128
+max_input_tokens = 17600000
+max_output_tokens = 1600000
+max_llm_usd = 0
+[execution]
+max_steps = 5000
+capture_videos = true
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_transport_recovery13_20261024"
+grasping_change_reason = "Recovery13 physically advanced the giver grasp and attempted transport, but all three completed attempts failed. Gripper readings already narrowed during lifting; later edits only affected recovery. Test a different initial grasp location/orientation, retain native scoring, and feed each next revision the latest hash-verified executed-action comparison."
+[planning]
+current_revision_only = true
+enabled = true
+include_repair_source = true
+conservative_fingerprint = true
+thinking_type = "enabled"
+reasoning_effort = "high"
+response_format = "json_object"
+max_output_tokens = 65536
+[feedback]
+experiment_memory_include_current = true
+compact_perception_history = true
+public_review_path = "/workspace/fede/runs/test/aspire_handover_head_grasp_recovery14_preflight/public_review.json"
+public_review_sha256 = "sha256:66c05872970bb89b7310d2d0b2416ffb841388dbe9c07b3cc37ed89cbb11cd6c"
+public_review_policy = "matching_source_only"
+experiment_memory_path = "/workspace/fede/runs/test/aspire_handover_head_grasp_recovery14_preflight/experiment_memory_manifest.json"
+experiment_memory_sha256 = "sha256:c240f5d6c8a62ee9da8faca02c448636e37cb82cdd173340676a735d484aab80"
+max_source_chars = 60000
+cross_grasping_repair = true
+representative_mode = "current"
+max_repair_targets = 1
+max_chars = 320000
+temporal = true
+repair_source = true
+conservative_fingerprint = true
+allow_static_failure_repair = false
+[pointing]
+enabled = true
+backend = "molmopoint"
+variant = "MolmoPoint-8B"
+model_repository = "allenai/MolmoPoint-8B"
+model_revision = "188130f961c8e0888a34e11121a1423c461a01ba"
+checkpoint_sha256 = "1aee88b1cec26c61012001fb85eb82723bc218c96a2bda67d701cd9084e08dc3"
+service_script = "/workspace/fede/tools/fede/aspire_molmopoint_service.py"
+[method]
+name = "stable_giver_grasp_and_measured_transfer"
+required_public_tools = ["point_prompt_molmo", "move_to_joints_both", "plan_grasp"]
+required_public_tool_stages = { plan_grasp = ["giver_target_selection", "receiver_target_selection"] }
+requirements = [
+  "Test a different initial physical giver grasp before the first lift. The public task constrains Arm1 to grasp the handle, but allows Arm0 to grasp another part. Use fresh RGB-D/semantic grounding and plan_grasp to select a stable metal-head or near-head grasp, leaving a measurable free handle segment for Arm1. Prefer a near-vertical approach and a closing direction supported by the observed part geometry rather than blindly choosing argmax score at the handle free end. Derive all targets from observations, not seed-specific coordinates. If the preferred part cannot be grounded or reached, test a physically distinct and measured candidate instead of replaying the old grasp.",
+  "Preserve registered grasp-to-IK and observation-to-IK conversions exactly. Grasp proposals are gripper poses, semantic pixels are surface measurements, and neither is independently verified contact. Do not compare different reference points to decide the approach-advance sign or overwrite converted IK coordinates with raw surface coordinates. The prior 6 mm advance was tested and was insufficient; it is not a universal mandatory offset. Any bounded insertion change must be explicit relative to the chosen grasp geometry and checked against fresh arrival and observed clearance.",
+  "Observed gripper narrowing started during vertical lift, before XY transport. Verify the new initial grasp after closure and after a short lift using fresh robot state plus a consistently grounded object feature relative to the gripper. Values near zero or with the same sign are not strong symmetric contact. Keep CONTACT_MIN=0.006, GAP_MIN=0.012 and existing visual tolerance as controller evidence, not native contact truth; do not weaken thresholds to hide slip. The decisive improvement is measured retention of the object while moving, not merely passing a predicate.",
+  "If recovery is needed over the original table, use fresh evidence of a reachable supported object, explicitly open the gripper before approaching the new grasp, verify actual approach/placement arrival, then close and recheck retention. Do not move a closed empty gripper through a grasp target or attempt an in-air regrasp at stale held-object coordinates. Bound recovery attempts across the whole procedure. Do not release or drop the object over the central gap.",
+  "After verified stable pickup, actively bring the held object toward a shared region computed from initial measured gripper positions and fresh object features. Decompose rotation and translation, track actual progress and retention, and achieve hammer height [0.15,0.20] with bounded measured motion. Treat height as an action goal; do not simply reject all candidates before establishing it. Distance <=0.25 m from the current Arm1 endpoint is not an IK reachability proof. Preserve >=0.08 m gripper clearance.",
+  "Use plan_grasp for giver and receiver selection. Arm1 must grasp the free handle rather than the head. Verify receiver arrival and contact before Arm0 release, and receiver retention after release. Native success is the only full-task success. Retain known public tool semantics and use explicit state containers, not Global/Nonlocal.",
+  "Consult the measured experiment memory. A source change whose affected branch never runs does not test its physical hypothesis. After repeated loss of the same grasp, change the early physical intervention instead of adding only stop/arrival filters. Keep the new strategy compact and internally consistent across initial/recovery branches. All generated program bytes must come from this real model response via the verified edit contract; no unrecorded controller replacement.",
+]
+
+[repair_edits]
+enabled = true
+allow_indented_blocks = true
+max_edits = 12
+max_replaced_fraction = 0.5
+max_program_chars = 60000
+[grasping]
+enabled = true
+service_url = "http://127.0.0.1:8115"
+backend = "finegrasp"
+variant = "FineGrasp-GraspNet1B"
+model_repository = "HorizonRobotics/FineGrasp"
+model_revision = "f09bb0ec25a883617e01552ae14b6f720b71572a"
+source_revision = "48ac43987df9ac1ba40fef72dd7a2b4679c592b4"
+checkpoint_sha256 = "30c1f335567dcd726c11fb60249da65e26cc92c2f82928a4e4123ac235b38f79"
+checkpoint_hash_kind = "file"
+runtime_source_manifest_sha256 = "249840574565b03fea087b9505985c2f29fdd15f7166c05d9d9d5c15f89479f7"
+adapter_sha256 = "64189c7dcf24300cbd107d9ff887f01713442de7194163419bec3a221ffa2f99"
+service_script = "/workspace/fede/tools/fede/aspire_finegrasp_service.py"

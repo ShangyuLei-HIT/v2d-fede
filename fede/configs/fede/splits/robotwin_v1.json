@@ -1,0 +1,10 @@
+{
+  "schema": "fede.split.v1",
+  "seed_ranges": {"train": [0, 10000], "seen_task_dev": [20000, 20100], "dev": [30000, 30100], "test": [100000, 10100]},
+  "tasks": {
+    "train": ["stack_blocks_two", "place_empty_cup", "place_shoe", "open_microwave", "click_bell", "beat_block_hammer"],
+    "dev": ["stack_blocks_three", "place_object_basket", "open_laptop", "press_stapler"],
+    "test": ["stack_bowls_two", "click_alarmclock", "handover_block", "dump_bin_bigbin"]
+  },
+  "embodiments": ["aloha-agilex", "franka-panda"]
+}

@@ -1,0 +1,49 @@
+# One paper-native task with an explicitly declared public-checkpoint perception replacement.
+schema = "fede.aspire.single_task.v1"
+
+[pilot]
+task = "two_arm_handover"
+max_revisions = 16
+max_episodes = 450
+
+[backend]
+python = "/workspace/fede/.venv-aspire-paper/bin/python"
+aspire_commit = "7ba73d3bcac8f6b6d4a7d67ed4040988f768d282"
+robosuite_commit = "97292732ed909ac3ae116579fb768607034a4dbd"
+public_api_document = "/workspace/fede/docs/aspire_handover_public_api.txt"
+timeout_s = 900
+
+[perception]
+backend = "sam3-litetext"
+variant = "LiteText-L-16"
+model_repository = "Simon7108528/EfficientSAM3"
+model_revision = "85b05896928f974e308f889d7ccb2eefc069de98"
+model_filename = "sam3_litetext/sam3_litetext_mobileclip2_l_ctx16.pt"
+source_commit = "bd0936c788fed8d51fa799437f05abd97b401b06"
+service_script = "/workspace/fede/tools/fede/aspire_litetext_service.py"
+
+[generation]
+provider = "openai-compatible"
+model = "deepseek-v4.1-flash"
+endpoint = "https://llm.example.com/plan/v1/chat/completions"
+http_host = "llm.example.com"
+verify_tls = false
+use_proxy = false
+api_key_env = "FEDE_API_KEY"
+provider_timeout_s = 180
+thinking_type = "enabled"
+reasoning_effort = "low"
+response_format = "json_object"
+temperature = 0.2
+max_output_tokens = 32768
+
+[budget]
+max_llm_calls = 24
+max_llm_usd = 0
+
+[execution]
+max_steps = 5000
+capture_videos = true
+
+[development]
+previous_campaign = "/workspace/fede/runs/fede/aspire_handover_litetext_rsi_v2_20261023"
