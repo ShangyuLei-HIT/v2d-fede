@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f7f7f2">
   <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-fede/media/poster_rl_airplane_third.jpg">
   <title>具身双源｜物流机器人动作数据</title>
-  <link rel="stylesheet" href="showcase.css?v=5">
-  <script src="showcase.js?v=3" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=6">
+  <script src="showcase.js?v=4" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -33,9 +33,24 @@
         <a class="button" href="#fede">仿真中的物流场景</a>
       </div>
     </div>
-    <figure class="hero-figure">
-      <div class="media-frame"><video controls playsinline muted preload="none" src="media/rl_airplane_third.mp4" poster="media/poster_rl_airplane_third.jpg" aria-label="案例一最终物理仿真验证，第三人称视角"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-      <figcaption><span><strong>案例一 · 最终物理仿真验证</strong><br>策略在模拟接触与摩擦的条件下执行双手操作。本轮因物体位置偏差超限，于第 24.4 秒终止，目标时长为 26 秒。</span><span>第三人称 · 无辅助评估</span></figcaption>
+    <figure class="hero-figure" data-compare>
+      <div class="hero-pair">
+        <div>
+          <p class="hero-view-label">第一人称原片</p>
+          <video data-baseline controls playsinline muted preload="none" src="media/ego_26s.mp4" poster="media/poster_ego_26s.jpg" aria-label="案例一真人操作的第一人称原片"></video>
+        </div>
+        <div>
+          <p class="hero-view-label">最终物理仿真</p>
+          <video data-main controls playsinline muted preload="none" src="media/rl_airplane_third.mp4" poster="media/poster_rl_airplane_third.jpg" aria-label="案例一最终物理仿真验证，第三人称视角"></video>
+        </div>
+      </div>
+      <div class="controls" role="group" aria-label="原片与仿真同步播放控制" hidden>
+        <button class="button primary" type="button">同步播放</button>
+        <input aria-label="原片与仿真同步进度（秒）" type="range" min="0" max="24.4" step="0.01" value="0">
+        <output aria-live="off">0:00 / 0:24</output>
+      </div>
+      <p class="error" data-error role="status" hidden>视频加载失败，可尝试重新播放。</p>
+      <figcaption>同步对照真人示范与仿真执行，观察机器人对双手抓持、翻转动作及其时序的复现。</figcaption>
     </figure>
   </div>
 

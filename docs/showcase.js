@@ -73,105 +73,110 @@ document.querySelectorAll('[data-chapters]').forEach((chapters) => {
   });
 });
 
-const compare = document.querySelector('[data-compare]');
-const master = compare.querySelector('[data-main]');
-const baseline = compare.querySelector('[data-baseline]');
-const angles = compare.querySelector('[data-angles]');
-const controls = compare.querySelector('.controls');
-const toggle = controls.querySelector('button');
-const progress = controls.querySelector('input');
-const clock = controls.querySelector('output');
-const speed = controls.querySelector('select');
-const compareError = compare.querySelector('[data-error]');
-const videos = [master, baseline];
-let loadingRun = 0;
-let wantsPlayback = false;
-let started = false;
+document.querySelectorAll('[data-compare]').forEach((compare) => {
+  const master = compare.querySelector('[data-main]');
+  const baseline = compare.querySelector('[data-baseline]');
+  const angles = compare.querySelector('[data-angles]');
+  const controls = compare.querySelector('.controls');
+  const toggle = controls.querySelector('button');
+  const progress = controls.querySelector('input');
+  const clock = controls.querySelector('output');
+  const duration = Number(progress.max);
+  const speed = controls.querySelector('select');
+  const compareError = compare.querySelector('[data-error]');
+  const videos = [master, baseline];
+  let loadingRun = 0;
+  let wantsPlayback = false;
+  let started = false;
 
-function refreshCompare() {
-  toggle.textContent = wantsPlayback ? '暂停对照' : '同步播放';
-  progress.value = master.dataset.seek ?? master.currentTime;
-  clock.value = `${formatTime(Number(progress.value))} / 0:26`;
-}
-
-function pausePair() {
-  wantsPlayback = false;
-  loadingRun += 1;
-  videos.forEach((video) => video.pause());
-  refreshCompare();
-}
-
-function beginPair() {
-  if (master.ended) videos.forEach((video) => updateTime(video, 0));
-  if (master.dataset.seek === undefined && baseline.dataset.seek === undefined) {
-    updateTime(baseline, master.currentTime);
+  function refreshCompare() {
+    toggle.textContent = wantsPlayback ? '暂停对照' : '同步播放';
+    progress.value = master.dataset.seek ?? master.currentTime;
+    clock.value = `${formatTime(Number(progress.value))} / ${formatTime(duration)}`;
   }
-  wantsPlayback = true;
-  started = true;
-  compareError.hidden = true;
-  const currentRun = ++loadingRun;
-  refreshCompare();
-  Promise.all(videos.map((video) => video.play())).catch((error) => {
-    if (currentRun !== loadingRun) return;
-    pausePair();
-    if (error.name !== 'AbortError') compareError.hidden = false;
-  });
-}
 
-videos.forEach((video) => {
-  video.controls = false;
-  video.addEventListener('loadedmetadata', () => restoreTime(video));
-  video.addEventListener('click', () => wantsPlayback ? pausePair() : beginPair());
-  video.addEventListener('error', () => {
-    pausePair();
-    compareError.hidden = false;
-  });
-});
-controls.hidden = false;
-angles.hidden = false;
-refreshCompare();
-
-toggle.addEventListener('click', () => wantsPlayback ? pausePair() : beginPair());
-master.addEventListener('timeupdate', () => {
-  if (baseline.readyState >= 1 && Math.abs(baseline.currentTime - master.currentTime) > 0.12) {
-    updateTime(baseline, master.currentTime);
+  function pausePair() {
+    wantsPlayback = false;
+    loadingRun += 1;
+    videos.forEach((video) => video.pause());
+    refreshCompare();
   }
-  refreshCompare();
-});
-master.addEventListener('ended', pausePair);
-master.addEventListener('pause', () => {
-  if (wantsPlayback && master.paused && master.dataset.seek === undefined) pausePair();
-});
-speed.addEventListener('change', () => {
-  videos.forEach((video) => { video.playbackRate = Number(speed.value); });
-});
-progress.addEventListener('input', () => {
-  const time = Number(progress.value);
-  videos.forEach((video) => {
-    if (video.readyState >= 1) updateTime(video, time);
-    else {
-      const needsLoad = video.dataset.seek === undefined;
-      video.dataset.seek = String(time);
-      if (needsLoad) video.load();
+
+  function beginPair() {
+    if (master.ended) videos.forEach((video) => updateTime(video, 0));
+    if (master.dataset.seek === undefined && baseline.dataset.seek === undefined) {
+      updateTime(baseline, master.currentTime);
     }
-  });
-  refreshCompare();
-});
-angles.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-angle]');
-  if (!button || button.getAttribute('aria-pressed') === 'true') return;
-  const time = Number(master.dataset.seek ?? master.currentTime);
-  const resume = wantsPlayback;
-  pausePair();
-  compareError.hidden = true;
-  selectButton(angles, button);
+    wantsPlayback = true;
+    started = true;
+    compareError.hidden = true;
+    const currentRun = ++loadingRun;
+    refreshCompare();
+    Promise.all(videos.map((video) => video.play())).catch((error) => {
+      if (currentRun !== loadingRun) return;
+      pausePair();
+      if (error.name !== 'AbortError') compareError.hidden = false;
+    });
+  }
+
   videos.forEach((video) => {
-    const variant = video === master ? 'optimized' : 'baseline';
-    const stem = `media/airplane_${variant}_${button.dataset.angle}`;
-    setClip(video, `${stem}.mp4`, `${stem}.jpg`, `${video.dataset.method} · ${button.textContent}`, time);
-    video.playbackRate = Number(speed.value);
-    if (started || time) video.preload = 'metadata';
+    video.controls = false;
+    video.addEventListener('loadedmetadata', () => restoreTime(video));
+    video.addEventListener('click', () => wantsPlayback ? pausePair() : beginPair());
+    video.addEventListener('error', () => {
+      pausePair();
+      compareError.hidden = false;
+    });
   });
+  controls.hidden = false;
+  if (angles) angles.hidden = false;
   refreshCompare();
-  if (resume) beginPair();
+
+  toggle.addEventListener('click', () => wantsPlayback ? pausePair() : beginPair());
+  master.addEventListener('timeupdate', () => {
+    if (baseline.readyState >= 1 && Math.abs(baseline.currentTime - master.currentTime) > 0.12) {
+      updateTime(baseline, master.currentTime);
+    }
+    refreshCompare();
+  });
+  master.addEventListener('ended', () => {
+    pausePair();
+    updateTime(baseline, master.currentTime);
+  });
+  master.addEventListener('pause', () => {
+    if (wantsPlayback && master.paused && master.dataset.seek === undefined) pausePair();
+  });
+  speed?.addEventListener('change', () => {
+    videos.forEach((video) => { video.playbackRate = Number(speed.value); });
+  });
+  progress.addEventListener('input', () => {
+    const time = Number(progress.value);
+    videos.forEach((video) => {
+      if (video.readyState >= 1) updateTime(video, time);
+      else {
+        const needsLoad = video.dataset.seek === undefined;
+        video.dataset.seek = String(time);
+        if (needsLoad) video.load();
+      }
+    });
+    refreshCompare();
+  });
+  angles?.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-angle]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const time = Number(master.dataset.seek ?? master.currentTime);
+    const resume = wantsPlayback;
+    pausePair();
+    compareError.hidden = true;
+    selectButton(angles, button);
+    videos.forEach((video) => {
+      const variant = video === master ? 'optimized' : 'baseline';
+      const stem = `media/airplane_${variant}_${button.dataset.angle}`;
+      setClip(video, `${stem}.mp4`, `${stem}.jpg`, `${video.dataset.method} · ${button.textContent}`, time);
+      video.playbackRate = Number(speed.value);
+      if (started || time) video.preload = 'metadata';
+    });
+    refreshCompare();
+    if (resume) beginPair();
+  });
 });
