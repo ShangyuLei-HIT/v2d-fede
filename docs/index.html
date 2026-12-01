@@ -7,17 +7,16 @@
   <meta name="theme-color" content="#f7f7f2">
   <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-ego/media/airplane_optimized_upper.jpg">
   <title>具身双源（V2D × FEDE）｜物流机器人动作数据</title>
-  <link rel="stylesheet" href="showcase.css?v=2">
-  <script src="showcase.js?v=2" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=3">
+  <script src="showcase.js?v=3" defer></script>
 </head>
 <body>
 <header class="topbar">
   <nav class="shell nav" aria-label="主导航">
     <a class="brand" href="#top">具身双源 <span>V2D × FEDE</span></a>
     <div class="nav-links">
-      <a href="#retarget">飞机重定向</a>
-      <a href="#fede">FEDE 物流</a>
-      <a href="#pipeline">V2D 流程</a>
+      <a href="#v2d">V2D · 视频到动作</a>
+      <a href="#fede">FEDE · 物流仿真</a>
       <a class="repo-link" href="https://github.com/ShangyuLei-HIT/v2d-ego">GitHub</a>
     </div>
   </nav>
@@ -27,101 +26,228 @@
     <div class="hero-copy">
       <p class="kicker">物流机器人 · 中期展示</p>
       <h1>具身双源 <span>V2D × FEDE</span></h1>
-      <p>从真人视频提取动作，从物流仿真生成轨迹。两路数据面向同一套物流机器人任务模型。</p>
+      <p class="hero-lead">给物流机器人做训练数据</p>
+      <p>机器人学抓取、扫码和换箱，需要知道每一步怎么动。我们把真人示范转成机器人动作，也在虚拟工位里让机器人执行任务，记录可用于训练和评估的轨迹。</p>
       <div class="hero-actions">
-        <a class="button primary" href="#retarget">观看飞机动作对照</a>
-        <a class="button" href="#fede">浏览 FEDE 物流任务</a>
+        <a class="button primary" href="#v2d">看视频如何变成动作</a>
+        <a class="button" href="#fede">看仿真里的物流任务</a>
       </div>
     </div>
     <figure class="hero-figure">
       <div class="media-frame"><video controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="飞机任务，整段 IK 与小臂方向约束，上半身视角"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-      <figcaption><strong>飞机任务 · 连续 IK＋小臂方向约束</strong><span>26 秒 · 上半身</span></figcaption>
+      <figcaption><span><strong>真人动作转成机器人动作</strong><br>机器人根据视频重建的轨迹复现双手操作。</span><span>26 秒 · 运动学回放</span></figcaption>
     </figure>
   </div>
 
   <dl class="routes" id="routes">
-    <div><dt>V2D · 视频采集</dt><dd>真人操作 → 3D 重建 → 连续 IK</dd></div>
-    <div><dt>FEDE · 仿真生成</dt><dd>EAL 场景 → CaP 程序 → 物理执行</dd></div>
-    <div><dt>双源汇合 · 动作数据</dt><dd>视频轨迹可作 CaP 参考，两路均保留回放与验收记录</dd></div>
+    <div><dt>V2D · 视频采集</dt><dd>从真人示范恢复手和物体的运动，再转成机器人关节轨迹。</dd></div>
+    <div><dt>FEDE · 仿真生成</dt><dd>在不同虚拟工位执行任务，记录机器人每一步怎么动。</dd></div>
+    <div><dt>两路数据的结合</dt><dd>已用视频轨迹为仿真程序生成候选动作，并在仿真中评估。</dd></div>
   </dl>
 
-  <section class="section" id="retarget" aria-labelledby="retarget-title">
+  <section class="section" id="v2d" aria-labelledby="v2d-title">
     <div class="section-head">
-      <div><p class="label">V2D · 动作重定向</p><h2 id="retarget-title">飞机任务 · 动作重定向</h2></div>
-      <p>同一段真人操作，26 秒 · 780 帧 · 运动学回放</p>
+      <h2 id="v2d-title">V2D · 视频到动作</h2>
+      <p>从一段真人操作视频里提取手和物体的运动，再算出机器人各个关节该怎么动。输出的轨迹可直接回放，也能作为仿真训练的参考。</p>
     </div>
-    <div class="panel compare" data-compare>
-      <div class="panel-toolbar">
-        <div class="switches" data-angles role="group" aria-label="对照视角" hidden>
-          <button type="button" data-angle="upper" aria-pressed="true">上半身</button>
-          <button type="button" data-angle="whole" aria-pressed="false">整机</button>
+    <section class="subsection" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="subsection-head">
+        <h3 id="pipeline-title">任务的四个阶段</h3>
+        <p>每个案例依次展示输入视频、位置与朝向的重建、机器人动作回放，以及有接触与摩擦的仿真验证。</p>
+      </div>
+      <section class="case" id="case-1" aria-labelledby="case-1-title">
+        <div class="subsection-head case-head"><h4 id="case-1-title">案例一</h4><p>26 秒长序列。观察机器人如何复现连续的双手抓持与翻转。</p></div>
+        <div class="grid-four clip-grid">
+          <article class="panel clip-card">
+            <h5 class="panel-head">真人操作示范</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/ego_26s.mp4" poster="media/poster_ego_26s.jpg" aria-label="案例一 · 真人操作示范"></video>
+              <button class="play-media" type="button" aria-label="播放案例一 · 真人操作示范" hidden></button>
+            </div>
+            <p class="panel-foot">这是系统的输入。第一人称镜头展示操作者如何抓持并翻转物体。</p>
+          </article>
+          <article class="panel clip-card" id="recon">
+            <h5 class="panel-head">位姿重建</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/airplane_pose_26s.mp4" poster="media/airplane_pose_26s.jpg" aria-label="案例一 · 位姿重建"></video>
+              <button class="play-media" type="button" aria-label="播放案例一 · 位姿重建" hidden></button>
+            </div>
+            <p class="panel-foot">从视频估计双手和物体每一帧的位置与朝向，并补出画面中可见的小臂。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">动作重定向</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="案例一 · 动作重定向"></video>
+              <button class="play-media" type="button" aria-label="播放案例一 · 动作重定向" hidden></button>
+            </div>
+            <p class="panel-foot">把人的动作换算成机器人关节轨迹。画面展示整段轨迹同时求解，并约束小臂朝向，得到这段更连贯的机器人动作。</p>
+          </article>
+          <article class="panel clip-card" id="rl">
+            <h5 class="panel-head">物理仿真验证</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/rl_airplane_third.mp4" poster="media/poster_rl_airplane_third.jpg" aria-label="案例一 · 物理仿真验证"></video>
+              <button class="play-media" type="button" aria-label="播放案例一 · 物理仿真验证" hidden></button>
+            </div>
+            <p class="panel-foot">用这条轨迹指导强化学习，在有接触和摩擦的仿真里执行。物体位置偏差超限，运行在 24.4/26 秒终止。</p>
+          </article>
         </div>
-        <a href="media/ego_26s.mp4">查看第一人称原片</a>
+      </section>
+      <section class="case" id="case-2" aria-labelledby="case-2-title">
+        <div class="subsection-head case-head"><h4 id="case-2-title">案例二</h4><p>13 秒短序列。观察机器人能否在仿真中独立完成双手取放。</p></div>
+        <div class="grid-four clip-grid">
+          <article class="panel clip-card">
+            <h5 class="panel-head">真人操作示范</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/tissue_ego_13s.mp4" poster="media/poster_tissue_ego_13s.jpg" aria-label="案例二 · 真人操作示范"></video>
+              <button class="play-media" type="button" aria-label="播放案例二 · 真人操作示范" hidden></button>
+            </div>
+            <p class="panel-foot">第一人称镜头记录操作者双手拿起、移动并放下物体的过程。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">位姿重建</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/tissue_pose_13s.mp4" poster="media/tissue_pose_13s.jpg" aria-label="案例二 · 位姿重建"></video>
+              <button class="play-media" type="button" aria-label="播放案例二 · 位姿重建" hidden></button>
+            </div>
+            <p class="panel-foot">把双手、物体和可见小臂放进同一个三维场景，得到随时间变化的位置与朝向。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">动作重定向</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/tissue_optimized_13s.mp4" poster="media/tissue_optimized_13s.jpg" aria-label="案例二 · 动作重定向"></video>
+              <button class="play-media" type="button" aria-label="播放案例二 · 动作重定向" hidden></button>
+            </div>
+            <p class="panel-foot">把重建结果映射到机器人双臂和手指，回放机器人应做的动作。</p>
+          </article>
+          <article class="panel clip-card" id="validation">
+            <h5 class="panel-head">物理仿真验证</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/tissue_rl_13s.mp4" poster="media/poster_tissue_rl_13s.jpg" aria-label="案例二 · 物理仿真验证"></video>
+              <button class="play-media" type="button" aria-label="播放案例二 · 物理仿真验证" hidden></button>
+            </div>
+            <p class="panel-foot">仿真中的策略靠机器人自身动作控制物体。关闭辅助力和力矩后，首回合完成 13/13 秒。</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="subsection" id="retarget" aria-labelledby="retarget-title">
+      <div class="subsection-head">
+        <h3 id="retarget-title">动作重定向对照</h3>
+        <p>两段都来自案例一。同步播放可看到，左侧整段计算机器人如何跟随小臂方向，动作更连贯，右侧采用官方流程逐帧计算，部分关节会突然转动。</p>
       </div>
-      <div class="grid-two">
-        <article class="compare-item">
-          <h3><span>改进版</span>连续 IK＋小臂方向约束</h3>
-          <video data-main data-method="连续 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="整段 IK＋小臂方向约束 · 上半身"></video>
-        </article>
-        <article class="compare-item baseline">
-          <h3><span>对照组</span>官方固定躯干逐帧 IK</h3>
-          <video data-baseline data-method="官方固定躯干逐帧 IK" controls playsinline muted preload="none" src="media/airplane_baseline_upper.mp4" poster="media/airplane_baseline_upper.jpg" aria-label="官方固定躯干逐帧 IK · 上半身"></video>
-        </article>
+      <div class="panel compare" data-compare>
+        <div class="panel-toolbar">
+          <div class="switches" data-angles role="group" aria-label="对照视角" hidden>
+            <button type="button" data-angle="upper" aria-pressed="true">上半身</button>
+            <button type="button" data-angle="whole" aria-pressed="false">整机</button>
+          </div>
+          <a href="media/ego_26s.mp4">查看第一人称原片</a>
+        </div>
+        <div class="grid-two">
+          <article class="compare-item">
+            <h4><span>改进版</span>连续 IK＋小臂方向约束</h4>
+            <video data-main data-method="连续 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="整段 IK＋小臂方向约束 · 上半身"></video>
+          </article>
+          <article class="compare-item baseline">
+            <h4><span>对照组</span>官方固定躯干逐帧 IK</h4>
+            <video data-baseline data-method="官方固定躯干逐帧 IK" controls playsinline muted preload="none" src="media/airplane_baseline_upper.mp4" poster="media/airplane_baseline_upper.jpg" aria-label="官方固定躯干逐帧 IK · 上半身"></video>
+          </article>
+        </div>
+        <div class="controls" role="group" aria-label="同步播放控制" hidden>
+          <button class="button primary" type="button">同步播放</button>
+          <input aria-label="同步进度（秒）" type="range" min="0" max="26" step="0.01" value="0">
+          <output aria-live="off">0:00 / 0:26</output>
+          <select aria-label="同步播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+        <p class="error" data-error role="status" hidden>视频加载失败，可尝试重新播放或切换视角。</p>
+        <div class="compare-bottom" aria-label="相邻帧手臂关节最大跳变，左为改进版，右为基线">
+          <div><strong>5.11°</strong><span>相邻帧手臂关节最大跳变</span></div>
+          <div><strong>159.96°</strong><span>相邻帧手臂关节最大跳变</span></div>
+        </div>
       </div>
-      <div class="controls" role="group" aria-label="同步播放控制" hidden>
-        <button class="button primary" type="button">同步播放</button>
-        <input aria-label="同步进度（秒）" type="range" min="0" max="26" step="0.01" value="0">
-        <output aria-live="off">0:00 / 0:26</output>
-        <select aria-label="同步播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-      </div>
-      <p class="error" data-error role="status" hidden>视频加载失败，可尝试重新播放或切换视角。</p>
-      <div class="compare-bottom" aria-label="相邻帧手臂关节最大跳变，左为改进版，右为基线">
-        <div><strong>5.11°</strong><span>相邻帧手臂关节最大跳变</span></div>
-        <div><strong>159.96°</strong><span>相邻帧手臂关节最大跳变</span></div>
-      </div>
-    </div>
-    <p class="note">改进版同时校准胸前工作区。<a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
+      <p class="note">数字表示相邻两帧之间手臂关节角度变化的最大值。改进版还校准了机器人胸前的操作范围。 <a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
+    </section>
   </section>
 
   <section class="section" id="fede" aria-labelledby="fede-title">
     <div class="section-head">
-      <div><p class="label">仿真数据 · EAL＋CaP</p><h2 id="fede-title">FEDE 物流仿真</h2></div>
-      <a class="section-link" href="https://github.com/ShangyuLei-HIT/v2d-ego/tree/main/fede">查看 FEDE 源码 →</a>
+      <h2 id="fede-title">FEDE · 物流仿真与动作生成</h2>
+      <p>我们在仿真中搭建不同的物流工位（EAL），再由模型把任务写成可执行程序（CaP）。机器人在仿真里执行程序，每一步的动作和任务结果都会被记录下来。</p>
     </div>
-    <div class="grid-two task-grid" id="actions">
-      <article class="panel" id="g1_parcel_sorting" data-viewer="包裹供包">
-        <header class="panel-head"><p class="label">UNITREE G1</p><h3>包裹供包</h3><p class="task-steps">抓取 → 扫码 → 放置输送带</p></header>
-        <div class="player-body">
-          <div class="switches" data-views role="group" aria-label="包裹供包视频" hidden>
-            <button type="button" aria-pressed="true" data-src="media/cap_g1_20s.mp4" data-poster="media/poster_cap_g1_20s.jpg">20 秒速览</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_third.mp4" data-poster="media/fede/g1_third.jpg">第三人称全程</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_first.mp4" data-poster="media/fede/g1_first.jpg">第一人称全程</button>
-          </div>
-          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_g1_20s.mp4" poster="media/poster_cap_g1_20s.jpg" aria-label="G1 包裹供包关键片段"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-          <div class="bar"><div class="switches" data-chapters role="group" aria-label="包裹供包时间点" hidden><button type="button" data-seek="17.16">抓取</button><button type="button" data-seek="76.05">扫码</button><button type="button" data-seek="81">输送</button></div><a data-clip-link href="media/cap_g1_20s.mp4">打开视频</a></div>
-          <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
+    <section class="subsection" id="actions" aria-labelledby="actions-title">
+      <div class="subsection-head">
+        <h3 id="actions-title">完整作业流程</h3>
+        <p>两组录像展示从任务指令到物理执行的过程。每组提供 20 秒关键片段，以及第三人称和机器人视角的全程录像。</p>
+      </div>
+      <section class="case" id="g1_parcel_sorting" aria-labelledby="g1_parcel_sorting-title">
+        <div class="subsection-head case-head"><h4 id="g1_parcel_sorting-title">包裹供包 · Unitree G1</h4><p>机器人找到目标包裹，完成抓取、扫码和上带。所选包裹通过一次完整的仿真执行验收。</p></div>
+        <div class="grid-three clip-grid">
+          <article class="panel clip-card">
+            <h5 class="panel-head">20 秒速览</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/cap_g1_20s.mp4" poster="media/poster_cap_g1_20s.jpg" aria-label="包裹供包 · Unitree G1 · 20 秒速览"></video>
+              <button class="play-media" type="button" aria-label="播放包裹供包 · Unitree G1 · 20 秒速览" hidden></button>
+            </div>
+            <p class="panel-foot">快速看完抓取、扫码和送上输送带三个关键动作。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">第三人称全程 · 1:23</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/fede/g1_third.mp4" poster="media/fede/g1_third.jpg" aria-label="包裹供包 · Unitree G1 · 第三人称全程 · 1:23"></video>
+              <button class="play-media" type="button" aria-label="播放包裹供包 · Unitree G1 · 第三人称全程 · 1:23" hidden></button>
+            </div>
+            <div class="switches chapter-links" data-chapters role="group" aria-label="跳转到视频片段" hidden><button type="button" data-seek="17.16">抓取</button><button type="button" data-seek="76.05">扫码</button><button type="button" data-seek="81">输送</button></div>
+            <p class="panel-foot">从工位外看机器人如何操作，以及目标包裹如何经过输送带。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">机器人视角全程 · 1:23</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/fede/g1_first.mp4" poster="media/fede/g1_first.jpg" aria-label="包裹供包 · Unitree G1 · 机器人视角全程 · 1:23"></video>
+              <button class="play-media" type="button" aria-label="播放包裹供包 · Unitree G1 · 机器人视角全程 · 1:23" hidden></button>
+            </div>
+            <p class="panel-foot">从机载视角看机器人接近包裹、调整抓取位置并对准扫码区。</p>
+          </article>
         </div>
-        <footer class="panel-foot"><p>选定包裹周期通过</p><span>完整录像 1:23</span></footer>
-      </article>
-      <article class="panel" id="tiago_tote_exchange" data-viewer="周转箱更换">
-        <header class="panel-head"><p class="label">PAL TIAGo++</p><h3>周转箱更换</h3><p class="task-steps">取载货箱 → 交付 → 空箱补位</p></header>
-        <div class="player-body">
-          <div class="switches" data-views role="group" aria-label="周转箱更换视频" hidden>
-            <button type="button" aria-pressed="true" data-src="media/cap_tiago_20s.mp4" data-poster="media/poster_cap_tiago_20s.jpg">20 秒速览</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_third.mp4" data-poster="media/fede/tiago_third.jpg">第三人称全程</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_first.mp4" data-poster="media/fede/tiago_first.jpg">第一人称全程</button>
-          </div>
-          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_tiago_20s.mp4" poster="media/poster_cap_tiago_20s.jpg" aria-label="TIAGo++ 周转箱更换关键片段"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-          <div class="bar"><div class="switches" data-chapters role="group" aria-label="周转箱更换时间点" hidden><button type="button" data-seek="0">开头</button><button type="button" data-seek="332.525">中段</button><button type="button" data-seek="664">结尾</button></div><a data-clip-link href="media/cap_tiago_20s.mp4">打开视频</a></div>
-          <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
+      </section>
+      <section class="case" id="tiago_tote_exchange" aria-labelledby="tiago_tote_exchange-title">
+        <div class="subsection-head case-head"><h4 id="tiago_tote_exchange-title">周转箱更换 · PAL TIAGo++</h4><p>机器人取出并交付载货箱，然后把空箱补回货位。原任务与轨迹重放均通过仿真验收。</p></div>
+        <div class="grid-three clip-grid">
+          <article class="panel clip-card">
+            <h5 class="panel-head">20 秒速览</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/cap_tiago_20s.mp4" poster="media/poster_cap_tiago_20s.jpg" aria-label="周转箱更换 · PAL TIAGo++ · 20 秒速览"></video>
+              <button class="play-media" type="button" aria-label="播放周转箱更换 · PAL TIAGo++ · 20 秒速览" hidden></button>
+            </div>
+            <p class="panel-foot">快速看完取走载货箱、交付和空箱补位。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">第三人称全程 · 11:05</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/fede/tiago_third.mp4" poster="media/fede/tiago_third.jpg" aria-label="周转箱更换 · PAL TIAGo++ · 第三人称全程 · 11:05"></video>
+              <button class="play-media" type="button" aria-label="播放周转箱更换 · PAL TIAGo++ · 第三人称全程 · 11:05" hidden></button>
+            </div>
+            <div class="switches chapter-links" data-chapters role="group" aria-label="跳转到视频片段" hidden><button type="button" data-seek="0">开头</button><button type="button" data-seek="332.525">中段</button><button type="button" data-seek="664">结尾</button></div>
+            <p class="panel-foot">从工位外看机器人如何在货架与交付点之间移动。</p>
+          </article>
+          <article class="panel clip-card">
+            <h5 class="panel-head">机器人视角全程 · 11:05</h5>
+            <div class="media-frame">
+              <video controls playsinline preload="none" src="media/fede/tiago_first.mp4" poster="media/fede/tiago_first.jpg" aria-label="周转箱更换 · PAL TIAGo++ · 机器人视角全程 · 11:05"></video>
+              <button class="play-media" type="button" aria-label="播放周转箱更换 · PAL TIAGo++ · 机器人视角全程 · 11:05" hidden></button>
+            </div>
+            <p class="panel-foot">从机载视角观察机器人接近货架、对准箱体和更换周转箱。</p>
+          </article>
         </div>
-        <footer class="panel-foot"><p>原任务与重放均通过验收</p><span>完整录像 11:05</span></footer>
-      </article>
-    </div>
+      </section>
+    </section>
 
-    <details class="disclosure">
-      <summary>执行场景与动作截图</summary>
-      <div class="disclosure-body grid-four scene-grid">
+    <section class="subsection" id="stills" aria-labelledby="stills-title">
+      <div class="subsection-head">
+        <h3 id="stills-title">执行场景与动作截图</h3>
+        <p>这些画面来自上面的仿真执行，可以放大查看夹持、扫码、交付和补位时机器人与工位的相对位置。</p>
+      </div>
+      <div class="grid-three scene-grid">
         <figure class="panel scene"><a href="media/fede/g1-scene.jpg"><img src="media/fede/g1-scene.jpg" alt="G1 · 供包执行场景" loading="lazy" decoding="async"></a><figcaption>G1 · 供包执行场景</figcaption></figure>
         <figure class="panel scene"><a href="media/fede/g1-lift.jpg"><img src="media/fede/g1-lift.jpg" alt="G1 · 包裹搬运" loading="lazy" decoding="async"></a><figcaption>G1 · 包裹搬运</figcaption></figure>
         <figure class="panel scene"><a href="media/fede/g1-scan.jpg"><img src="media/fede/g1-scan.jpg" alt="G1 · 扫码输送区" loading="lazy" decoding="async"></a><figcaption>G1 · 扫码输送区</figcaption></figure>
@@ -129,129 +255,175 @@
         <figure class="panel scene"><a href="media/fede/tiago-delivery.jpg"><img src="media/fede/tiago-delivery.jpg" alt="TIAGo++ · 载货箱交付" loading="lazy" decoding="async"></a><figcaption>TIAGo++ · 载货箱交付</figcaption></figure>
         <figure class="panel scene"><a href="media/fede/tiago-refill.jpg"><img src="media/fede/tiago-refill.jpg" alt="TIAGo++ · 空箱回填" loading="lazy" decoding="async"></a><figcaption>TIAGo++ · 空箱回填</figcaption></figure>
       </div>
-    </details>
+    </section>
 
-    <div class="subsection" id="variations">
-      <div class="bar">
-        <h3>随机物流场景</h3>
-        <div class="switches" data-scene-filters role="group" aria-label="筛选随机场景" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="parcel" aria-pressed="false">包裹供包</button>
-          <button type="button" data-filter="tote" aria-pressed="false">周转箱更换</button>
-        </div>
+    <section class="subsection" id="variations" aria-labelledby="variations-title">
+      <div class="subsection-head">
+        <h3 id="variations-title">同一任务，不同仿真场景</h3>
+        <p>通过改变设备位置、库存和杂物摆放，同一个任务可以在不同环境里生成样例。下方展示两类任务、两种机器人和两个随机种子，共 8 个静态场景。</p>
       </div>
       <div class="grid-four scene-grid">
-        <figure class="panel scene" data-scene="parcel">
+        <figure class="panel scene">
           <a href="media/fede/parcel-g1-1.jpg"><img src="media/fede/parcel-g1-1.jpg" alt="G1 · 包裹供包 · 种子 2026102901" loading="lazy" decoding="async"></a>
           <figcaption><strong>G1 · 包裹供包</strong><span>2026102901</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="parcel">
+        <figure class="panel scene">
           <a href="media/fede/parcel-g1-2.jpg"><img src="media/fede/parcel-g1-2.jpg" alt="G1 · 包裹供包 · 种子 2026102902" loading="lazy" decoding="async"></a>
           <figcaption><strong>G1 · 包裹供包</strong><span>2026102902</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="parcel">
+        <figure class="panel scene">
           <a href="media/fede/parcel-tiago-1.jpg"><img src="media/fede/parcel-tiago-1.jpg" alt="TIAGo++ · 包裹供包 · 种子 2026102901" loading="lazy" decoding="async"></a>
           <figcaption><strong>TIAGo++ · 包裹供包</strong><span>2026102901</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="parcel">
+        <figure class="panel scene">
           <a href="media/fede/parcel-tiago-2.jpg"><img src="media/fede/parcel-tiago-2.jpg" alt="TIAGo++ · 包裹供包 · 种子 2026102902" loading="lazy" decoding="async"></a>
           <figcaption><strong>TIAGo++ · 包裹供包</strong><span>2026102902</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="tote">
+        <figure class="panel scene">
           <a href="media/fede/tote-g1-1.jpg"><img src="media/fede/tote-g1-1.jpg" alt="G1 · 周转箱更换 · 种子 2026102901" loading="lazy" decoding="async"></a>
           <figcaption><strong>G1 · 周转箱更换</strong><span>2026102901</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="tote">
+        <figure class="panel scene">
           <a href="media/fede/tote-g1-2.jpg"><img src="media/fede/tote-g1-2.jpg" alt="G1 · 周转箱更换 · 种子 2026102902" loading="lazy" decoding="async"></a>
           <figcaption><strong>G1 · 周转箱更换</strong><span>2026102902</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="tote">
+        <figure class="panel scene">
           <a href="media/fede/tote-tiago-1.jpg"><img src="media/fede/tote-tiago-1.jpg" alt="TIAGo++ · 周转箱更换 · 种子 2026102901" loading="lazy" decoding="async"></a>
           <figcaption><strong>TIAGo++ · 周转箱更换</strong><span>2026102901</span></figcaption>
         </figure>
-        <figure class="panel scene" data-scene="tote">
+        <figure class="panel scene">
           <a href="media/fede/tote-tiago-2.jpg"><img src="media/fede/tote-tiago-2.jpg" alt="TIAGo++ · 周转箱更换 · 种子 2026102902" loading="lazy" decoding="async"></a>
           <figcaption><strong>TIAGo++ · 周转箱更换</strong><span>2026102902</span></figcaption>
         </figure>
       </div>
-      <p class="note">两类任务 × 两种机器人 × 两个种子，共 8 个场景实例。同任务同种子共享场景采样。</p>
-    </div>
+      <p class="note">同任务、同种子的两种机器人共享场景布置，便于比较不同机器人如何适配同一工位。</p>
+    </section>
 
-    <details class="disclosure" id="parameters">
-      <summary>随机化参数与固定边界</summary>
-      <div class="disclosure-body">
-        <div class="table-wrap" tabindex="0" role="region" aria-label="随机化技术参数">
-          <table>
-            <thead><tr><th scope="col">任务</th><th scope="col">参数</th><th scope="col">采样范围与分布</th></tr></thead>
-            <tbody>
-              <tr><td>两类任务</td><td>工作站平移</td><td>dev：X、Y 各 ±0.102 m，train：±0.084 m，test：±0.120 m<br>每轴独立均匀抽样</td></tr>
-              <tr><td>两类任务</td><td>工作站偏航</td><td>±0.080 rad（约 ±4.584°）<br>均匀抽样</td></tr>
-              <tr><td>两类任务</td><td>局部静态支撑垫升高</td><td>0.010–0.040 m<br>均匀抽样</td></tr>
-              <tr><td>包裹分拣</td><td>料槽与输送工作面高度</td><td>各自 0.500–1.050 m<br>各自 10% 下端点 + 10% 上端点 + 80% 区间均匀</td></tr>
-              <tr><td>包裹分拣</td><td>料槽沿 Y 延长</td><td>单模块：+0.040–0.080 m，双模块：+0.120–0.200 m，总长 2.440–2.480 或 2.520–2.600 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
-              <tr><td>包裹分拣</td><td>输送台沿 Y 延长</td><td>单模块：+0.020–0.040 m，双模块：+0.050–0.090 m，总长 0.960–0.980 或 0.990–1.030 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
-              <tr><td>包裹分拣</td><td>拒收台沿 X 扩展</td><td>单模块：+0.015–0.025 m，双模块：+0.030–0.045 m，总宽 0.515–0.525 或 0.530–0.545 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
-              <tr><td>料箱交换</td><td>派送台家族</td><td>source（原 C01）或 packing_c02<br>两者等概率离散选择</td></tr>
-              <tr><td>包裹分拣</td><td>包裹数量</td><td>16–32 件（含端点）<br>离散均匀整数</td></tr>
-              <tr><td>料箱交换</td><td>目标箱内商品数量</td><td>4–8 件（含端点）<br>离散均匀整数</td></tr>
-              <tr><td>料箱交换</td><td>目标货位</td><td>下层 shelf_slot_01、02、03、04<br>四个 task_candidate 货位等概率</td></tr>
-              <tr><td>两类任务</td><td>原场景可选家具保留</td><td>符合 split 分区者各以 0.55 概率保留<br>Bernoulli，旧堆垛按整列选择</td></tr>
-              <tr><td>两类任务</td><td>新增杂物数量与类别</td><td>请求 5–8 件，椅子/垃圾桶/叉车/桌/货架/推车/桶，共 7 类<br>整数均匀，先不放回抽类别，超出 7 类部分有放回</td></tr>
-              <tr><td>两类任务</td><td>新增杂物位置与朝向</td><td>分拣：X/Y ∈ [−5,5] m，周转：X ∈ [−5.75,5.75]、Y ∈ [−4.75,4.60] m，yaw ∈ [−π,π]<br>均匀提议后有限拒绝采样（每件最多 192 次）</td></tr>
-              <tr><td>料箱交换</td><td>底盘 X 偏移</td><td>相对源 X，dev ±0.102 m，train ±0.084 m，test ±0.120 m<br>均匀抽样</td></tr>
-              <tr><td>两类任务</td><td>源光强乘数</td><td>0.90–1.10<br>均匀抽样</td></tr>
-              <tr><td>两类任务</td><td>材质、颜色、纹理</td><td>appearance=false，preserve_source_PBR<br>固定，不做颜色/材质抖动</td></tr>
-              <tr><td>两类任务</td><td>动力学参数</td><td>dynamics=false，源质量、摩擦、驱动、物理步长等保持<br>固定</td></tr>
-              <tr><td>两类任务</td><td>传感器参数</td><td>sensor=false<br>固定</td></tr>
-              <tr><td>包裹分拣</td><td>机器人起点</td><td>G1 源起点固定，TIAGo 确定性后移 0.45 m<br>固定部署规则</td></tr>
-              <tr><td>两类任务</td><td>导入资产宽深与物品形状</td><td>fixture_extent_delta_m=0，物品源形状/尺寸/条码不抖动<br>固定或离散 SKU 选择</td></tr>
-              <tr><td>料箱交换</td><td>机器人升降台</td><td>不存在，生成与编译后都做无升降台校验<br>禁止添加</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">v6 生成器的候选区间。场景由源资产、生成器版本与种子共同确定，可达性与任务完成情况逐实例验收。</p>
+    <section class="subsection" id="appendix" aria-labelledby="models-title">
+      <div class="subsection-head">
+        <h3 id="models-title">多模型动作生成与执行</h3>
+        <p>同一套 CaP 框架接入了 GLM 和本地部署的千问（Qwen）。两种模型均生成了任务程序，机器人在仿真中执行后留下了可回放的动作轨迹。</p>
       </div>
-    </details>
-
-    <details class="disclosure" id="appendix">
-      <summary>历史执行记录 · 7 组样例</summary>
-      <div class="disclosure-body archive" data-viewer="FEDE 历史执行记录">
-        <div class="switches" data-views role="group" aria-label="历史执行录像" hidden>
-          <button type="button" aria-pressed="true" data-src="media/fede/appendix_qwen_p01_r1_third.mp4" data-poster="media/fede/appendix_qwen_p01_r1_third.jpg" data-title="P01 · Qwen 交互执行 · 第三人称" data-scope="单件分拣完成。" data-timeline="appendix_qwen_p01_r1">P01 · Qwen 交互执行 · 第三人称</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_qwen_p01_r1_first.mp4" data-poster="media/fede/appendix_qwen_p01_r1_first.jpg" data-title="P01 · Qwen 交互执行 · 第一人称" data-scope="单件分拣完成。" data-timeline="appendix_qwen_p01_r1">P01 · Qwen 交互执行 · 第一人称</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_codex_p01_native.mp4" data-poster="media/fede/appendix_codex_p01_native.jpg" data-title="P01 · Codex 脚本" data-scope="单件独立验收通过。">P01 · Codex 脚本</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_codex_p03_native.mp4" data-poster="media/fede/appendix_codex_p03_native.jpg" data-title="P03 · Codex 脚本" data-scope="分拣、退回与收臂均通过独立验收。">P03 · Codex 脚本</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_codex_p11_native.mp4" data-poster="media/fede/appendix_codex_p11_native.jpg" data-title="P11 · Codex 脚本" data-scope="完成分拣，过程中碰动相邻包裹。">P11 · Codex 脚本</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_codex_p03_deeper_native.mp4" data-poster="media/fede/appendix_codex_p03_deeper_native.jpg" data-title="P03 · 较深站位" data-scope="完成物理分拣，退场时超出站位界限，独立验收排除。">P03 · 较深站位</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_qwen_continuous_r01_third.mp4" data-poster="media/fede/appendix_qwen_continuous_r01_third.jpg" data-title="Qwen · 连续任务 · 第三人称" data-scope="整轮完成 1/5，未通过。录像为前 50 秒。">Qwen · 连续任务 · 第三人称</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_qwen_continuous_r01_first.mp4" data-poster="media/fede/appendix_qwen_continuous_r01_first.jpg" data-title="Qwen · 连续任务 · 第一人称" data-scope="整轮完成 1/5，未通过。录像为前 50 秒。">Qwen · 连续任务 · 第一人称</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_glm_continuous_r01_third.mp4" data-poster="media/fede/appendix_glm_continuous_r01_third.jpg" data-title="GLM · 连续任务 · 第三人称" data-scope="整轮完成 1/5，未通过。录像为前 50 秒。">GLM · 连续任务 · 第三人称</button>
-          <button type="button" aria-pressed="false" data-src="media/fede/appendix_glm_continuous_r01_first.mp4" data-poster="media/fede/appendix_glm_continuous_r01_first.jpg" data-title="GLM · 连续任务 · 第一人称" data-scope="整轮完成 1/5，未通过。录像为前 50 秒。">GLM · 连续任务 · 第一人称</button>
-        </div>
-        <article class="panel">
-          <header class="panel-head"><h3 data-title>P01 · Qwen 交互执行 · 第三人称</h3><p data-scope>单件分拣完成。</p></header>
-          <div class="player-body">
-            <div class="media-frame"><video controls playsinline preload="none" src="media/fede/appendix_qwen_p01_r1_third.mp4" poster="media/fede/appendix_qwen_p01_r1_third.jpg" aria-label="P01 · Qwen 交互执行"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
-            <div class="bar"><a data-clip-link href="media/fede/appendix_qwen_p01_r1_third.mp4">打开视频</a></div>
-            <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
+      <div class="grid-four clip-grid model-grid">
+        <article class="panel clip-card">
+          <h4 class="panel-head">本地千问 · 连续任务</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_qwen_continuous_r01_third.mp4" poster="media/fede/appendix_qwen_continuous_r01_third.jpg" aria-label="多模型执行 · 本地千问 · 连续任务"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 本地千问 · 连续任务" hidden></button>
           </div>
+          <p class="panel-foot">第三人称 · 前 50 秒。模型生成的程序产生了可回放轨迹，连续五件任务完成 1 件。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">本地千问 · 机器人视角</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_qwen_continuous_r01_first.mp4" poster="media/fede/appendix_qwen_continuous_r01_first.jpg" aria-label="多模型执行 · 本地千问 · 机器人视角"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 本地千问 · 机器人视角" hidden></button>
+          </div>
+          <p class="panel-foot">从机载镜头看同一连续任务中的接近与操作过程。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">GLM · 连续任务</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_glm_continuous_r01_third.mp4" poster="media/fede/appendix_glm_continuous_r01_third.jpg" aria-label="多模型执行 · GLM · 连续任务"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · GLM · 连续任务" hidden></button>
+          </div>
+          <p class="panel-foot">第三人称 · 前 50 秒。模型生成的程序产生了可回放轨迹，连续五件任务完成 1 件。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">GLM · 机器人视角</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_glm_continuous_r01_first.mp4" poster="media/fede/appendix_glm_continuous_r01_first.jpg" aria-label="多模型执行 · GLM · 机器人视角"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · GLM · 机器人视角" hidden></button>
+          </div>
+          <p class="panel-foot">从机载镜头看同一连续任务中的接近与操作过程。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">千问 · 单件执行 P01</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_qwen_p01_r1_third.mp4" poster="media/fede/appendix_qwen_p01_r1_third.jpg" aria-label="多模型执行 · 千问 · 单件执行 P01"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 千问 · 单件执行 P01" hidden></button>
+          </div>
+          <p class="panel-foot">第三人称记录单件分拣过程，机器人完成目标包裹分拣。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">千问 · 单件机器人视角</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_qwen_p01_r1_first.mp4" poster="media/fede/appendix_qwen_p01_r1_first.jpg" aria-label="多模型执行 · 千问 · 单件机器人视角"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 千问 · 单件机器人视角" hidden></button>
+          </div>
+          <p class="panel-foot">从机器人视角看同一次单件分拣，展示它如何接近并处理目标包裹。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">参考脚本 · P01</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_codex_p01_native.mp4" poster="media/fede/appendix_codex_p01_native.jpg" aria-label="多模型执行 · 参考脚本 · P01"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 参考脚本 · P01" hidden></button>
+          </div>
+          <p class="panel-foot">机器人完成目标包裹的单件分拣，通过独立验收。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">参考脚本 · P03</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_codex_p03_native.mp4" poster="media/fede/appendix_codex_p03_native.jpg" aria-label="多模型执行 · 参考脚本 · P03"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 参考脚本 · P03" hidden></button>
+          </div>
+          <p class="panel-foot">机器人分拣后退回并收臂，单件任务通过独立验收。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">参考脚本 · P11</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_codex_p11_native.mp4" poster="media/fede/appendix_codex_p11_native.jpg" aria-label="多模型执行 · 参考脚本 · P11"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 参考脚本 · P11" hidden></button>
+          </div>
+          <p class="panel-foot">机器人完成分拣，操作过程中碰动了相邻包裹。</p>
+        </article>
+        <article class="panel clip-card">
+          <h4 class="panel-head">参考脚本 · P03 较深站位</h4>
+          <div class="media-frame">
+            <video controls playsinline preload="none" src="media/fede/appendix_codex_p03_deeper_native.mp4" poster="media/fede/appendix_codex_p03_deeper_native.jpg" aria-label="多模型执行 · 参考脚本 · P03 较深站位"></video>
+            <button class="play-media" type="button" aria-label="播放多模型执行 · 参考脚本 · P03 较深站位" hidden></button>
+          </div>
+          <p class="panel-foot">机器人完成分拣，但退出时超出站位界限，未计入验收通过。</p>
         </article>
       </div>
-    </details>
-  </section>
+      <p class="note">两组连续任务均完成 1/5，整轮未通过。连续任务的两个视角都展示原始录像的前 50 秒。</p>
+    </section>
 
-  <section class="section" id="pipeline" aria-labelledby="pipeline-title">
-    <div class="section-head">
-      <div><p class="label">V2D · 视频到动作</p><h2 id="pipeline-title">纸盒任务的四个阶段</h2></div>
-      <p>同一段 13 秒视频，从人类操作到仿真中的接触执行。</p>
-    </div>
-    <div class="grid-four stages">
-      <article class="panel stage"><header class="panel-head"><h3>第一人称原片</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_ego_13s.mp4" poster="media/poster_tissue_ego_13s.jpg" aria-label="纸盒任务第一人称原片"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">人类操作示范</footer></article>
-      <article class="panel stage" id="recon"><header class="panel-head"><h3>三维动作重建</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_recon_13s.mp4" poster="media/poster_tissue_recon_13s.jpg" aria-label="纸盒任务三维动作重建"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">手与物体的时序轨迹</footer></article>
-      <article class="panel stage"><header class="panel-head"><h3>机器人重定向</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_optimized_13s.mp4" poster="media/tissue_optimized_13s.jpg" aria-label="纸盒任务整段 IK 与小臂方向约束回放"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">连续 IK＋小臂方向约束</footer></article>
-      <article class="panel stage" id="rl"><header class="panel-head"><h3>RL 接触物理执行</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_rl_13s.mp4" poster="media/poster_tissue_rl_13s.jpg" aria-label="纸盒任务强化学习仿真执行"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">无辅助物理评估 · 13/13 秒</footer></article>
-    </div>
-    <p class="note" id="validation">飞机任务的无辅助物理评估在 24.4/26 秒因物体位置误差超限终止。<a href="media/rl_airplane_third.mp4">查看评估录像</a></p>
+    <section class="subsection" id="parameters" aria-labelledby="parameters-title">
+      <div class="subsection-head">
+        <h3 id="parameters-title">场景生成参数</h3>
+        <p>表中是仿真场景的采样范围和固定条件。同一套资产、生成器版本和种子可以复现同一场景。</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="随机化技术参数">
+        <table>
+          <thead><tr><th scope="col">任务</th><th scope="col">参数</th><th scope="col">采样范围与分布</th></tr></thead>
+          <tbody>
+            <tr><td>两类任务</td><td>工作站平移</td><td>dev：X、Y 各 ±0.102 m，train：±0.084 m，test：±0.120 m<br>每轴独立均匀抽样</td></tr>
+            <tr><td>两类任务</td><td>工作站偏航</td><td>±0.080 rad（约 ±4.584°）<br>均匀抽样</td></tr>
+            <tr><td>两类任务</td><td>局部静态支撑垫升高</td><td>0.010–0.040 m<br>均匀抽样</td></tr>
+            <tr><td>包裹分拣</td><td>料槽与输送工作面高度</td><td>各自 0.500–1.050 m<br>各自 10% 下端点 + 10% 上端点 + 80% 区间均匀</td></tr>
+            <tr><td>包裹分拣</td><td>料槽沿 Y 延长</td><td>单模块：+0.040–0.080 m，双模块：+0.120–0.200 m，总长 2.440–2.480 或 2.520–2.600 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
+            <tr><td>包裹分拣</td><td>输送台沿 Y 延长</td><td>单模块：+0.020–0.040 m，双模块：+0.050–0.090 m，总长 0.960–0.980 或 0.990–1.030 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
+            <tr><td>包裹分拣</td><td>拒收台沿 X 扩展</td><td>单模块：+0.015–0.025 m，双模块：+0.030–0.045 m，总宽 0.515–0.525 或 0.530–0.545 m<br>两个模块家族等概率，再在家族内均匀</td></tr>
+            <tr><td>料箱交换</td><td>派送台家族</td><td>source（原 C01）或 packing_c02<br>两者等概率离散选择</td></tr>
+            <tr><td>包裹分拣</td><td>包裹数量</td><td>16–32 件（含端点）<br>离散均匀整数</td></tr>
+            <tr><td>料箱交换</td><td>目标箱内商品数量</td><td>4–8 件（含端点）<br>离散均匀整数</td></tr>
+            <tr><td>料箱交换</td><td>目标货位</td><td>下层 shelf_slot_01、02、03、04<br>四个 task_candidate 货位等概率</td></tr>
+            <tr><td>两类任务</td><td>原场景可选家具保留</td><td>符合 split 分区者各以 0.55 概率保留<br>Bernoulli，旧堆垛按整列选择</td></tr>
+            <tr><td>两类任务</td><td>新增杂物数量与类别</td><td>请求 5–8 件，椅子/垃圾桶/叉车/桌/货架/推车/桶，共 7 类<br>整数均匀，先不放回抽类别，超出 7 类部分有放回</td></tr>
+            <tr><td>两类任务</td><td>新增杂物位置与朝向</td><td>分拣：X/Y ∈ [−5,5] m，周转：X ∈ [−5.75,5.75]、Y ∈ [−4.75,4.60] m，yaw ∈ [−π,π]<br>均匀提议后有限拒绝采样（每件最多 192 次）</td></tr>
+            <tr><td>料箱交换</td><td>底盘 X 偏移</td><td>相对源 X，dev ±0.102 m，train ±0.084 m，test ±0.120 m<br>均匀抽样</td></tr>
+            <tr><td>两类任务</td><td>源光强乘数</td><td>0.90–1.10<br>均匀抽样</td></tr>
+            <tr><td>两类任务</td><td>材质、颜色、纹理</td><td>appearance=false，preserve_source_PBR<br>固定，不做颜色/材质抖动</td></tr>
+            <tr><td>两类任务</td><td>动力学参数</td><td>dynamics=false，源质量、摩擦、驱动、物理步长等保持<br>固定</td></tr>
+            <tr><td>两类任务</td><td>传感器参数</td><td>sensor=false<br>固定</td></tr>
+            <tr><td>包裹分拣</td><td>机器人起点</td><td>G1 源起点固定，TIAGo 确定性后移 0.45 m<br>固定部署规则</td></tr>
+            <tr><td>两类任务</td><td>导入资产宽深与物品形状</td><td>fixture_extent_delta_m=0，物品源形状/尺寸/条码不抖动<br>固定或离散 SKU 选择</td></tr>
+            <tr><td>料箱交换</td><td>机器人升降台</td><td>不存在，生成与编译后都做无升降台校验<br>禁止添加</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </section>
   <footer class="footer">
     <p>具身双源 · 物流机器人团队</p>

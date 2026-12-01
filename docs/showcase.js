@@ -18,7 +18,6 @@ function setClip(video, src, poster, label, time = 0) {
   video.poster = poster;
   video.src = src;
   video.setAttribute('aria-label', label);
-  video.parentElement.querySelector('.play-media')?.setAttribute('aria-label', `播放：${label}`);
 }
 
 function restoreTime(video) {
@@ -61,43 +60,11 @@ document.querySelectorAll('video').forEach((video) => {
   });
 });
 
-document.querySelectorAll('[data-viewer]').forEach((viewer) => {
-  const switches = viewer.querySelector('[data-views]');
-  const video = viewer.querySelector('video');
-  const link = viewer.querySelector('[data-clip-link]');
-  const title = viewer.querySelector('h3[data-title]');
-  const scope = viewer.querySelector('p[data-scope]');
-  const chapters = viewer.querySelector('[data-chapters]');
-  const status = viewer.querySelector('[data-error]');
-  let active = switches.querySelector('[aria-pressed=true]');
-  let resume = false;
-  switches.hidden = false;
-
-  video.addEventListener('loadedmetadata', () => {
-    restoreTime(video);
-    if (resume) play(video);
-    resume = false;
-  });
-  video.addEventListener('error', () => { status.hidden = false; });
-
-  switches.addEventListener('click', (event) => {
-    const selected = event.target.closest('button[data-src]');
-    if (!selected || selected === active) return;
-    const sameTimeline = selected.dataset.timeline && active.dataset.timeline === selected.dataset.timeline;
-    const time = sameTimeline ? video.currentTime : 0;
-    resume = Boolean(sameTimeline && !video.paused);
-    active = selected;
-    selectButton(switches, selected);
-    status.hidden = true;
-    if (title) title.textContent = selected.dataset.title;
-    if (scope) scope.textContent = selected.dataset.scope;
-    if (chapters) chapters.hidden = selected.dataset.timeline !== 'full';
-    if (link) link.href = selected.dataset.src;
-    setClip(video, selected.dataset.src, selected.dataset.poster, selected.dataset.title || `${viewer.dataset.viewer} · ${selected.textContent}`, time);
-    if (time || resume) video.load();
-  });
-
-  chapters?.addEventListener('click', (event) => {
+document.querySelectorAll('[data-chapters]').forEach((chapters) => {
+  const video = chapters.closest('.clip-card').querySelector('video');
+  chapters.hidden = false;
+  video.addEventListener('loadedmetadata', () => restoreTime(video));
+  chapters.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-seek]');
     if (!button) return;
     if (video.readyState >= 1) updateTime(video, Number(button.dataset.seek));
@@ -208,23 +175,3 @@ angles.addEventListener('click', (event) => {
   refreshCompare();
   if (resume) beginPair();
 });
-
-const sceneFilters = document.querySelector('[data-scene-filters]');
-sceneFilters.hidden = false;
-sceneFilters.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-filter]');
-  if (!button) return;
-  selectButton(sceneFilters, button);
-  document.querySelectorAll('[data-scene]').forEach((scene) => {
-    scene.hidden = button.dataset.filter !== 'all' && scene.dataset.scene !== button.dataset.filter;
-  });
-});
-
-function openLinkedDetails() {
-  const target = document.getElementById(location.hash.slice(1));
-  const details = target?.closest('details');
-  if (details) details.open = true;
-}
-
-openLinkedDetails();
-window.addEventListener('hashchange', openLinkedDetails);

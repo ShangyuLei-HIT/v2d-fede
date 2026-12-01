@@ -143,6 +143,8 @@ video_to_data/reconstruction/data/outputs/
 | `fede/g1_*.mp4`、`fede/tiago_*.mp4` | `FEDE_logistics_showcase_v2.1.html` 中的完整执行录像 | 两任务各保留第一、第三人称。源文件 SHA-256 与参考页媒体索引一致，公开版保留完整时轴。 |
 | `fede/appendix_*.mp4` | 同一 FEDE 参考页中的 7 组历史记录 | Qwen、GLM 连续回合各完成 1/5。两组的双视角公开录像均为参考页保留的原始前 50 秒。 |
 | `fede/parcel-*.jpg`、`fede/tote-*.jpg` | 同一 FEDE 参考页的随机场景图 | 两任务、两机器人、两个种子。相同任务与种子共享场景采样。场景图为静态展示。 |
+| `airplane_pose_26s.mp4` | `mesh_26s.mp4` 中补入可见手腕与小臂的左侧视角 | 案例一位姿重建。切出单视角并去掉标题栏，保留 26 秒、780 帧。 |
+| `tissue_pose_13s.mp4` | `heldout_mesh.mp4` 中补入可见手腕与小臂的左下视角 | 案例二位姿重建。切出单视角并去掉标题栏，保留 13 秒、390 帧。 |
 | `heldout_mesh.mp4` | `v2d_default_v1` | 第二段 13 s 未参与调参视频的联合网格重建 |
 
 飞机对照直接从 1440×800 原始 MP4 裁切。源 SHA-256 为 `d73f99ec910c34a6282b36adb182dd15c8782d038342e33572ea1afc94b44b73`。两组各两个机位均保留 480×352 原始画面区域、780 帧和 30 fps。
