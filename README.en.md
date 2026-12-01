@@ -9,7 +9,7 @@
 | **V2D · Human video** | Reconstruct hand and object trajectories, solve whole-sequence IK, and evaluate contact-based execution in simulation | Reconstructed and robot trajectories, kinematic replay, RL evaluation records |
 | **FEDE · Simulated tasks** | Generate seeded EAL scenes and use CaP (Code as Policies) to generate task programs, call robot skills, and record execution | Scene configurations, programs, execution trajectories, acceptance records |
 
-Both routes have simulation prototypes and sample runs. Joint training on the two sources, reuse across workstations, and real-robot transfer remain to be validated.
+V2D supplies timed human demonstrations. FEDE generates and validates logistics trajectories in simulation. In reference-conditioned experiments, CaP used V2D retargeted trajectories to generate candidate programs for physical evaluation. The two sources target a shared logistics task model. Joint training, reuse across workstations, and real-robot transfer remain to be validated.
 
 ## V2D · Airplane motion retargeting
 
@@ -17,18 +17,21 @@ Both routes have simulation prototypes and sample runs. Joint training on the tw
 | :---: | :---: |
 | [![Improved retargeting, upper-body view](docs/media/airplane_optimized_upper.jpg)](https://shangyulei-hit.github.io/v2d-ego/#retarget) | [![Official control, upper-body view](docs/media/airplane_baseline_upper.jpg)](https://shangyulei-hit.github.io/v2d-ego/#retarget) |
 
-Both clips come from corresponding views of the same 26-second, 780-frame comparison. The improved solver optimizes the entire sequence with forearm-direction, joint-velocity, and acceleration constraints. The demo offers synchronized playback with whole-robot and upper-body views.
+Both kinematic replays use the same 26-second, 780-frame human demonstration. The improved method calibrates the workspace in front of the chest, then solves the full sequence with forearm-direction, joint-velocity, and acceleration constraints.
 
-| Wrist tracking error | Improved whole-robot acceptance run | Official baseline audit |
+| Displayed trajectory | Improved method | Official control |
 | --- | ---: | ---: |
-| Mean | **5.55 mm** | 127.3 mm |
-| P95 | **22.76 mm** | 174.3 mm |
+| Largest frame-to-frame arm joint change | **5.11°** | 159.96° |
+| Mean wrist tracking error | **1.17 mm** | 127.3 mm |
+| P95 wrist tracking error | **2.79 mm** | 174.3 mm |
 
-The metrics come from the respective run configurations and measure tracking against their reconstructed targets. [Evidence index](docs/evidence.md#8-展示素材与来源)
+Joint changes are measured directly from the displayed trajectories. Wrist errors are measured against reconstructed targets under the respective workspace configurations. [Synchronized playback](https://shangyulei-hit.github.io/v2d-ego/#retarget) · [Trajectory provenance and metrics](docs/evidence.md#飞机对照的轨迹与指标)
 
 The [tissue-box demo](https://shangyulei-hit.github.io/v2d-ego/#pipeline) shows source video, reconstruction, retargeting, and contact-based RL execution. With object assist forces and torques disabled, the tissue-box episode completed **13/13 s**. The airplane episode terminated at **24.4/26 s** after exceeding the object position error threshold. Both evaluations ran in simulation.
 
 ## FEDE · Logistics simulation and CaP execution
+
+EAL uses seeds to reproduce workstations, inventory, and lighting. CaP generates task programs, calls robot skills, runs them in physics simulation, and records trajectories, key events, and acceptance results.
 
 | Parcel induction · Unitree G1 | Tote exchange · PAL TIAGo++ |
 | :---: | :---: |

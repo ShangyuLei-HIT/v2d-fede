@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="具身双源（V2D × FEDE）中期成果。第一人称视频重定向、CaP 物流仿真、机器人动作数据与验证。">
   <meta name="theme-color" content="#f7f7f2">
+  <meta property="og:image" content="https://shangyulei-hit.github.io/v2d-ego/media/airplane_optimized_upper.jpg">
   <title>具身双源（V2D × FEDE）｜物流机器人动作数据</title>
-  <link rel="stylesheet" href="showcase.css">
-  <script src="showcase.js" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=2">
+  <script src="showcase.js?v=2" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -24,47 +25,47 @@
 <main class="shell" id="top">
   <div class="hero">
     <div class="hero-copy">
-      <p class="kicker">物流机器人 · 中期成果</p>
+      <p class="kicker">物流机器人 · 中期展示</p>
       <h1>具身双源 <span>V2D × FEDE</span></h1>
-      <p>将第一人称视频中的人类动作和仿真中生成的任务轨迹，汇入同一条机器人动作数据研发路线。</p>
+      <p>从真人视频提取动作，从物流仿真生成轨迹。两路数据面向同一套物流机器人任务模型。</p>
       <div class="hero-actions">
-        <a class="button primary" href="#retarget">看飞机动作对照</a>
-        <a class="button" href="#fede">看 FEDE 物流任务</a>
+        <a class="button primary" href="#retarget">观看飞机动作对照</a>
+        <a class="button" href="#fede">浏览 FEDE 物流任务</a>
       </div>
     </div>
     <figure class="hero-figure">
-      <div class="media-frame"><video controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="飞机任务，整段 IK 与小臂方向约束，上半身视角"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div>
-      <figcaption><strong>飞机任务 · 整段 IK＋小臂方向约束</strong><span>26 秒 · 运动学回放</span></figcaption>
+      <div class="media-frame"><video controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="飞机任务，整段 IK 与小臂方向约束，上半身视角"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
+      <figcaption><strong>飞机任务 · 连续 IK＋小臂方向约束</strong><span>26 秒 · 上半身</span></figcaption>
     </figure>
   </div>
 
   <dl class="routes" id="routes">
-    <div><dt>V2D · 从视频采集</dt><dd>视频重建、机器人重定向与仿真策略评估</dd></div>
-    <div><dt>FEDE · 从仿真生成</dt><dd>EAL 生成场景，CaP 编写并执行任务程序</dd></div>
-    <div><dt>动作数据与执行记录</dt><dd>两路已有样例，联合训练与实机迁移待验证</dd></div>
+    <div><dt>V2D · 视频采集</dt><dd>真人操作 → 3D 重建 → 连续 IK</dd></div>
+    <div><dt>FEDE · 仿真生成</dt><dd>EAL 场景 → CaP 程序 → 物理执行</dd></div>
+    <div><dt>双源汇合 · 动作数据</dt><dd>视频轨迹可作 CaP 参考，两路均保留回放与验收记录</dd></div>
   </dl>
 
   <section class="section" id="retarget" aria-labelledby="retarget-title">
     <div class="section-head">
-      <div><p class="label">V2D · 动作重定向</p><h2 id="retarget-title">飞机任务双路对照</h2></div>
-      <p>同一段 26 秒视频。同步播放时可观察双臂、手腕和小臂方向。</p>
+      <div><p class="label">V2D · 动作重定向</p><h2 id="retarget-title">飞机任务 · 动作重定向</h2></div>
+      <p>同一段真人操作，26 秒 · 780 帧 · 运动学回放</p>
     </div>
     <div class="panel compare" data-compare>
       <div class="panel-toolbar">
         <div class="switches" data-angles role="group" aria-label="对照视角" hidden>
-          <button type="button" data-angle="whole" aria-pressed="true">整机</button>
-          <button type="button" data-angle="upper" aria-pressed="false">上半身</button>
+          <button type="button" data-angle="upper" aria-pressed="true">上半身</button>
+          <button type="button" data-angle="whole" aria-pressed="false">整机</button>
         </div>
         <a href="media/ego_26s.mp4">查看第一人称原片</a>
       </div>
       <div class="grid-two">
         <article class="compare-item">
-          <h3>改进版 · 整段 IK＋小臂约束</h3>
-          <video data-main data-method="整段 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_whole.mp4" poster="media/airplane_optimized_whole.jpg" aria-label="整段 IK＋小臂方向约束 · 整机"></video>
+          <h3><span>改进版</span>连续 IK＋小臂方向约束</h3>
+          <video data-main data-method="连续 IK＋小臂方向约束" controls playsinline muted preload="none" src="media/airplane_optimized_upper.mp4" poster="media/airplane_optimized_upper.jpg" aria-label="整段 IK＋小臂方向约束 · 上半身"></video>
         </article>
         <article class="compare-item baseline">
-          <h3>对照组 · 官方逐帧 IK</h3>
-          <video data-baseline data-method="官方固定躯干逐帧 IK" controls playsinline muted preload="none" src="media/airplane_baseline_whole.mp4" poster="media/airplane_baseline_whole.jpg" aria-label="官方固定躯干逐帧 IK · 整机"></video>
+          <h3><span>对照组</span>官方固定躯干逐帧 IK</h3>
+          <video data-baseline data-method="官方固定躯干逐帧 IK" controls playsinline muted preload="none" src="media/airplane_baseline_upper.mp4" poster="media/airplane_baseline_upper.jpg" aria-label="官方固定躯干逐帧 IK · 上半身"></video>
         </article>
       </div>
       <div class="controls" role="group" aria-label="同步播放控制" hidden>
@@ -74,47 +75,47 @@
         <select aria-label="同步播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
       </div>
       <p class="error" data-error role="status" hidden>视频加载失败，可尝试重新播放或切换视角。</p>
-      <div class="compare-bottom" aria-label="手腕跟踪误差均值">
-        <div><strong>5.55 mm</strong><span>改进版整机验收 · 手腕平均跟踪误差</span></div>
-        <div><strong>127.3 mm</strong><span>官方基线审计 · 手腕平均跟踪误差</span></div>
+      <div class="compare-bottom" aria-label="相邻帧手臂关节最大跳变，左为改进版，右为基线">
+        <div><strong>5.11°</strong><span>相邻帧手臂关节最大跳变</span></div>
+        <div><strong>159.96°</strong><span>相邻帧手臂关节最大跳变</span></div>
       </div>
     </div>
-    <p class="note">两列取自同一三方法对照的对应机位。误差统计来自各自的运行配置，衡量对重建目标的跟踪。<a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md#7-官方基线对照26-秒飞机任务">查看验证记录</a></p>
+    <p class="note">改进版同时校准胸前工作区。<a href="https://github.com/ShangyuLei-HIT/v2d-ego/blob/main/docs/evidence.md#飞机对照的轨迹与指标">查看素材出处与跟踪误差</a></p>
   </section>
 
   <section class="section" id="fede" aria-labelledby="fede-title">
     <div class="section-head">
-      <div><p class="label">FEDE · EAL＋CaP</p><h2 id="fede-title">物流场景与完整动作</h2></div>
-      <p>EAL 生成物流场景，CaP 调用机器人技能并记录执行轨迹。</p>
+      <div><p class="label">仿真数据 · EAL＋CaP</p><h2 id="fede-title">FEDE 物流仿真</h2></div>
+      <a class="section-link" href="https://github.com/ShangyuLei-HIT/v2d-ego/tree/main/fede">查看 FEDE 源码 →</a>
     </div>
     <div class="grid-two task-grid" id="actions">
       <article class="panel" id="g1_parcel_sorting" data-viewer="包裹供包">
-        <header class="panel-head"><p class="label">UNITREE G1</p><h3>包裹抓取、扫码与上带</h3></header>
+        <header class="panel-head"><p class="label">UNITREE G1</p><h3>包裹供包</h3><p class="task-steps">抓取 → 扫码 → 放置输送带</p></header>
         <div class="player-body">
           <div class="switches" data-views role="group" aria-label="包裹供包视频" hidden>
             <button type="button" aria-pressed="true" data-src="media/cap_g1_20s.mp4" data-poster="media/poster_cap_g1_20s.jpg">20 秒速览</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_third.mp4" data-poster="media/fede/g1_third.jpg">完整第三人称</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_first.mp4" data-poster="media/fede/g1_first.jpg">完整第一人称</button>
+            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_third.mp4" data-poster="media/fede/g1_third.jpg">第三人称全程</button>
+            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/g1_first.mp4" data-poster="media/fede/g1_first.jpg">第一人称全程</button>
           </div>
-          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_g1_20s.mp4" poster="media/poster_cap_g1_20s.jpg" aria-label="G1 包裹供包关键片段"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div>
+          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_g1_20s.mp4" poster="media/poster_cap_g1_20s.jpg" aria-label="G1 包裹供包关键片段"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
           <div class="bar"><div class="switches" data-chapters role="group" aria-label="包裹供包时间点" hidden><button type="button" data-seek="17.16">抓取</button><button type="button" data-seek="76.05">扫码</button><button type="button" data-seek="81">输送</button></div><a data-clip-link href="media/cap_g1_20s.mp4">打开视频</a></div>
           <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
         </div>
-        <footer class="panel-foot"><p>选定包裹完整周期通过。速览为原速片段拼接。</p></footer>
+        <footer class="panel-foot"><p>选定包裹周期通过</p><span>完整录像 1:23</span></footer>
       </article>
       <article class="panel" id="tiago_tote_exchange" data-viewer="周转箱更换">
-        <header class="panel-head"><p class="label">PAL TIAGo++</p><h3>载货箱交付与空箱补位</h3></header>
+        <header class="panel-head"><p class="label">PAL TIAGo++</p><h3>周转箱更换</h3><p class="task-steps">取载货箱 → 交付 → 空箱补位</p></header>
         <div class="player-body">
           <div class="switches" data-views role="group" aria-label="周转箱更换视频" hidden>
             <button type="button" aria-pressed="true" data-src="media/cap_tiago_20s.mp4" data-poster="media/poster_cap_tiago_20s.jpg">20 秒速览</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_third.mp4" data-poster="media/fede/tiago_third.jpg">完整第三人称</button>
-            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_first.mp4" data-poster="media/fede/tiago_first.jpg">完整第一人称</button>
+            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_third.mp4" data-poster="media/fede/tiago_third.jpg">第三人称全程</button>
+            <button type="button" aria-pressed="false" data-timeline="full" data-src="media/fede/tiago_first.mp4" data-poster="media/fede/tiago_first.jpg">第一人称全程</button>
           </div>
-          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_tiago_20s.mp4" poster="media/poster_cap_tiago_20s.jpg" aria-label="TIAGo++ 周转箱更换关键片段"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div>
+          <div class="media-frame"><video controls playsinline preload="none" src="media/cap_tiago_20s.mp4" poster="media/poster_cap_tiago_20s.jpg" aria-label="TIAGo++ 周转箱更换关键片段"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
           <div class="bar"><div class="switches" data-chapters role="group" aria-label="周转箱更换时间点" hidden><button type="button" data-seek="0">开头</button><button type="button" data-seek="332.525">中段</button><button type="button" data-seek="664">结尾</button></div><a data-clip-link href="media/cap_tiago_20s.mp4">打开视频</a></div>
           <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
         </div>
-        <footer class="panel-foot"><p>原任务与重放均通过原生成功检查。速览为原速片段拼接。</p></footer>
+        <footer class="panel-foot"><p>原任务与重放均通过验收</p><span>完整录像 11:05</span></footer>
       </article>
     </div>
 
@@ -132,7 +133,7 @@
 
     <div class="subsection" id="variations">
       <div class="bar">
-        <h3>同一任务，不同随机场景</h3>
+        <h3>随机物流场景</h3>
         <div class="switches" data-scene-filters role="group" aria-label="筛选随机场景" hidden>
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
           <button type="button" data-filter="parcel" aria-pressed="false">包裹供包</button>
@@ -173,7 +174,7 @@
           <figcaption><strong>TIAGo++ · 周转箱更换</strong><span>2026102902</span></figcaption>
         </figure>
       </div>
-      <p class="note">两类任务 × 两种机器人 × 两个种子。同任务同种子的两种机器人共享世界采样。此处为静态场景渲染，物理执行样例见上方。</p>
+      <p class="note">两类任务 × 两种机器人 × 两个种子，共 8 个场景实例。同任务同种子共享场景采样。</p>
     </div>
 
     <details class="disclosure" id="parameters">
@@ -230,7 +231,7 @@
         <article class="panel">
           <header class="panel-head"><h3 data-title>P01 · Qwen 交互执行 · 第三人称</h3><p data-scope>单件分拣完成。</p></header>
           <div class="player-body">
-            <div class="media-frame"><video controls playsinline preload="none" src="media/fede/appendix_qwen_p01_r1_third.mp4" poster="media/fede/appendix_qwen_p01_r1_third.jpg" aria-label="P01 · Qwen 交互执行"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div>
+            <div class="media-frame"><video controls playsinline preload="none" src="media/fede/appendix_qwen_p01_r1_third.mp4" poster="media/fede/appendix_qwen_p01_r1_third.jpg" aria-label="P01 · Qwen 交互执行"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div>
             <div class="bar"><a data-clip-link href="media/fede/appendix_qwen_p01_r1_third.mp4">打开视频</a></div>
             <p class="error" data-error role="status" hidden>视频加载失败，可通过「打开视频」重试。</p>
           </div>
@@ -245,10 +246,10 @@
       <p>同一段 13 秒视频，从人类操作到仿真中的接触执行。</p>
     </div>
     <div class="grid-four stages">
-      <article class="panel stage"><header class="panel-head"><h3>第一人称原片</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_ego_13s.mp4" poster="media/poster_tissue_ego_13s.jpg" aria-label="纸盒任务第一人称原片"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div><footer class="panel-foot">人类操作示范</footer></article>
-      <article class="panel stage" id="recon"><header class="panel-head"><h3>三维动作重建</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_recon_13s.mp4" poster="media/poster_tissue_recon_13s.jpg" aria-label="纸盒任务三维动作重建"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div><footer class="panel-foot">手与物体的时序轨迹</footer></article>
-      <article class="panel stage"><header class="panel-head"><h3>机器人重定向</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_optimized_13s.mp4" poster="media/tissue_optimized_13s.jpg" aria-label="纸盒任务整段 IK 与小臂方向约束回放"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div><footer class="panel-foot">整段 IK＋小臂约束<br>运动学回放</footer></article>
-      <article class="panel stage" id="rl"><header class="panel-head"><h3>RL 接触物理执行</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_rl_13s.mp4" poster="media/poster_tissue_rl_13s.jpg" aria-label="纸盒任务强化学习仿真执行"></video><button class="play-media" type="button" aria-label="播放视频" hidden>播放</button></div><footer class="panel-foot">无辅助评估 · 13/13 秒通过</footer></article>
+      <article class="panel stage"><header class="panel-head"><h3>第一人称原片</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_ego_13s.mp4" poster="media/poster_tissue_ego_13s.jpg" aria-label="纸盒任务第一人称原片"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">人类操作示范</footer></article>
+      <article class="panel stage" id="recon"><header class="panel-head"><h3>三维动作重建</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_recon_13s.mp4" poster="media/poster_tissue_recon_13s.jpg" aria-label="纸盒任务三维动作重建"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">手与物体的时序轨迹</footer></article>
+      <article class="panel stage"><header class="panel-head"><h3>机器人重定向</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_optimized_13s.mp4" poster="media/tissue_optimized_13s.jpg" aria-label="纸盒任务整段 IK 与小臂方向约束回放"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">连续 IK＋小臂方向约束</footer></article>
+      <article class="panel stage" id="rl"><header class="panel-head"><h3>RL 接触物理执行</h3></header><div class="media-frame"><video controls playsinline preload="none" src="media/tissue_rl_13s.mp4" poster="media/poster_tissue_rl_13s.jpg" aria-label="纸盒任务强化学习仿真执行"></video><button class="play-media" type="button" hidden><span class="visually-hidden">播放</span></button></div><footer class="panel-foot">无辅助物理评估 · 13/13 秒</footer></article>
     </div>
     <p class="note" id="validation">飞机任务的无辅助物理评估在 24.4/26 秒因物体位置误差超限终止。<a href="media/rl_airplane_third.mp4">查看评估录像</a></p>
   </section>

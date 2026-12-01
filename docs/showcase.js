@@ -18,6 +18,7 @@ function setClip(video, src, poster, label, time = 0) {
   video.poster = poster;
   video.src = src;
   video.setAttribute('aria-label', label);
+  video.parentElement.querySelector('.play-media')?.setAttribute('aria-label', `播放：${label}`);
 }
 
 function restoreTime(video) {
@@ -42,7 +43,13 @@ document.querySelectorAll('.media-frame').forEach((frame) => {
     cover.hidden = true;
     video.controls = true;
   });
-  cover.addEventListener('click', () => play(video));
+  cover.setAttribute('aria-label', `播放：${video.getAttribute('aria-label')}`);
+  cover.addEventListener('click', () => {
+    video.play().catch(() => {
+      cover.hidden = true;
+      video.controls = true;
+    });
+  });
 });
 
 document.querySelectorAll('video').forEach((video) => {
@@ -129,7 +136,9 @@ function pausePair() {
 
 function beginPair() {
   if (master.ended) videos.forEach((video) => updateTime(video, 0));
-  updateTime(baseline, master.currentTime);
+  if (master.dataset.seek === undefined && baseline.dataset.seek === undefined) {
+    updateTime(baseline, master.currentTime);
+  }
   wantsPlayback = true;
   started = true;
   compareError.hidden = true;
@@ -163,7 +172,9 @@ master.addEventListener('timeupdate', () => {
   refreshCompare();
 });
 master.addEventListener('ended', pausePair);
-master.addEventListener('pause', () => { if (wantsPlayback) pausePair(); });
+master.addEventListener('pause', () => {
+  if (wantsPlayback && master.paused && master.dataset.seek === undefined) pausePair();
+});
 speed.addEventListener('change', () => {
   videos.forEach((video) => { video.playbackRate = Number(speed.value); });
 });
@@ -192,7 +203,7 @@ angles.addEventListener('click', (event) => {
     const stem = `media/airplane_${variant}_${button.dataset.angle}`;
     setClip(video, `${stem}.mp4`, `${stem}.jpg`, `${video.dataset.method} · ${button.textContent}`, time);
     video.playbackRate = Number(speed.value);
-    if (started || time) video.load();
+    if (started || time) video.preload = 'metadata';
   });
   refreshCompare();
   if (resume) beginPair();

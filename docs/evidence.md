@@ -50,7 +50,7 @@ video_to_data/reconstruction/data/outputs/
 | 镜像左手等价性 | 32 组随机姿态误差 0 | `reconstruction/data/weights/mano_mirror/mirror_provenance.json` |
 | IK 目标位置平均误差 | 约 2.2–2.3 cm | 该运行验收记录 |
 
-## 3. 整机重定向（Vega + Dexmate）
+## 3. 早期整机重定向（Vega + Sharpa）
 
 | 声明 | 数值 | 记录位置 |
 |---|---|---|
@@ -113,16 +113,27 @@ video_to_data/reconstruction/data/outputs/
 > 与固定躯干逐帧 IK 路径，**不构成**对 V2D 完整 CHORD 算法本身的否定。
 > 两组误差都是对重建目标的跟踪误差；官方基线与改进版使用不同的基线配置。
 
+### 飞机对照的轨迹与指标
+
+当前演示使用 `v2d_default_v1/current_render/three_methods.mp4` 的第一列与第三列。上行是整机，下行是上半身。`render_manifest.json` 验证渲染所用关节角和已保存轨迹一致。官方基线保留原工作区，改进版使用校准的胸前工作区。
+
+| 对照 | 轨迹文件（相对于 `v2d_default_v1`） | SHA-256 | 手腕误差均值 / P95 |
+| --- | --- | --- | --- |
+| 改进版 · 连续 IK＋小臂方向约束 | `current_verified/quality/forearm/motion.npz` | `3f210f5d7c1a3a6bd84ecf0bf59af54013540fa41eb7c3dd450c3ab07b02705e` | 1.17 / 2.79 mm |
+| 对照组 · 官方固定躯干逐帧 IK | `baselines/official_initial.npz` | `4538e091b4567cc543176c9fbf33299273e3fae94da80b573f35e93dacc47c0e` | 127.3 / 174.3 mm |
+
+对每条轨迹的 14 个同名手臂关节求相邻帧角度差的绝对值，再取全序列最大值，得到改进版 5.11°、官方对照组 159.96°。手腕误差分别来自 `current_verified/quality/summary.json` 的 `methods.forearm.metrics.wrist_position_m` 和 `baselines/official_metrics.json` 的 `methods.before.wrist_position_error_to_original_m`。两组手腕误差分别针对同源重建在各自工作区配置下的目标。
+
 ## 8. 展示素材与来源
 
 演示页视频来自实际运行记录。公开版本采用 H.264 转码，注明了对照裁切和速览选段。
 
 | 演示素材 | 来源 | 说明 |
 |---|---|---|
-| `airplane_optimized_{whole,upper}.mp4` | `index2.html` 中飞机 `current_render/three_methods.mp4` 的内嵌 WebM | 第三列「Whole-sequence IK + forearm」。两文件各保留 26 秒、780 帧。首屏使用上半身视角。 |
+| `airplane_optimized_{whole,upper}.mp4` | `v2d_default_v1/current_render/three_methods.mp4` | 第三列「Whole-sequence IK + forearm」。首屏及对照默认采用上半身视角。 |
 | `airplane_baseline_{whole,upper}.mp4` | 同一飞机三方法对照 | 第一列「Original official IK」。与改进版使用相同行和时轴。 |
 | `compare_whole_robot_26s.mp4` | `airplane_whole_robot_26s` 渲染产物 | 历史目录中的原片与整机回放合成片。 |
-| `ik_compare_airplane_26s.mp4` | `airplane_whole_robot_26s` 的 `current_render/three_methods` | 官方初版 / 整段 IK / 整段 IK+小臂；原始 1440×800 素材在私有工作区，公开版为 960×534 转码 |
+| `ik_compare_airplane_26s.mp4` | `v2d_default_v1/current_render/three_methods.mp4` | 官方初版 / 整段 IK / 整段 IK+小臂；原始 1440×800 素材在私有工作区，公开版为 960×534 转码 |
 | `official_vega_26s.mp4` | `airplane_official_physical_26s` 审计包 | 官方固定躯干逐帧 IK 基线单路回放（sha256 `216ee985…`） |
 | `tissue_optimized_13s.mp4` | `index2.html` 中纸盒 `heldout_verified_render/three_methods.mp4` 的内嵌 WebM | 第三列、整机视角，为整段 IK＋小臂约束的运动学回放。 |
 | `ik_compare_tissue_13s.mp4`、其余 `tissue_*.mp4` | 纸盒任务运行与 held-out 复跑 | 原片、重建、三方法对照及无辅助物理执行。 |
@@ -134,7 +145,7 @@ video_to_data/reconstruction/data/outputs/
 | `fede/parcel-*.jpg`、`fede/tote-*.jpg` | 同一 FEDE 参考页的随机场景图 | 两任务、两机器人、两个种子。相同任务与种子共享场景采样。场景图为静态展示。 |
 | `heldout_mesh.mp4` | `v2d_default_v1` | 第二段 13 s 未参与调参视频的联合网格重建 |
 
-飞机对照的内嵌源文件 SHA-256 为 `2d9e085afc08870c46a2f5051d5a3a7d6fc23ae3547377844e7f43f5e3dbd15f`。左右列分别切出对应机器人画面，保留源帧顺序与原速。
+飞机对照直接从 1440×800 原始 MP4 裁切。源 SHA-256 为 `d73f99ec910c34a6282b36adb182dd15c8782d038342e33572ea1afc94b44b73`。两组各两个机位均保留 480×352 原始画面区域、780 帧和 30 fps。
 
 > 机器人动作均来自运动学回放或物理仿真。机器人模型版权归各厂商所有。
 
